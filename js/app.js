@@ -48,21 +48,24 @@ let pend = null, curId = null;
 async function go(id) {
   if (busy) { if (id !== curId) pend = id; return }   // klik saat transisi: yang terakhir diantre, bukan dibuang
   busy = true; pend = null; if (!/^k_/.test(id)) Story.replay = false;   // ulang kasus dari Peta hanya berlaku di layar kasus
-  const f = $('#fade'), soft = Story.on && id !== 'menu' && id !== 'settings' && id !== 'peta'; clearTimeout(f._st); f.classList.toggle('soft', soft); f.classList.add('on'); await wait(soft ? 400 : 240);   // v55: di Mode Cerita layar memudar lembut (tanpa iris), bukan menyapu
-  if (id !== 'menu' && id !== 'settings' && id !== 'peta') await Promise.all([warm, !Story.on && M[id] && loadChar(M[id].key)]);   // hanya sprite karakter layar ini yang ditunggu
+  const f = $('#fade'), soft = Story.on && id !== 'menu' && id !== 'settings' && id !== 'peta' && id !== 'ach'; clearTimeout(f._st); f.classList.toggle('soft', soft); f.classList.add('on'); await wait(soft ? 400 : 240);   // v55: di Mode Cerita layar memudar lembut (tanpa iris), bukan menyapu
+  if (id !== 'menu' && id !== 'settings' && id !== 'peta' && id !== 'ach') await Promise.all([warm, !Story.on && M[id] && loadChar(M[id].key)]);   // hanya sprite karakter layar ini yang ditunggu
   if (scene) { scene.cleanup(); scene = null }
   $$('.screen').forEach(s => s.classList.remove('on'));
   if (id === 'menu') { Story.on = false; buildMenu(); Snd.music('freakyMenu') }
   else if (id === 'settings') { buildSettings(); scrollHint('#settings') }   // musik menu tetap berjalan
   else if (id === 'peta') { buildPeta(); scrollHint('#peta') }
+  else if (id === 'ach') { buildAch(); scrollHint('#ach') }
   else { markSeen(id); if (id !== 'simpick' && id !== 'tutor' && id !== 'harian') { Journey.prev = Journey.last; Journey.last = id === 'simplus' ? 'simulasi' : id } const run = () => { SC[id](); Snd.music(Story.on && SM[id] || (M[id] ? M[id].music : /^sim(pick|plus)$/.test(id) ? M.simulasi.music : 'Lunchbox')) }; await Story.chap(id, run, f) }
   curId = id; await wait(soft ? 160 : 40); f.classList.remove('on'); if (soft) f._st = setTimeout(() => f.classList.remove('soft'), 700); busy = false;
+  Ach.hold = false; Ach.check();   // layar baru sudah tampil: kartu achievement yang ditahan boleh keluar, dan data lama diperiksa
   if (pend && pend !== id) go(pend)
 }
 
 const ICO = {   // ikon tombol menu (garis, sama gaya dengan ikon suara)
   gear: '<svg viewBox="0 0 24 24"><path d="M10.6 4.5L11.1 1.9H12.9L13.4 4.5L16.3 5.7L18.5 4.3L19.7 5.5L18.3 7.7L19.5 10.6L22.1 11.1V12.9L19.5 13.4L18.3 16.3L19.7 18.5L18.5 19.7L16.3 18.3L13.4 19.5L12.9 22.1H11.1L10.6 19.5L7.7 18.3L5.5 19.7L4.3 18.5L5.7 16.3L4.5 13.4L1.9 12.9V11.1L4.5 10.6L5.7 7.7L4.3 5.5L5.5 4.3L7.7 5.7Z"/><circle cx="12" cy="12" r="3"/></svg>',   // roda gigi 8 gigi
-  map: '<svg viewBox="0 0 24 24"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>'
+  map: '<svg viewBox="0 0 24 24"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>',
+  cup: '<svg viewBox="0 0 24 24"><path d="M7.5 3.5h9v6a4.5 4.5 0 01-9 0z"/><path d="M7.5 5.5h-3V7a3.5 3.5 0 003.5 3.5M16.5 5.5h3V7a3.5 3.5 0 01-3.5 3.5"/><path d="M12 14v4M8.5 20.5h7"/></svg>'   // piala
 };
 
 /* menu utama */
@@ -75,9 +78,9 @@ function buildMenu() {
   el.innerHTML = `<div class="mbg"></div><div class="mtitle"><h1>DOKI DOKI <br>LOGIC CLUB</h1></div>
   <div class="mlist"><div class="mstory${sp.step > 0 ? ' cont' : ''}"><button class="mbtn" data-i="s" data-k="story"><b>CERITA</b><span class="sub">${Story.menuSub()}</span><span class="steps">${steps}</span><span class="pbtn">${sp.step > 0 ? 'LANJUTKAN' : sp.done ? 'MAIN LAGI' : 'MULAI CERITA'}</span></button>${sp.step > 0 ? '<button class="btn sm mre" id="sre">ULANG</button>' : ''}</div><div class="mgrid">${MODES.map((m, i) => `<button class="mbtn" data-i="${i}" data-k="${m.key}"><img class="av" src="assets/img/credit/${m.key}.png" alt="" width="72" height="72"><b>${m.label}</b><span class="sub">${TAG[m.id]}</span></button>`).join('')}</div></div>
   <div class="mchar"></div>
-  <div class="mtools setbtn"><button class="btn hbtn${dOk ? ' ok' : ''}" id="hrb" aria-label="Tantangan harian, ${dstr} hari beruntun, hari ini ${dOk ? 'sudah' : 'belum'} dikerjakan"><b>HARIAN</b><span class="hdots" aria-hidden="true">${Daily.week(dd.h, dday).map(x => `<i class="${x}"></i>`).join('')}</span></button><button class="btn ibtn" id="setb" title="Pengaturan" aria-label="Pengaturan">${ICO.gear}</button><button class="btn ibtn" id="petab" title="Peta kemajuan" aria-label="Peta kemajuan">${ICO.map}</button></div>`;
+  <div class="mtools setbtn"><button class="btn hbtn${dOk ? ' ok' : ''}" id="hrb" aria-label="Tantangan harian, ${dstr} hari beruntun, hari ini ${dOk ? 'sudah' : 'belum'} dikerjakan"><b>HARIAN</b><span class="hdots" aria-hidden="true">${Daily.week(dd.h, dday).map(x => `<i class="${x}"></i>`).join('')}</span></button><button class="btn ibtn" id="setb" title="Pengaturan" aria-label="Pengaturan">${ICO.gear}</button><button class="btn ibtn" id="petab" title="Peta kemajuan" aria-label="Peta kemajuan">${ICO.map}</button><button class="btn ibtn" id="achb" title="Achievement" aria-label="Achievement">${ICO.cup}</button></div>`;
   $('.mchar', el).appendChild(together.canvas); together.start(); together.play('t', { loop: true });
-  $('#setb').onclick = () => { Snd.sfx('select'); go('settings') }; $('#petab').onclick = () => { Snd.sfx('select'); go('peta') }; $('#hrb').onclick = () => { Snd.sfx('select'); Story.on = false; go('harian') };
+  $('#setb').onclick = () => { Snd.sfx('select'); go('settings') }; $('#petab').onclick = () => { Snd.sfx('select'); go('peta') }; $('#achb').onclick = () => { Snd.sfx('select'); go('ach') }; $('#hrb').onclick = () => { Snd.sfx('select'); Story.on = false; go('harian') };
   const btns = $$('.mbtn', el); let sel = -1;
   const set = (i, snd = true) => { if (i === sel) return; sel = i; btns.forEach((b, k) => b.classList.toggle('sel', k === i)); if (snd) Snd.sfx('scrollMenu') }; // snd=false untuk mouse (suara hover ditangani global)
   btns.forEach((b, i) => { b.onmouseenter = e => { set(i, false); spark(e, 5) }; b.onclick = e => { spark(e, 14); Snd.sfx('select'); if (b.dataset.i === 's') Story.start(false); else { Story.on = false; const mid = MODES[+b.dataset.i].id; go(mid === 'simulasi' ? 'simpick' : mid) } } });
@@ -125,12 +128,95 @@ function buildPeta() {
   el.classList.add('on');
 }
 
+/* ACHIEVEMENT (v63): tkm_ach = { u: { id: waktu terbuka (ms, 0 = dari progres sebelum v63) }, n: { pencatat: [nilai unik] }, v: 1 }.
+   Tiap achievement punya p(c) = [capaian, target] dan terbuka saat capaian >= target. Sebagian dihitung dari data yang sudah tersimpan (c.sp, c.ch, c.bs, c.bw, c.bc, c.ev, c.hb),
+   sisanya dari pencatat n yang diisi lewat Ach.add(). g = area, k = karakter yang berkomentar, s = komentarnya, b = capaian berupa nilai terbaik, secret = tampil "???" sampai terbuka.
+   Id jangan diubah atau dipakai ulang (tersimpan di tkm_ach). Harian berhenti di 60 hari karena riwayat Harian hanya 90 hari, jadi 100 hari tidak mungkin tercapai. */
+const AG = { cerita: 'CERITA', materi: 'MATERI', simulasi: 'SIMULASI', latihan: 'LATIHAN', evaluasi: 'EVALUASI', harian: 'HARIAN', rahasia: 'RAHASIA' };
+const AB = x => [x ? 1 : 0, 1], AH = (c, k, v) => !!c.d.n[k]?.includes(v);
+const ACH = [
+  { id: 'klub', g: 'cerita', k: 'monika', t: 'Masuk klub', d: 'Mulai Cerita.', s: 'Selamat datang di klub. Aku sudah menyiapkan satu kursi untukmu.', p: c => AB(c.sp.step > 0 || c.sp.done) },
+  { id: 'kasus', g: 'cerita', k: 'monika', t: 'Tiga kasus', d: 'Selesaikan ketiga Kasus Nyata: alarm, lampu tangga, dan brankas.', s: 'Alarm, lampu tangga, brankas. Ketiga masalah nyata sudah kamu pecahkan.', p: c => [c.sp.done ? 3 : c.sp.kasus || 0, 3] },
+  { id: 'tamat', g: 'cerita', k: 'monika', t: 'Tamat', d: 'Selesaikan Cerita sampai akhir.', s: 'Ceritanya selesai, tapi pintu klub tetap terbuka. Datang kapan saja.', p: c => AB(c.sp.done) },
+  { id: 'mp', g: 'materi', k: 'sayori', t: 'Semua halaman', d: `Buka seluruh ${MATERI.length} halaman Materi.`, s: 'Semua halaman sudah kamu buka! Kalau ada yang lupa, balik lagi aja ya.', p: c => [c.n('mp'), MATERI.length] },
+  { id: 'fc', g: 'materi', k: 'sayori', t: 'Semua kartu', d: `Balik seluruh ${FLASH.length} Flash Card.`, s: 'Semua kartunya sudah kamu balik! Aku sendiri belum tentu ingat, hehe.', p: c => [c.n('fc'), FLASH.length] },
+  { id: 'gt', g: 'simulasi', k: 'yuri', t: 'Tujuh gerbang', d: 'Coba semua kombinasi input di ketujuh gerbang Simulasi Dasar.', s: 'Tujuh tabel kebenaran sudah kamu telusuri. Sisanya gabungan dari itu.', p: c => [c.n('gt'), GL.length] },
+  { id: 'rakit', g: 'simulasi', k: 'yuri', t: 'Perakit pertama', d: 'Selesaikan satu tantangan Simulasi+.', s: 'Rangkaian pertamamu lolos semua uji. Berikutnya hanya tambah gerbang.', p: c => [Math.min(CH.filter(x => c.ch.has(x.id)).length, 1), 1] },
+  { id: 'lv2', g: 'simulasi', k: 'yuri', t: 'Tamat Level 2', d: 'Selesaikan semua tantangan Level 2 (Dua gerbang).', s: 'Level 2 tuntas. Gerbang dasar yang digabung bisa jadi gerbang lain.', p: c => { const L = CH.filter(x => x.l === 1); return [L.filter(x => c.ch.has(x.id)).length, L.length] } },
+  { id: 'ch24', g: 'simulasi', k: 'yuri', t: 'Semua tantangan', d: 'Selesaikan semua tantangan Simulasi+.', s: 'Semua tantangan selesai. Aku tidak menemukan rangkaian yang tersisa.', p: c => [CH.filter(x => c.ch.has(x.id)).length, CH.length] },
+  { id: 'mandiri', g: 'simulasi', k: 'yuri', t: 'Mandiri', d: 'Selesaikan 10 tantangan berbeda tanpa membuka petunjuk (HINT).', s: 'Sepuluh rangkaian tanpa petunjuk. Memakai petunjuk bukan kelemahan.', p: c => [c.n('nh'), 10] },
+  { id: 'cara', g: 'latihan', k: 'natsuki', t: 'Tiga cara', d: 'Dapat skor di mode Santai, Waktu, dan Berantai.', s: 'Tiga mode udah kamu coba. Sekarang pilih yang paling bikin keringetan.', p: c => [(c.bs > 0) + (c.bw > 0) + (c.bc > 0), 3] },
+  { id: 'rantai10', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 10', d: 'Capai skor 10 di mode Berantai.', s: 'Sepuluh soal tanpa putus. Jangan berhenti sekarang, tanggung.', p: c => [c.bc, 10] },
+  { id: 'rantai20', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 20', d: 'Capai skor 20 di mode Berantai.', s: 'Dua puluh. ...Oke, aku berhenti meremehkanmu. Sedikit.', p: c => [c.bc, 20] },
+  { id: 'utuh', g: 'latihan', k: 'natsuki', t: 'Hati utuh', d: 'Selesaikan Latihan tanpa kehilangan satu nyawa pun (semua soal benar).', s: 'Tiga nyawa masih utuh sampai soal terakhir. Teliti juga kamu.', p: c => AB(Math.max(c.bs, c.bw) >= 8 || AH(c, 'bd', 'utuh')) },
+  { id: 'beruntun', g: 'latihan', k: 'natsuki', t: 'Beruntun', d: 'Jawab 5 soal benar berturut-turut dalam satu sesi Latihan.', s: 'Lima benar beruntun. Jangan ge-er, soal berikutnya belum tentu gampang.', p: c => AB(AH(c, 'bd', 'beruntun')) },
+  { id: 'tipis', g: 'latihan', k: 'natsuki', t: 'Lolos tipis', d: 'Selesaikan Latihan dengan satu nyawa tersisa.', s: 'Tinggal satu nyawa dan kamu tetap sampai akhir. Jantungku hampir copot.', p: c => AB(AH(c, 'bd', 'tipis')) },
+  { id: 'kilat', g: 'latihan', k: 'natsuki', t: 'Kilat', d: 'Skor 6 atau lebih dengan rata-rata di bawah 12 detik per soal.', s: 'Di bawah dua belas detik per soal dan skornya tetap bagus. Cepet juga.', p: c => AB(AH(c, 'bd', 'kilat')) },
+  { id: 'tepat', g: 'latihan', k: 'natsuki', t: 'Tepat waktu', d: 'Selesaikan Mode Waktu tanpa satu soal pun kehabisan waktu.', s: 'Nggak ada soal yang kehabisan waktu. Nggak ada alasan buatku ngomel.', p: c => AB(AH(c, 'bd', 'tepat')) },
+  { id: 'bangkit', g: 'latihan', k: 'natsuki', t: 'Bangkit', d: 'Benar 3 kali berturut-turut setelah sempat salah 2 kali berturut-turut.', s: 'Dua kali salah dan kamu nggak nyerah. Aku suka yang begitu. Cuma bilang.', p: c => AB(AH(c, 'bd', 'bangkit')) },
+  { id: 'ev7', g: 'evaluasi', k: 'monika', b: 1, t: 'Nilai Baik', d: 'Jawab benar 7 soal atau lebih di Evaluasi.', s: 'Tujuh benar atau lebih. Dasarmu kuat, tinggal soal ketelitian.', p: c => [c.ev, 7] },
+  { id: 'ev9', g: 'evaluasi', k: 'monika', b: 1, t: 'Sangat Baik', d: 'Jawab benar 9 soal atau lebih di Evaluasi.', s: 'Sembilan dari sepuluh. Aku sampai ingin menyimpan lembar jawabanmu.', p: c => [c.ev, 9] },
+  { id: 'ev10', g: 'evaluasi', k: 'monika', b: 1, t: 'Sempurna', d: 'Jawab benar semua soal Evaluasi.', s: 'Sepuluh dari sepuluh. Aku tidak menemukan celah di jawabanmu.', p: c => [c.ev, EVAL_N] },
+  { id: 'h3', g: 'harian', k: 'monika', b: 1, t: 'Tiga hari', d: 'Kerjakan Harian 3 hari berturut-turut.', s: 'Tiga hari berturut-turut kamu datang. Aku mulai hafal jam kedatanganmu.', p: c => [c.hb, 3] },
+  { id: 'h7', g: 'harian', k: 'monika', b: 1, t: 'Seminggu penuh', d: 'Kerjakan Harian 7 hari berturut-turut.', s: 'Seminggu penuh. Soalnya kecil, tapi datang tiap hari itu yang berarti.', p: c => [c.hb, 7] },
+  { id: 'h30', g: 'harian', k: 'monika', b: 1, t: 'Sebulan penuh', d: 'Kerjakan Harian 30 hari berturut-turut.', s: 'Tiga puluh hari tanpa putus. Orang lain mungkin kaget, aku tidak.', p: c => [c.hb, 30] },
+  { id: 'h60', g: 'harian', k: 'monika', b: 1, t: 'Dua bulan', d: 'Kerjakan Harian 60 hari berturut-turut.', s: 'Enam puluh hari. Terima kasih sudah datang. Besok kutunggu lagi.', p: c => [c.hb, 60] },
+  { id: 'colek', g: 'rahasia', k: 'natsuki', secret: 1, t: 'Iseng', d: 'Colek karakter berulang kali sampai ia bereaksi.', s: 'Kamu iseng banget, ya. Nyolek-nyolek orang sampai dia ngomel.', p: c => [c.n('pk'), 1] },
+  { id: 'colek4', g: 'rahasia', k: 'monika', secret: 1, t: 'Semua kena', d: 'Colek keempat karakter sampai bereaksi.', s: 'Kami berempat sudah kamu colek. Anggap saja itu salam resmi klub ini.', p: c => [c.n('pk'), 4] },
+  { id: 'ulang', g: 'rahasia', k: 'sayori', secret: 1, t: 'Putar ulang', d: 'Tamatkan Cerita untuk kedua kalinya.', s: 'Kamu main dari awal lagi! Aku senang, kayak ketemu teman lama. Hehe.', p: c => [c.n('tm'), 2] }
+];
+const Ach = {
+  hold: false, q: [], busy: false,   // hold = soal berwaktu sedang berjalan: kartu ditahan sampai layar hasil atau pindah layar
+  data: () => { const v = store.get('tkm_ach', null); return v && v.u && v.n ? v : null },
+  ctx: d => ({ d, n: k => d.n[k]?.length || 0, sp: Story.prog(), ch: new Set(store.get('tkm_ch', [])), bs: store.get('tkm_latihan_best', 0), bw: store.get('tkm_latihan_best_w', 0), bc: store.get('tkm_chain_best', null)?.n || 0, ev: store.get('tkm_eval_best', null) ?? 0, hb: Daily.data().best }),
+  check() {   // dipanggil tiap pindah layar dan setelah catatan baru. Data pertama kali dibuat: yang sudah terpenuhi dari progres lama dibuka sekaligus (waktu 0) dengan satu kartu ringkasan
+    let d = Ach.data(); const first = !d; if (first) d = { u: {}, n: { tm: Story.prog().done ? [0] : [] }, v: 1 };
+    const c = Ach.ctx(d), got = ACH.filter(a => { if (d.u[a.id] != null) return false; const [x, y] = a.p(c); return x >= y });
+    got.forEach(a => d.u[a.id] = first ? 0 : Date.now());
+    if (first || got.length) store.set('tkm_ach', d);
+    if (got.length) Ach.q.push(...(first ? [{ old: got.length }] : got));
+    Ach.next();
+  },
+  add(k, ...v) {   // catat nilai unik untuk pencatat k, lalu periksa
+    const d = Ach.data() || (Ach.check(), Ach.data()) || { u: {}, n: {}, v: 1 }, a = d.n[k] ||= [];
+    v.forEach(x => a.includes(x) || a.push(x)); store.set('tkm_ach', d); Ach.check();
+  },
+  next() {   // satu kartu per giliran; tiga atau lebih yang menunggu digabung jadi satu kartu
+    if (Ach.hold || Ach.busy || !Ach.q.length) return;
+    Ach.busy = true;
+    setTimeout(() => {   // jeda singkat supaya tidak bertumpuk dengan suara dan animasi layar hasil
+      if (Ach.hold) { Ach.busy = false; return }
+      const q = Ach.q.splice(0, Ach.q.length > 2 ? Ach.q.length : 1), a = q[0], many = q.length > 1, t = Ach.el ||= stage.appendChild(Object.assign(document.createElement('div'), { id: 'achtoast', role: 'status' }));
+      t.innerHTML = `${a.old || many ? `<span class="aav ai" aria-hidden="true">${ICO.cup}</span>` : `<img class="aav" src="assets/img/credit/${a.k}.png" alt="" width="44" height="44">`}<div class="atx"><small>${a.old ? 'Dari progres sebelumnya' : 'Achievement terbuka'}</small><b>${a.old ? a.old + ' achievement terbuka' : many ? q.length + ' sekaligus' : a.t}</b><span>${a.old ? 'Syaratnya sudah kamu penuhi. Daftarnya ada di ikon piala di menu.' : many ? q.map(x => x.t).join(', ') : a.s}</span></div>`;
+      void t.offsetWidth; t.classList.add('on'); Snd.cue('badge');
+      setTimeout(() => { t.classList.remove('on'); setTimeout(() => { t.innerHTML = ''; Ach.busy = false; Ach.next() }, 450) }, 4800);
+    }, 900);
+  }
+};
+function buildAch() {
+  const el = $('#ach'), d = Ach.data() || { u: {}, n: {} }, c = Ach.ctx(d), n = ACH.filter(a => d.u[a.id] != null).length,
+    fd = ts => new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+    row = a => {
+      const ts = d.u[a.id], un = ts != null, [x, y] = a.p(c), sec = a.secret && !un, bar = !un && !sec && y > 1,
+        st = un ? (ts ? 'Terbuka ' + fd(ts) : 'Terbuka dari progres sebelumnya') : bar ? `${a.b ? 'Terbaik ' : ''}${Math.min(x, y)} / ${y}` : 'Belum terbuka';
+      return `<li class="arow${un ? ' on' : ''}">${sec ? '<span class="aav q" aria-hidden="true">?</span>' : `<img class="aav" src="assets/img/credit/${a.k}.png" alt="" width="44" height="44">`}<div class="atx"><b>${sec ? '???' : a.t}</b><span>${sec ? 'Achievement rahasia. Temukan sendiri.' : a.d}</span><em>${st}</em>${bar ? `<i class="apr" aria-hidden="true"><u style="width:${Math.min(x / y, 1) * 100}%"></u></i>` : ''}</div></li>`;
+    };
+  el.innerHTML = `<div class="mbg"></div><div class="top"><button class="btn sm" id="aback">◀ MENU</button><b id="atitle">ACHIEVEMENT</b></div>
+  <div class="setcard acard" tabindex="0" role="region" aria-label="Daftar achievement"><div class="asum"><b>${n} / ${ACH.length}</b><span>achievement terbuka</span><i class="abar" aria-hidden="true"><u style="width:${n / ACH.length * 100}%"></u></i></div>
+    ${Object.keys(AG).map(g => `<section><h3>${AG[g]}</h3><ul class="alist">${ACH.filter(a => a.g === g).map(row).join('')}</ul></section>`).join('')}
+  </div>`;
+  $('#aback').onclick = () => { Snd.sfx('select'); go('menu') };
+  document.onkeydown = e => { if (el.classList.contains('on') && e.key === 'Escape') $('#aback').click() };
+  scene = { cleanup() { document.onkeydown = null; el.innerHTML = '' } };
+  el.classList.add('on');
+}
+
 /* PANDUAN: tutorial empat halaman. Tampil otomatis satu kali (tkm_intro): pemain baru dan pemain lama yang belum pernah melihatnya. Bisa dibuka lagi dari Pengaturan. */
 const TOUR = [
   { t: 'SELAMAT DATANG', say: [['Hai, aku Sayori. Panduan ini tidak sampai satu menit.', 'cheer']], b: '<p>Di klub ini, empat anggota membantumu belajar gerbang logika: AND, OR, NOT, dan kawan-kawannya.</p><p>Gerbang logika menentukan sinyal keluar dari satu atau beberapa sinyal masuk. Alarm, saklar tangga, dan PLC di pabrik memakainya.</p>' },
   { t: 'URUTAN BELAJAR', say: [['Paling mudah: Materi, Simulasi, Latihan, lalu Evaluasi. Mau ditemani cerita? Mulai dari Cerita.', 'happy']], b: [['Cerita', 'Ikuti kisahnya bersama keempat anggota klub.'], ['Materi', 'Sayori: 11 halaman dan kartu ulang.'], ['Simulasi', 'Yuri: nyalakan saklar, lihat LED menyala.'], ['Latihan', 'Natsuki: soal acak, 3 nyawa. Ada mode Waktu dan Berantai.'], ['Evaluasi', 'Monika: 10 soal dan nilai akhir.']] },
   { t: 'CARA MAIN', say: [['Aku sering salah, jadi tenang saja. Di Latihan, nyawa habis cuma berarti mulai lagi dengan soal yang diacak.', 'calm']], b: [['Dialog', 'Klik kotak dialog untuk lanjut. Klik karakter untuk mengajaknya mengobrol.'], ['Soal', 'Pilih jawaban, lalu tekan CEK JAWABAN. Di Latihan, jawaban salah mengurangi nyawa.'], ['Kembali', 'Tombol ◀ MENU di kiri atas, atau tombol Esc di keyboard.']] },
-  { t: 'PETA DAN PENGATURAN', say: [['Itu saja. Aku tunggu di Materi.', 'cheer']], b: [['Harian', 'Satu soal per hari lewat tombol HARIAN. Jawab tiap hari untuk menjaga hari beruntun.'], ['Peta', 'Ikon peta di pojok kanan atas menu. Isinya bagian yang sudah dicoba dan skor terbaik. Kemajuan tersimpan di browser ini dan hilang bila datanya dihapus.'], ['Pengaturan', 'Ikon roda gigi di sebelah peta. Atur suara dan tampilan, pasang game ke layar utama, atau buka panduan ini lagi.']] }
+  { t: 'PETA DAN PENGATURAN', say: [['Itu saja. Aku tunggu di Materi.', 'cheer']], b: [['Harian', 'Satu soal per hari lewat tombol HARIAN. Jawab tiap hari untuk menjaga hari beruntun.'], ['Peta', 'Ikon peta di pojok kanan atas menu. Isinya bagian yang sudah dicoba dan skor terbaik. Kemajuan tersimpan di browser ini dan hilang bila datanya dihapus.'], ['Pengaturan', 'Ikon roda gigi di sebelah peta. Atur suara dan tampilan, pasang game ke layar utama, atau buka panduan ini lagi.'], ['Achievement', 'Ikon piala di kanan peta. Isinya daftar achievement.']] }
 ];
 SC.tutor = () => {
   store.set('tkm_intro', 1);
@@ -218,7 +304,7 @@ function scaffold(id) {
     const now = performance.now(); if (!d.q.length) { pk = now - pkT < 2600 ? pk + 1 : 1; pkT = now } // klik yang hanya mempercepat ketikan juga terhitung
     if (d.typing || d.q.length) { d.advance(); return }
     Snd.sfx('select');
-    if (pk >= 3 && D[m.key].poke) { const [t, e] = pick(D[m.key].poke); d.line(t, e) } else talk();
+    if (pk >= 3 && D[m.key].poke) { const [t, e] = pick(D[m.key].poke); d.line(t, e); Ach.add('pk', m.key) } else talk();
   };
   const back = () => { Snd.sfx('cancelMenu'); go(id === 'simulasi' ? 'simpick' : 'menu') };   // Simulasi Dasar mandiri kembali ke pemilih mode
   $('#back').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
@@ -259,7 +345,7 @@ SC.materi = () => {
       <button class="fcard in p${Math.min(total - k - 1, 2)}" id="fcd" aria-label="Kartu ${k + 1} dari ${total}. Tekan untuk membalik"><span class="fcin"><span class="ff front"><small class="ft">Pertanyaan</small><span class="fx">${C.f}</span></span><span class="ff back" aria-hidden="true"><small class="ft">Jawaban</small><span class="fx">${C.b}</span></span></span></button>
       <div class="fcb"><button class="btn fca" id="fcp" aria-label="Kartu sebelumnya"${k ? '' : ' disabled'}>${tri(0)}</button><span class="fcn">${k + 1} / ${total}</span><button class="btn fca" id="fcn" aria-label="Kartu berikutnya"${k < total - 1 ? '' : ' disabled'}>${tri(1)}</button></div></div>`;
       const fd = $('#fcd'); let back = false;
-      fd.onclick = () => { back = !back; Snd.sfx('openOS'); fd.classList.toggle('flip', back); $('.back', fd).toggleAttribute('aria-hidden', !back); $('.front', fd).toggleAttribute('aria-hidden', back); fd.setAttribute('aria-label', back ? 'Jawaban: ' + $('.back .fx', fd).textContent : `Kartu ${k + 1} dari ${total}. Tekan untuk membalik`) };
+      fd.onclick = () => { back = !back; Snd.sfx('openOS'); if (back) Ach.add('fc', deck[k]); fd.classList.toggle('flip', back); $('.back', fd).toggleAttribute('aria-hidden', !back); $('.front', fd).toggleAttribute('aria-hidden', back); fd.setAttribute('aria-label', back ? 'Jawaban: ' + $('.back .fx', fd).textContent : `Kartu ${k + 1} dari ${total}. Tekan untuk membalik`) };
       const go = d => { if (k + d < 0 || k + d >= total) return; k += d; Snd.sfx('flip_page'); card() };
       $('#fcx').onclick = quit; $('#fcp').onclick = () => go(-1); $('#fcn').onclick = () => go(1);
       S.panel.onkeydown = e => { if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1) };
@@ -279,7 +365,7 @@ SC.materi = () => {
     const extra = []; // tonggak kemajuan: separuh jalan & halaman terakhir
     if (p === 5 && !ms.has('h')) { ms.add('h'); extra.push([pick(D.sayori.half), 'cheer']) }
     if (p === MATERI.length - 1 && !ms.has('e')) { ms.add('e'); extra.push([pick(D.sayori.end), 'happy'], [FLASH_SAY.go, 'cheer']) }
-    S.d.say([...intro, ...(seen.has(p) ? [[pick(D.sayori.again), 'happy'], [P.say[0], P.e]] : [[P.say[0], P.e], ex, [P.say[1], P.e]]), ...extra, ...SL.materiPage(p, !seen.has(p)), ...(p === MATERI.length - 1 ? SL.materiEnd() : [])]); seen.add(p);
+    S.d.say([...intro, ...(seen.has(p) ? [[pick(D.sayori.again), 'happy'], [P.say[0], P.e]] : [[P.say[0], P.e], ex, [P.say[1], P.e]]), ...extra, ...SL.materiPage(p, !seen.has(p)), ...(p === MATERI.length - 1 ? SL.materiEnd() : [])]); seen.add(p); Ach.add('mp', p);
   };
   show([...entryExtra('sayori'), ...pick(D.sayori.intro), ...SL.enter('materi')]);
 };
@@ -304,7 +390,7 @@ SC.simulasi = () => {
       const i = +w.dataset.i; v[i] ^= 1; togg++; draw(); Snd.sfx(v[i] ? 'metronomeBar' : 'metronomeBeat');
       const o = F[g](v[0], v[1]), key = g === 'NOT' ? '' + v[0] : '' + v[0] + v[1], set = combos[g] ??= new Set(); set.add(key);
       let line, isFull = false;
-      if (set.size === (g === 'NOT' ? 2 : 4) && !full.has(g)) { full.add(g); isFull = true; line = full.size === GL.length ? DY.all : pick(DY.explored).replace('{g}', g) }
+      if (set.size === (g === 'NOT' ? 2 : 4) && !full.has(g)) { full.add(g); Ach.add('gt', g); isFull = true; line = full.size === GL.length ? DY.all : pick(DY.explored).replace('{g}', g) }
       else line = Math.random() < .5 ? pick(DY.insight[g].slice(o ? 1 : 0, o ? 2 : 1)) : pick(o ? DY.on : DY.off).replace('{s}', st()).replace('{y}', o);
       if (Story.on && !simOk && met()) { simOk = true; S.d.say(ST.sim.ok) }
       else if (togg === 8) S.d.line(DY.milestone.toggles, 'happy');
@@ -449,7 +535,7 @@ const starSnd = n => { for (let k = 0; k < n; k++) setTimeout(() => Snd.cue('sta
 SC.latihan = () => {
   const S = scaffold('latihan'), DN = D.natsuki, N = 8, W = () => mode === 'waktu', C = () => mode === 'berantai', lv = () => Math.floor(i / 4) + 1, bk = () => W() ? 'tkm_latihan_best_w' : 'tkm_latihan_best', best = () => store.get(bk(), 0), LIM = { tt: 45, det: 45, match: 45, led: 35 };   // detik per soal di Mode Waktu
   let qs, i, sc, good, bad, wasBad, mx, heals = 0, lives, mode = 'santai', late = false, tout = 0, tq = 0, tsum = 0, tn = 0, marks = [], hb = 0, cb = false, gap = 9, log = [], pk = -1;   // log: tiap soal yang dijawab (untuk PEMBAHASAN); pk: pilihan terakhir pada soal berjalan; marks: hasil tiap soal (titik progres); hb/cb: lencana Bangkit; gap: jarak sejak tamu terakhir
-  const begin = m => { mode = m || mode; qs = C() ? [] : makeSet(N); heals = 0; i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; lives = 3; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; q() };
+  const begin = m => { mode = m || mode; qs = C() ? [] : makeSet(N); heals = 0; i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; lives = 3; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; Ach.hold = W() || C(); q() };
   const POOL = [[0, 1, 3, 11, 8], [2, 4, 13, 14, 12, 0, 1, 11], [5, 6, 10, 7, 9, 15, 2, 4], [5, 6, 7, 9, 10, 15, 12, 14]];   // Berantai: indeks QGEN per tingkat level
   const gen = () => { const p = POOL[Math.min(lv(), 4) - 1]; let x; for (let t = 0; t < 6; t++) if ((x = QGEN[pick(p)]()).kind !== qs[i - 1]?.kind) break; return x };
   const lim = () => Math.round(Math.max(.6, 1 - .08 * (lv() - 1)) * (LIM[qs[i].kind] || 30));
@@ -499,7 +585,7 @@ SC.latihan = () => {
     S.d.line(pick(DN.review), 'talk');
   };
   const endC = () => {
-    const L = Math.floor((Math.max(tn, 1) - 1) / 4) + 1, pn = store.get('tkm_chain_best', null)?.n || 0, rec = pn > 0 && sc > pn; if (sc > pn) store.set('tkm_chain_best', { n: sc, lv: L });
+    const L = Math.floor((Math.max(tn, 1) - 1) / 4) + 1, pn = store.get('tkm_chain_best', null)?.n || 0, rec = pn > 0 && sc > pn; if (sc > pn) store.set('tkm_chain_best', { n: sc, lv: L }); Ach.hold = false; Ach.check();
     const bn = Math.max(sc, pn), avg = tn ? tsum / tn / 1000 : 0, bd = [rec && ['Rekor baru', 'Lebih jauh dari rekor sebelumnya'], heals && ['Hati pulih ×' + heals, 'Nyawa kembali berkat jawaban beruntun']].filter(Boolean);
     const show = fx => {
     S.panel.innerHTML = `<div class="startcard sc res lres"><h2>RANGKAIAN PUTUS</h2><div class="rbody"><div class="rl"><div class="ring" style="--p:${bn ? sc / bn * 100 : 0}%"><p class="score">${sc}</p></div>${bd.length ? `<div class="bdg" role="list" aria-label="Lencana">${bd.map(([a, b], k) => `<span class="bd" role="listitem" style="--i:${k}" title="${b}" aria-label="${a}: ${b}">${a}</span>`).join('')}</div>` : ''}${rvBtn()}</div><div class="rside"><p class="bestp">${IC.best}Rekor: <b>${bn}</b></p><p class="bestp">${IC.chain}Level tertinggi: <b>${L}</b></p>${mx >= 2 ? `<p class="bestp">Beruntun terbaik: <b>×${mx}</b></p>` : ''}${tn ? `<p class="bestp">${IC.clock.replace('<svg', '<svg class="ck"')}<span>Rata-rata <b>${Math.round(avg)} dtk</b>${tout ? ` · habis waktu <b>${tout}×</b>` : ''}</span></p>` : ''}<button class="btn big" id="go">ULANGI ↻</button><button class="btn sm" id="go2">MODE LAIN</button></div></div></div>`;
@@ -516,6 +602,7 @@ SC.latihan = () => {
     const avg = tn ? tsum / tn / 1000 : 99, stars = out ? 0 : sc >= 7 && avg <= 22 ? 3 : sc >= 5 ? 2 : 1,   // bintang: 3 = skor 7+ dan rata-rata <= 22 dtk, 2 = skor 5+, 1 = selesai, 0 = nyawa habis
       bd = [!out && lives === 3 && ['Hati utuh', 'Tidak kehilangan satu nyawa pun'], !out && lives === 3 || mx < 5 ? 0 : ['Beruntun ×' + mx, mx + ' jawaban benar berturut-turut'], !out && lives === 1 && ['Lolos tipis', 'Selesai dengan satu nyawa tersisa'], !out && sc >= 6 && avg <= 12 && ['Kilat', 'Rata-rata di bawah 12 detik per soal'], W() && !out && !tout && ['Tepat waktu', 'Tidak ada soal yang kehabisan waktu'], !out && cb && ['Bangkit', 'Benar 3 kali berturut-turut setelah 2 kali salah'], rec && ['Rekor baru', 'Mengalahkan skor terbaik sebelumnya']].filter(Boolean),
       nxt = ['Selesaikan semua soal tanpa kehabisan nyawa untuk mendapat bintang.', 'Skor 5 atau lebih untuk bintang kedua.', 'Skor 7 atau lebih dengan rata-rata di bawah 22 detik untuk bintang ketiga.', ''][stars];
+    Ach.hold = false; Ach.add('bd', ...[!out && lives === 3 && 'utuh', mx >= 5 && 'beruntun', !out && lives === 1 && 'tipis', !out && sc >= 6 && avg <= 12 && 'kilat', W() && !out && !tout && 'tepat', !out && cb && 'bangkit'].filter(Boolean));   // kondisinya sama dengan penanda di layar hasil, tetapi "beruntun" tidak ikut tertutup "Hati utuh"
     const show = fx => {
     S.panel.innerHTML = `<div class="startcard sc res lres"><h2>${out ? 'NYAWA HABIS' : W() ? 'Hasil Mode Waktu' : 'Hasil Latihan'}</h2><div class="rbody"><div class="rl"><div class="ring" style="--p:${sc / N * 100}%"><p class="score">${sc} / ${N}</p></div>${bd.length ? `<div class="bdg" role="list" aria-label="Lencana">${bd.map(([a, b], k) => `<span class="bd" role="listitem" style="--i:${k}" title="${b}" aria-label="${a}: ${b}">${a}</span>`).join('')}</div>` : ''}${rvBtn()}</div><div class="rside">${starRow(stars, 3)}${nxt ? `<p class="srule">${nxt}</p>` : ''}${out ? `<p class="bestp">Berhenti di soal ${i} dari ${N}</p>` : ''}<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b></p>${mx >= 2 ? `<p class="bestp">Beruntun terbaik: <b>×${mx}</b></p>` : ''}${tn ? `<p class="bestp">${IC.clock.replace('<svg', '<svg class="ck"')}<span>Rata-rata <b>${Math.round(avg)} dtk</b>${W() && tout ? ` · habis waktu <b>${tout}×</b>` : ''}</span></p>` : ''}<button class="btn big" id="go">ULANGI ↻</button>${Story.on ? '' : `<button class="btn sm" id="go2">${W() ? 'COBA MODE SANTAI' : 'COBA MODE WAKTU'}</button>`}</div></div></div>`;
     $('#go').onclick = () => { Snd.sfx('select'); begin() };
@@ -537,7 +624,7 @@ SC.latihan = () => {
 SC.evaluasi = () => {
   const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => store.get('tkm_eval_best', null); let qs, i, right, log, lastK, late;
   const bestTxt = () => best() == null ? 'Belum ada' : `${best() * 10} (${best()}/${N} benar)`;
-  const begin = () => { qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; q() };
+  const begin = () => { qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; Ach.hold = true; q() };
   const q = () => {
     lastK = -1;
     if (i === 0) S.d.say(pick(DM.start));
@@ -551,7 +638,7 @@ SC.evaluasi = () => {
       onPick: (k, prev) => { lastK = k; if (prev >= 0 && k !== prev) swaps++; if (swaps >= 3 && prev >= 0 && k !== prev) S.d.line(pick(DM.waver), 'wink'); else if (Story.on && swaps === 2 && prev >= 0 && k !== prev) S.d.say(ST.eval.swap); else if (k !== prev && Math.random() < (prev < 0 ? .4 : .85)) S.d.line(pick(prev < 0 ? DM.noted : DM.change), prev < 0 ? 'talk' : pick(['wink', 'talk'])) } });
   };
   const end = () => {
-    const wrong = N - right, gr = GRADES.find(g => right >= g.min), prev = best(), rec = prev != null && right > prev; if (prev == null || right > prev) store.set('tkm_eval_best', right);
+    const wrong = N - right, gr = GRADES.find(g => right >= g.min), prev = best(), rec = prev != null && right > prev; if (prev == null || right > prev) store.set('tkm_eval_best', right); Ach.hold = false; Ach.check();
     const stN = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0, show = fx => {
       S.panel.innerHTML = `<div class="startcard sc res"><h2>HASIL EVALUASI</h2><div class="rg"><div class="rb ok"><span>Benar</span><b>${right}</b></div><div class="rb bad"><span>Salah</span><b>${wrong}</b></div></div>${starRow(stN, 3)}<p class="grade">${gr.t}</p><p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p><div class="rbtn"><button class="btn big" id="go">ULANGI ↻</button><button class="btn" id="rv">PEMBAHASAN</button></div></div>`;
       $('#go').onclick = () => { Snd.sfx('select'); begin() };
@@ -588,7 +675,7 @@ SC.harian = () => {
     renderQ(S.panel, Q, 0, 1, {
       reveal: true,
       onAns: ok => {
-        const d = Daily.save(Daily.data().h, day, ok), st = Daily.streak(d.h, day), mile = DQ_MILE.includes(st);
+        const d = Daily.save(Daily.data().h, day, ok), st = Daily.streak(d.h, day), mile = DQ_MILE.includes(st); Ach.check();
         Snd.cue(ok ? 'ok' : 'bad'); if (mile) setTimeout(() => Snd.cue('badge'), 300);
         S.d.say([[ok ? pick(['Tepat. Satu hari lagi masuk ke hari beruntunmu.', 'Benar. Soal ini sama untuk semua orang hari ini, jadi boleh kamu bahas dengan teman.', 'Betul. Baca juga penjelasannya. Jawaban benar kadang datang dari alasan yang keliru.']) : pick(['Belum tepat. Yang dihitung di hari beruntun itu kamu datang dan menjawab, bukan benar atau salahnya.', 'Salah di soal harian tidak mengurangi apa-apa. Baca penjelasannya, besok jenis soalnya berbeda.']), ok ? 'happy' : 'talk'],
           ...(mile ? [[`${st} hari beruntun. Aku ada di sini setiap kali kamu datang. Kebetulan, memang itu tugasku.`, 'wink']] : st === 1 ? [] : [[`Hari ke-${st}. Kalau besok terlewat, hitungannya mulai dari 1 lagi.`, 'talk']])]);

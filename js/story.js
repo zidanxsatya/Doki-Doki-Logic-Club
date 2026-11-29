@@ -474,4 +474,4 @@ Story.leave = () => { Story.replay = false; Story.on = false; go('peta') };
 Story.record = (k, v) => { const p = Story.prog(); p[k] = v; Story.save(p) };
 
 SC.n_intro = () => narrScene('n_intro'); SC.n_1 = () => narrScene('n_1'); SC.n_2 = () => narrScene('n_2'); SC.n_3 = () => narrScene('n_3'); SC.n_4 = () => narrScene('n_4');
-SC.n_end = () => { const p = Story.prog(); p.step = 0; p.done = true; Story.save(p); narrScene('n_end') };
+SC.n_end = () => { const p = Story.prog(); p.step = 0; p.done = true; Story.save(p); Ach.add('tm', Date.now()); narrScene('n_end') };

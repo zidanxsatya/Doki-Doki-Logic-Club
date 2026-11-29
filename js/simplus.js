@@ -330,7 +330,7 @@ SC.simplus = () => {
     const left = req.filter(r => !tested.has(r)), nextR = left.length ? left[0] : -1, now = built && (solved || !left.length);
     $$('#xtt tr[data-r]', el).forEach(tr => { const r = +tr.dataset.r, t = built && tested.has(r); tr.classList.toggle('tv', t); tr.classList.toggle('tp', built && r === nextR && !solved); if (C) tr.querySelector('.xtgt').textContent = C.y[r] + (t ? ' ✓' : '') });
     $$('.xtg', el).forEach(b => { const i = SIn.findIndex(x => x.id === +b.dataset.id), x = SIn[i]; b.classList.toggle('need', built && nextR >= 0 && !solved && !!x && x.v !== bit(nextR, i)) });
-    if (now && !solved) { solved = true; closeHint(); done.add(C.id); store.set('tkm_ch', [...done]); Sfx('win'); say(`Benar! Semua baris teruji. Tantangan selesai dengan ${G.length} gerbang.`, 'ok') } else if (!now) solved = false;
+    if (now && !solved) { solved = true; closeHint(); done.add(C.id); store.set('tkm_ch', [...done]); Ach.add('nh', ...hn ? [] : [C.id]); Sfx('win'); say(`Benar! Semua baris teruji. Tantangan selesai dengan ${G.length} gerbang.`, 'ok') } else if (!now) solved = false;
     if (built && !solved && nextR >= 0 && lastNR !== nextR) { lastNR = nextR; showRow(nextR) } else if (!built) lastNR = -1;
     const tc = req.length - left.length, nm1 = nextR >= 0 ? SIn.map((x, i) => `${x.name} = ${bit(nextR, i)}`).join(', ') : '';
     msg.textContent = C && built ? (now ? `✓ Selesai! Rangkaian benar dan ${req.length} baris target sudah kamu uji (${G.length} gerbang).` : `Rangkaian sudah benar. Sekarang uji (${tc} / ${req.length}): atur ${nm1}, lalu pastikan X = ${C.y[nextR]}.`)
