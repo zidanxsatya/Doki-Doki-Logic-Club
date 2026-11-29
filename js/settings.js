@@ -37,7 +37,7 @@ const Layout = {
     st.style.cssText = mob
       ? `width:${vw / s}px;height:${vh / s}px;left:0;top:0;margin:0;transform-origin:0 0;transform:${rot ? `translate(${w}px,0) rotate(90deg) ` : ''}scale(${s})`
       : `width:1280px;height:720px;left:50%;top:50%;margin:-360px 0 0 -640px;transform-origin:center;transform:scale(${s})`;
-    st.style.setProperty('--vh', vh / 100 + 'px');   // pengganti satuan vh di CSS: 1% tinggi layar MENDATAR (vh asli = tinggi fisik, salah sumbu saat diputar)
+    st.style.setProperty('--cw', vw / s); st.style.setProperty('--vh', vh / 100 + 'px');   // --cw = lebar kanvas logis (dipakai judul menu HP supaya tidak menabrak tombol HARIAN di kanvas tersempit). --vh: pengganti satuan vh di CSS: 1% tinggi layar MENDATAR (vh asli = tinggi fisik, salah sumbu saat diputar)
     const changed = mob !== this.mobile; this.mobile = mob; this.rot = rot; this.s = s;
     document.body.classList.toggle('m', mob); document.body.classList.toggle('sh', mob && vh <= 400);   // sh = layar mendatar pendek (<= 400 px): soal dipadatkan
     if (changed) dispatchEvent(new Event('layoutchange'));

@@ -1336,3 +1336,65 @@ body:not(.m) .mchar{left:26px;bottom:7px}
 .m .mbtn.sel{transform:translate3d(0,-3px,24px);box-shadow:0 7px 0 var(--ink)}
 @media (hover:hover){.m .mbtn:hover{transform:translate3d(0,-3px,24px);box-shadow:0 7px 0 var(--ink)}}
 .m .mstory:has(.mbtn:hover,.mbtn.sel) .mre{transform:translate3d(0,-3px,24px);box-shadow:0 6px 0 var(--ink)}
+/* v63: achievement (kartu buka dan layar daftar). Gerak hanya transform dan opacity, reduced motion ikut aturan global. */
+#achtoast{position:absolute;right:74px;top:6px;z-index:35;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(640px,calc(100% - 360px));box-sizing:border-box;padding:4px 18px 4px 6px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);opacity:0;transform:translateY(-24px);pointer-events:none;transition:transform .38s var(--ease),opacity .2s}
+#achtoast.on{opacity:1;transform:none}
+#achtoast .aav{width:34px;height:34px;border-width:2px}
+#achtoast .aav.ai svg{width:20px;height:20px}
+#achtoast .atx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:baseline}
+#achtoast .atx small{font-size:12px;white-space:nowrap}
+#achtoast .atx b{font-size:17px;line-height:1.15}
+#achtoast .atx span{grid-column:1/-1;font-size:13px;line-height:1.3}
+#achtoast .atx b,#achtoast .atx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atx{display:flex;flex-direction:column;gap:1px;min-width:0;color:var(--ink)}
+.atx small{font:800 12px/1.3 Nunito,sans-serif}
+.atx b{font:800 19px/1.2 Nunito,sans-serif}
+.atx span{font:700 14px/1.35 Nunito,sans-serif}
+.aav{flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:3px solid var(--ink);object-fit:cover;background:#fff}
+.aav.ai{display:grid;place-items:center;background:var(--pink)}
+.aav.ai svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.aav.q{display:grid;place-items:center;font:800 24px/1 Nunito,sans-serif;color:var(--ink)}
+.acard{padding:16px 18px 10px}
+.acard:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.asum{display:flex;align-items:center;gap:12px;margin:0 0 6px;color:var(--ink)}
+.asum b{font:34px/1 Anton,Impact,sans-serif;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.asum span{font:800 16px/1.2 Nunito,sans-serif;white-space:nowrap}
+.abar,.apr{display:block;box-sizing:border-box;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}
+.abar{flex:1;height:16px}
+.abar u,.apr u{display:block;height:100%;background:var(--pink);text-decoration:none}
+.acard h3{margin:14px 0 8px;font:24px/1 Anton,Impact,sans-serif;letter-spacing:2px;color:var(--ink)}
+.alist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.arow{display:flex;gap:10px;align-items:flex-start;min-width:0;padding:8px 10px;box-sizing:border-box;background:#f6e9f1;border:3px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.arow.on{background:#fff}
+.arow .aav{filter:grayscale(1)}.arow.on .aav{filter:none}
+.arow .atx{flex:1}
+.arow .atx b{font-size:16px}
+.arow .atx span{font-size:13px}
+.arow .atx em{margin-top:2px;font:800 12px/1.3 Nunito,sans-serif;font-style:normal}
+.apr{height:8px;margin-top:3px;border-width:2px;border-radius:5px}
+.m #achtoast{right:50px;top:3px;gap:7px;padding:1px 12px 1px 3px;border-width:2px;border-radius:10px;box-shadow:2px 2px 0 var(--ink);max-width:calc(100% - 200px)}
+.m #achtoast .aav{width:28px;height:28px}
+.m #achtoast .aav.ai svg{width:17px;height:17px}
+.m #achtoast .atx{gap:0 6px}
+.m #achtoast .atx small{font-size:10px}.m #achtoast .atx b{font-size:13px;line-height:1.1}.m #achtoast .atx span{font-size:11px;line-height:1.2}
+.m .aav{width:36px;height:36px;border-width:2px}
+.m .aav.ai svg{width:21px;height:21px}
+.m .aav.q{font-size:20px}
+.m .acard{padding:8px 12px 6px}
+.m .asum{gap:10px;margin-bottom:2px}.m .asum b{font-size:26px}.m .asum span{font-size:13px}
+.m .abar{height:12px;border-width:2px}
+.m .acard h3{margin:8px 0 5px;font-size:18px}
+.m .alist{gap:8px}
+.m .arow{gap:8px;padding:6px 8px;border-width:2px;border-radius:10px;box-shadow:0 2px 0 var(--ink)}
+.m .arow .atx b{font-size:14px}.m .arow .atx span{font-size:12px}.m .arow .atx em{font-size:11px}
+#stage:has(#menu.on) #achtoast{left:14px;right:auto;top:auto;bottom:14px;transform:translateY(24px);max-width:calc(100% - 28px)}
+#stage:has(#menu.on) #achtoast.on{transform:none}
+.m #stage:has(#menu.on) #achtoast{left:8px;right:auto;bottom:8px;max-width:calc(100% - 16px)}
+.m #stage:has(#scene.on #xch) #achtoast{max-width:calc(100% - 422px)}   /* Simulasi+: bilah atas ponsel sudah penuh di kiri, kartu menyempit dan kalimat karakter turun ke dua baris */
+.m #stage:has(#scene.on #xch) #achtoast .atx span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* Panduan halaman 4 punya empat butir: di desktop jarak barisnya dirapatkan supaya kartu tetap di atas kotak dialog (y=498) */
+body:not(.m) .tour .tl{gap:4px 14px}
+body:not(.m) .tour .tpg{margin:6px 0}
+body:not(.m) .tour h2{padding:6px 0;margin-bottom:8px}
+/* Menu HP: tombol piala memanjangkan kelompok tombol atas, jadi di kanvas tersempit (lebar 700, mis. tablet 4:3 atau 16:10) judul dikecilkan secukupnya agar tidak menimpa HARIAN. Sama dengan 38px mulai lebar 731 */
+.m .mtitle h1{font-size:min(38px,calc((var(--cw,800) - 389) * .111px))}

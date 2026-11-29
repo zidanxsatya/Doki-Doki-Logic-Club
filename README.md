@@ -19,7 +19,7 @@ Proyek ini dibuat dengan HTML, CSS, dan JavaScript biasa. Tidak ada framework, d
 
 ## Fitur
 
-Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluasi), ditambah tombol HARIAN, Peta, Pengaturan, dan suara di bagian atas. Susunan menu sama di komputer dan di HP: karakter di sebelah kiri, kartu menu di sebelah kanan dengan sedikit kemiringan. Kartu Cerita menampilkan empat langkah belajar beserta kemajuannya dan tombol MULAI CERITA (LANJUTKAN dan ULANG setelah dimulai). Tiap bagian dipandu satu karakter yang bereaksi terhadap jawaban dan perpindahan antarbagian.
+Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluasi), ditambah tombol HARIAN, Pengaturan, Peta, Achievement, dan suara di bagian atas. Susunan menu sama di komputer dan di HP: karakter di sebelah kiri, kartu menu di sebelah kanan dengan sedikit kemiringan. Kartu Cerita menampilkan empat langkah belajar beserta kemajuannya dan tombol MULAI CERITA (LANJUTKAN dan ULANG setelah dimulai). Tiap bagian dipandu satu karakter yang bereaksi terhadap jawaban dan perpindahan antarbagian.
 
 | Bagian | Pemandu | Isi |
 |---|---|---|
@@ -31,7 +31,7 @@ Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluas
 
 ### Panduan sekali tampil
 
-Saat game dibuka, Sayori membawakan panduan empat halaman (urutan belajar, cara bermain, Tantangan Harian, Peta dan Pengaturan) satu kali saja. Pemain baru dan pemain lama yang belum pernah melihatnya sama-sama mendapatkannya, tanpa menghapus kemajuan mereka. Panduan bisa dilewati kapan saja dan dibuka lagi dari Pengaturan > Panduan dan Aplikasi.
+Saat game dibuka, Sayori membawakan panduan empat halaman (selamat datang, urutan belajar, cara bermain, serta Harian, Peta, Pengaturan, dan Achievement) satu kali saja. Pemain baru dan pemain lama yang belum pernah melihatnya sama-sama mendapatkannya, tanpa menghapus kemajuan mereka. Panduan bisa dilewati kapan saja dan dibuka lagi dari Pengaturan > Panduan dan Aplikasi.
 
 ### Tantangan Harian
 
@@ -40,6 +40,14 @@ Tombol HARIAN di menu memberi satu soal per hari (Monika). Soal dibuat dari tang
 ### Peta Kemajuan
 
 Tombol Peta di menu membuka satu layar ringkas: langkah Cerita yang sudah dicapai, bagian yang sudah dicoba, tantangan Simulasi+ yang selesai (misalnya 9 dari 24), dan skor terbaik tiap mode Latihan serta Evaluasi. Peta juga menampilkan hari beruntun Harian dan baris Kasus Nyata. Setelah Cerita mencapai kasus pertama, ketiga kasus bisa dibuka ulang dari Peta tanpa mengulang Cerita; tombol akhirnya kembali ke Peta dan kemajuan Cerita tidak berubah. Tiap baris lain membuka bagiannya. Peta hanya membaca data yang sudah ada di browser.
+
+### Achievement
+
+Ikon piala di menu (di sebelah kanan Peta) membuka daftar 29 achievement dalam tujuh kelompok: Cerita, Materi, Simulasi, Latihan, Evaluasi, Harian, dan Rahasia. Setiap achievement punya syarat yang tertulis jelas, misalnya membuka seluruh halaman Materi, menyelesaikan 10 tantangan Simulasi+ tanpa HINT, atau mengerjakan Harian 7 hari berturut-turut. Achievement yang belum terbuka menampilkan kemajuannya, misalnya 14 / 24.
+
+Saat sebuah achievement terbuka, kartu kecil muncul di pojok layar dengan satu kalimat dari karakter yang cocok. Pada Latihan Waktu, Latihan Berantai, dan Evaluasi kartu ditahan sampai layar hasil atau sampai pemain pindah layar, supaya tidak menutupi soal yang sedang berjalan. Kalau beberapa achievement terbuka sekaligus, kartunya digabung. Tiga achievement rahasia tampil sebagai "???" sampai terbuka. Achievement tidak memberi hadiah selain pengakuan dan komentar karakter.
+
+Pemain lama yang sudah punya kemajuan sebelum fitur ini ada mendapat achievement yang syaratnya sudah terpenuhi satu kali, lewat satu kartu ringkasan. Daftar dan waktu terbukanya tersimpan di browser (`tkm_ach`).
 
 ### Flash Card
 
@@ -95,8 +103,8 @@ Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, syarat Simulas
 | Latihan | Evaluasi |
 | ![Kasus alarm](docs/screenshots/kasus-alarm.webp) | ![Kasus brankas](docs/screenshots/kasus-brankas.webp) |
 | Kasus nyata: alarm toko | Kasus nyata: brankas klub |
-| ![Tantangan Harian](docs/screenshots/harian.webp) | |
-| Tantangan Harian | |
+| ![Tantangan Harian](docs/screenshots/harian.webp) | ![Achievement](docs/screenshots/achievement.webp) |
+| Tantangan Harian | Achievement |
 
 Tampilan di HP (mendatar, sama saat HP tegak dan diputar):
 
@@ -142,7 +150,7 @@ js/dialogue.js        dialog tiap karakter menurut kepribadiannya
 js/story.js           naskah, alur, dan kartu bab Mode Cerita
 js/settings.js        pengaturan tersimpan dan penyesuaian layout (termasuk memutar tampilan saat HP tegak)
 js/simplus.js         pemilih mode Simulasi dan Simulasi+, daftar tantangan
-js/app.js             menu, navigasi, Peta, panduan, Materi, Simulasi Dasar, Latihan, Evaluasi
+js/app.js             menu, navigasi, Peta, Achievement, panduan, Materi, Simulasi Dasar, Latihan, Evaluasi
 assets/               gambar, audio, font, ikon aplikasi, dan konfigurasi karakter
 docs/screenshots/     gambar untuk README
 CREDITS.md            daftar atribusi aset
@@ -158,6 +166,7 @@ CREDITS.md            daftar atribusi aset
 | Kasus nyata (sinyal, tahap, gerbang jawaban, skenario) | `js/story.js` (konstanta `KASUS`) |
 | Tantangan Simulasi+ | `js/simplus.js` (konstanta `CH`; tiap tantangan punya `id` tetap dan kunci solusi `s` untuk hint tingkat 3) |
 | Isi panduan sekali tampil | `js/app.js` (konstanta `TOUR`) |
+| Daftar achievement, syarat, dan komentar karakter | `js/app.js` (konstanta `ACH`; tiap achievement punya `id` tetap yang tersimpan di `tkm_ach`, jadi jangan diganti atau dipakai ulang) |
 | Jumlah dan durasi soal Evaluasi | `EVAL_N` di `js/content.js`, `EVAL_TIME` di `js/app.js` |
 | Kesulitan Mode Berantai (soal per level, penyusutan waktu, pemulihan nyawa) | `SC.latihan` di `js/app.js` (fungsi `lv`, `lim`, dan `good % 5`) |
 
@@ -179,6 +188,7 @@ Semuanya disimpan di `localStorage` browser pemain. Tidak ada data yang dikirim 
 | `tkm_seen` | Bagian yang pernah dibuka, dipakai Peta |
 | `tkm_intro` | Penanda panduan sudah ditampilkan satu kali |
 | `tkm_daily` | Riwayat Tantangan Harian (tanggal, benar atau salah) dan hari beruntun terbaik |
+| `tkm_ach` | Achievement yang sudah terbuka (id dan waktu terbuka) dan catatan pendukungnya, misalnya halaman Materi yang sudah dibuka |
 
 ## Atribusi dan hak cipta
 
