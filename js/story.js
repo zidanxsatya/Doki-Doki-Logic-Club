@@ -36,7 +36,14 @@ const preloadPortraits = () => { Object.keys(PORT).forEach(k => new Set([...Obje
 
 /* kemajuan cerita (localStorage: tkm_story) */
 /* v33 menyisipkan 4 langkah (3 kasus + jembatan) sebelum Evaluasi: simpanan lama (tanpa v) digeser sekali */
-Story.prog = () => { const p = store.get(Story.key, null); if (!p) return { step: 0, done: false, lat: null, ev: null, v: 2 }; if (p.v !== 2) { if (p.step >= 7) p.step += 4; p.v = 2; Story.save(p) } return p };
+Story.prog = () => {   // v64: simpanan rusak (bukan objek, langkah di luar daftar, angka salah tipe) dibaca sebagai belum mulai atau dibetulkan; dulu langkah rusak membuat go(undefined) mengunci navigasi
+  const p = store.get(Story.key, null, isObj), fresh = () => ({ step: 0, done: false, lat: null, ev: null, v: 2 }), num = (v, hi) => Number.isInteger(v) && v >= 0 && v <= hi ? v : null;
+  if (!p || !nat(p.step)) return fresh();
+  if (p.v !== 2) { if (p.step >= 7) p.step += 4; p.v = 2; if (p.step < STEPS.length) Story.save(p) }
+  if (p.step >= STEPS.length) return fresh();
+  p.done = !!p.done; p.lat = num(p.lat, 8); p.ev = num(p.ev, EVAL_N); p.kasus = num(p.kasus, 3) ?? 0;
+  return p
+};
 Story.save = p => store.set(Story.key, p);
 Story.start = fresh => { const p = Story.prog(); if (fresh) { p.step = 0; Story.save(p) } Story.on = true; preloadPortraits(); preloadExpr(); go(STEPS[p.step]) };
 Story.advance = () => { const p = Story.prog(); p.step = Math.min(p.step + 1, STEPS.length - 1); Story.save(p); Story.on = true; go(STEPS[p.step]) };
@@ -85,7 +92,7 @@ const CHAPS = {
   }
 };
 Story.chap = async (id, run, fade) => {   // selalu memanggil run() tepat sekali; kartu hanya untuk 4 bab di Mode Cerita
-  const n = CHAPI.indexOf(STEPS.indexOf(id)) + 1, K = CHAPS[id]; let ran = false, c; const go1 = () => { if (!ran) { ran = true; run() } };
+  const n = CHAPI.indexOf(STEPS.indexOf(id)) + 1, K = CHAPS[id]; let ran = false, bad = false, c; const go1 = () => { if (!ran) { ran = true; try { run() } catch (e) { bad = true; throw e } } };
   if (!Story.on || !n || !K) return go1();
   try {
     const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -102,7 +109,7 @@ Story.chap = async (id, run, fade) => {   // selalu memanggil run() tepat sekali
       c.addEventListener('click', skip); addEventListener('keydown', key, true);
     });
     K.pre?.(c); go1(); await wait(16); c.classList.add('out'); await wait(rm ? 200 : K.out);
-  } catch (e) { console.warn('kartu bab', e) }
+  } catch (e) { if (bad) throw e; console.warn('kartu bab', e) }   // v64: galat dari run() (membangun layar) diteruskan ke go(); galat kartu saja cukup dicatat
   finally { c?.remove(); go1() }
 };
 Story.menuSub = () => { const p = Story.prog(); return p.step > 0 ? `Lanjutkan: ${STEP_NAME[STEPS[p.step]]}` : p.done ? `Selesai · nilai ${p.ev * 10}` : 'Bersama keempat karakter' };

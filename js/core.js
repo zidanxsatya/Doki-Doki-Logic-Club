@@ -5,7 +5,9 @@ const pick = a => a[Math.random() * a.length | 0];
 const rnd = () => Math.random() < .5 ? 0 : 1;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
 const bag = a => { let q = []; return () => (q.length || (q = shuffle(a)), q.pop()) }; // acak tanpa ulang sampai semua terpakai
-const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+const isObj = v => v != null && typeof v == 'object' && !Array.isArray(v), nat = v => Number.isInteger(v) && v >= 0;
+/* get(kunci, bawaan, ok): simpanan yang rusak atau tidak cocok diganti bawaan. Tanpa ok, tipenya harus sama dengan bawaan (larik dan objek dibedakan); bawaan null menerima apa saja. wipe: hapus semua kemajuan, pengaturan tetap */
+const store = { get: (k, d, ok) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null || (ok ? !ok(v) : d != null && (typeof v != typeof d || Array.isArray(v) != Array.isArray(d))) ? d : v } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } }, wipe: () => { try { Object.keys(localStorage).filter(k => k.startsWith('tkm_') && k != 'tkm_settings').forEach(k => localStorage.removeItem(k)) } catch { } } };
 
 /* Atlas (PNG + XML Sparrow) */
 const _img = {}, _atl = {};
@@ -88,7 +90,7 @@ class Character {
 }
 
 /* Audio: satu musik aktif, fade antar halaman */
-const clamp01 = v => Math.max(0, Math.min(1, v));
+const clamp01 = v => Math.max(0, Math.min(1, +v || 0));   // bukan angka atau NaN jadi 0: volume NaN membuat peramban melempar galat
 const Snd = {
   m: null, cur: null, mg: 1, MG: { A_Story_of_Everyday_Life: .55, A_Wonderful_Happening: .55 }, mv: .55, sv: .7, muted: false, ac: null, g: null, buf: {}, last: {}, // mv = volume MUSIK, sv = volume EFEK SUARA (diatur di Pengaturan, saling terpisah)
   // fade berbasis waktu pada pengali per-lagu a._k (0..1); volume nyata = _k * slider musik * gain lagu -> slider tetap berlaku di tengah transisi

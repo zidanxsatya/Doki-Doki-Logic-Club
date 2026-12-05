@@ -87,6 +87,7 @@ Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, syarat Simulas
 - Mode tampilan: jendela atau layar penuh (layar penuh tidak tersedia di Safari iPhone dan iPad).
 - Tata letak: otomatis, desktop, atau mobile. Mode mobile selalu memakai tata letak mendatar. Kalau HP dipegang tegak, tampilan diputar 90 derajat lewat CSS (tepi atas game ada di sisi kanan layar), jadi cukup memiringkan HP ke kiri, dan kunci rotasi layar tidak mengganggu. Mode otomatis memilih mobile pada layar sentuh kecil dan pada jendela mendatar yang lebih sempit dari 768 px; jendela desktop yang tinggi dan sempit tetap memakai tata letak desktop.
 - Panduan dan Aplikasi: membuka panduan lagi dan, bila browser mendukung, memasang game ke perangkat.
+- Data Permainan: tombol Hapus progres menghapus kemajuan Cerita, skor, tantangan, Harian, dan Achievement di perangkat itu setelah satu konfirmasi, lalu memuat ulang. Pengaturan tetap tersimpan dan Panduan tampil lagi. Ini juga jalan pulih bila data tersimpan rusak.
 - Semua pengaturan tersimpan di browser.
 
 ## Tampilan
@@ -174,7 +175,7 @@ Menambah kartu Flash Card cukup dengan menambah satu objek ke daftar `FLASH`.
 
 ## Data yang disimpan
 
-Semuanya disimpan di `localStorage` browser pemain. Tidak ada data yang dikirim ke server. Kalau data browser dihapus, kemajuan ikut hilang.
+Semuanya disimpan di `localStorage` browser pemain. Tidak ada data yang dikirim ke server. Kalau data browser dihapus, kemajuan ikut hilang. Nilai tersimpan yang rusak atau bertipe salah diabaikan dan diganti nilai bawaan.
 
 | Kunci | Isi |
 |---|---|

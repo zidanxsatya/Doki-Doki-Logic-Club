@@ -1398,3 +1398,6 @@ body:not(.m) .tour .tpg{margin:6px 0}
 body:not(.m) .tour h2{padding:6px 0;margin-bottom:8px}
 /* Menu HP: tombol piala memanjangkan kelompok tombol atas, jadi di kanvas tersempit (lebar 700, mis. tablet 4:3 atau 16:10) judul dikecilkan secukupnya agar tidak menimpa HARIAN. Sama dengan 38px mulai lebar 731 */
 .m .mtitle h1{font-size:min(38px,calc((var(--cw,800) - 389) * .111px))}
+/* v64: Hapus progres di Pengaturan. Tombol konfirmasi memakai merah muda yang sama dengan jawaban salah (teks tinta, kontras 6,6) */
+.btn.danger,.btn.danger:hover:not(:disabled){background:#ff9aa8}
+.srow small.warn{opacity:1}
