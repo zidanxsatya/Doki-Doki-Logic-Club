@@ -29,6 +29,7 @@ const Daily = {
   },
   week: (h, t) => Array.from({ length: 7 }, (_, k) => { const d = t - 6 + k; return d === t && h[d] == null ? 'now' : h[d] === 1 ? 'ok' : h[d] === 0 ? 'bad' : 'miss' })
 };
+const evBest = () => store.get('tkm_eval_best', null, nat), chBest = () => store.get('tkm_chain_best', null, v => isObj(v) && nat(v.n) && nat(v.lv));   // v64: skor terbaik Evaluasi dan Berantai; simpanan yang bentuknya salah dibaca sebagai belum dicoba
 const DQ_SLOTS = [0, 'E', 11, 4, 5, 'E', 1, 13, 12, 'E', 6, 14, 3, 15];   // siklus 14 hari: 11 jenis soal pilihan ganda dari QGEN (tiap jenis tidak muncul lagi dalam 14 hari) + 3 hari soal Evaluasi
 const dailyQ = day => {   // soal hari ini dibuat dari benih nomor hari: soal dan urutan pilihan sama seharian, beda tiap hari
   const mod = (a, n) => ((a % n) + n) % n, m = mod(day, DQ_SLOTS.length), slot = DQ_SLOTS[m]; let x = day * 2654435761 >>> 0;
@@ -49,6 +50,8 @@ async function go(id) {
   if (busy) { if (id !== curId) pend = id; return }   // klik saat transisi: yang terakhir diantre, bukan dibuang
   busy = true; pend = null; if (!/^k_/.test(id)) Story.replay = false;   // ulang kasus dari Peta hanya berlaku di layar kasus
   const f = $('#fade'), soft = Story.on && id !== 'menu' && id !== 'settings' && id !== 'peta' && id !== 'ach'; clearTimeout(f._st); f.classList.toggle('soft', soft); f.classList.add('on'); await wait(soft ? 400 : 240);   // v55: di Mode Cerita layar memudar lembut (tanpa iris), bukan menyapu
+  let ok = false;
+  try {   // v64: galat saat membangun layar dulu membuat busy dan #fade menggantung selamanya (layar hitam, klik hanya diantre)
   if (id !== 'menu' && id !== 'settings' && id !== 'peta' && id !== 'ach') await Promise.all([warm, !Story.on && M[id] && loadChar(M[id].key)]);   // hanya sprite karakter layar ini yang ditunggu
   if (scene) { scene.cleanup(); scene = null }
   $$('.screen').forEach(s => s.classList.remove('on'));
@@ -57,7 +60,10 @@ async function go(id) {
   else if (id === 'peta') { buildPeta(); scrollHint('#peta') }
   else if (id === 'ach') { buildAch(); scrollHint('#ach') }
   else { markSeen(id); if (id !== 'simpick' && id !== 'tutor' && id !== 'harian') { Journey.prev = Journey.last; Journey.last = id === 'simplus' ? 'simulasi' : id } const run = () => { SC[id](); Snd.music(Story.on && SM[id] || (M[id] ? M[id].music : /^sim(pick|plus)$/.test(id) ? M.simulasi.music : 'Lunchbox')) }; await Story.chap(id, run, f) }
-  curId = id; await wait(soft ? 160 : 40); f.classList.remove('on'); if (soft) f._st = setTimeout(() => f.classList.remove('soft'), 700); busy = false;
+  curId = id; await wait(soft ? 160 : 40); ok = true
+  } catch (e) { console.error(e); if (scene) { try { scene.cleanup() } catch { } scene = null } }
+  finally { f.classList.remove('on'); if (soft) f._st = setTimeout(() => f.classList.remove('soft'), 700); busy = false }
+  if (!ok) return id === 'menu' ? go('settings') : id === 'settings' ? undefined : go('menu');   // layar gagal: kembali ke menu; menu gagal: Pengaturan (punya Hapus progres dan tidak bergantung pada data kemajuan)
   Ach.hold = false; Ach.check();   // layar baru sudah tampil: kartu achievement yang ditahan boleh keluar, dan data lama diperiksa
   if (pend && pend !== id) go(pend)
 }
@@ -106,7 +112,7 @@ function scrollHint(sel) {
 }
 function buildPeta() {
   const el = $('#peta'), seen = store.get('tkm_seen', {}), sp = Story.prog(), done = new Set(store.get('tkm_ch', [])), nCh = CH.filter(c => done.has(c.id)).length, nS = sp.done ? STEPS.length : sp.step,
-    bs = store.get('tkm_latihan_best', 0), bw = store.get('tkm_latihan_best_w', 0), bc = store.get('tkm_chain_best', null), ev = store.get('tkm_eval_best', null),
+    bs = store.get('tkm_latihan_best', 0), bw = store.get('tkm_latihan_best_w', 0), bc = chBest(), ev = evBest(),
     st = (a, b) => `<span class="pst ${a ? 'on' : ''}">${a ? '✓ ' : ''}${b}</span>`, lat = (n, v) => `<span class="pst ${v ? 'on' : ''}">${n}: ${v ? v + ' / ' + N8 : 'belum dicoba'}</span>`, N8 = 8,
     dd = Daily.data(), dday = Daily.day(), dstr = Daily.streak(dd.h, dday), kOpen = sp.done || sp.step >= STEPS.indexOf('k_alarm'), kDone = sp.done ? 3 : sp.kasus || 0,
     row = (go, name, body) => `<button class="prow" data-go="${go}"><b class="prn">${name}</b><span class="pb">${body}</span><span class="pg">BUKA</span></button>`;
@@ -167,8 +173,8 @@ const ACH = [
 ];
 const Ach = {
   hold: false, q: [], busy: false,   // hold = soal berwaktu sedang berjalan: kartu ditahan sampai layar hasil atau pindah layar
-  data: () => { const v = store.get('tkm_ach', null); return v && v.u && v.n ? v : null },
-  ctx: d => ({ d, n: k => d.n[k]?.length || 0, sp: Story.prog(), ch: new Set(store.get('tkm_ch', [])), bs: store.get('tkm_latihan_best', 0), bw: store.get('tkm_latihan_best_w', 0), bc: store.get('tkm_chain_best', null)?.n || 0, ev: store.get('tkm_eval_best', null) ?? 0, hb: Daily.data().best }),
+  data: () => store.get('tkm_ach', null, v => isObj(v) && isObj(v.u) && isObj(v.n) && Object.values(v.u).every(Number.isFinite) && Object.values(v.n).every(Array.isArray)),   // v64: waktu buka berupa angka, catatan berupa larik; selain itu dibuat ulang kosong
+  ctx: d => ({ d, n: k => d.n[k]?.length || 0, sp: Story.prog(), ch: new Set(store.get('tkm_ch', [])), bs: store.get('tkm_latihan_best', 0), bw: store.get('tkm_latihan_best_w', 0), bc: chBest()?.n || 0, ev: evBest() ?? 0, hb: Daily.data().best }),
   check() {   // dipanggil tiap pindah layar dan setelah catatan baru. Data pertama kali dibuat: yang sudah terpenuhi dari progres lama dibuka sekaligus (waktu 0) dengan satu kartu ringkasan
     let d = Ach.data(); const first = !d; if (first) d = { u: {}, n: { tm: Story.prog().done ? [0] : [] }, v: 1 };
     const c = Ach.ctx(d), got = ACH.filter(a => { if (d.u[a.id] != null) return false; const [x, y] = a.p(c); return x >= y });
@@ -245,6 +251,7 @@ function buildSettings() {
     <div class="srow"><label>Mode Tampilan</label><div class="seg" id="sdisp"><button class="btn sm" data-v="window">Jendela</button><button class="btn sm" data-v="full">Fullscreen</button></div><small id="fsn"></small></div>
     <div class="srow"><label>Tata Letak</label><div class="seg" id="slay"><button class="btn sm" data-v="auto">Otomatis</button><button class="btn sm" data-v="desktop">Desktop</button><button class="btn sm" data-v="mobile">Mobile / Android</button></div><small>Otomatis menyesuaikan ukuran layar. Pilih Mobile / Android untuk tampilan ponsel.</small></div>
     <div class="srow"><label>Panduan dan Aplikasi</label><div class="seg"><button class="btn sm" id="stour">Lihat panduan</button><button class="btn sm" id="sinst" hidden>Pasang di perangkat</button></div><small id="insn"></small></div>
+    <div class="srow"><label>Data Permainan</label><div class="seg"><button class="btn sm" id="sreset">Hapus progres</button><button class="btn sm" id="sno" hidden>Batal</button></div><small id="rsn" aria-live="polite"></small></div>
   </div>
   <div class="setcard credcard" hidden>
     <p class="cnote">${CREDIT.note}</p>
@@ -265,6 +272,10 @@ function buildSettings() {
   });
   sv.onchange = () => Snd.sfx('select');                                                                  // contoh suara efek
   $('#stour').onclick = () => { Snd.sfx('select'); go('tutor') };
+  const rs = $('#sreset'), rn = $('#sno'), rt = $('#rsn'); let rT = 0;   // v64: hapus progres lewat dua langkah (ketuk, lalu konfirmasi)
+  const arm = on => { rT = performance.now(); if (on) rt.closest('.setcard').scrollTop = 1e6; rn.hidden = !on; rs.classList.toggle('danger', on); rt.classList.toggle('warn', on); rs.textContent = on ? 'Ya, hapus semua' : 'Hapus progres'; rt.textContent = on ? 'Yakin? Cerita, skor, tantangan, Harian, dan Achievement di perangkat ini akan hilang dan tidak bisa dikembalikan.' : 'Menghapus kemajuan di perangkat ini: Cerita, skor, tantangan, Harian, dan Achievement. Pengaturan tetap; Panduan tampil lagi.' };
+  rs.onclick = () => { if (rn.hidden) { Snd.sfx('select'); arm(true) } else if (performance.now() - rT > 600) { store.wipe(); location.reload() } };   // dua ketukan beruntun tidak langsung menghapus
+  rn.onclick = () => { Snd.sfx('cancelMenu'); arm(false) }; arm(false);
   const inst = $('#sinst'), insn = $('#insn'), paintInst = () => {
     inst.hidden = !installEv;
     insn.textContent = matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Game ini sudah berjalan sebagai aplikasi.' : installEv ? 'Dipasang ke layar utama, dibuka tanpa bilah alamat browser.' : 'standalone' in navigator ? 'Di iPhone atau iPad: ketuk Bagikan, lalu Tambah ke Layar Utama.' : 'Jika browser mendukung, pilih Pasang aplikasi atau Install dari menu browser.'
@@ -326,7 +337,7 @@ const startCard = (S, title, desc, onGo, alt) => {   // alt = [label, keterangan
 /* reaksi karakter saat pemain datang dari bagian lain & terhadap skor terbaik yang tersimpan */
 const entryExtra = key => {
   if (Story.on) return [];   // Mode Cerita punya alur sendiri
-  const d = D[key], f = d.from && d.from[Journey.prev], b = key === 'natsuki' ? store.get('tkm_latihan_best', 0) : key === 'monika' ? store.get('tkm_eval_best', null) : 0;
+  const d = D[key], f = d.from && d.from[Journey.prev], b = key === 'natsuki' ? store.get('tkm_latihan_best', 0) : key === 'monika' ? evBest() : 0;
   const pool = b >= (key === 'natsuki' ? 8 : 10) && d.enterMax || d.enterBest, ln = f ? pick(f) : null, bl = pool && b ? pick(pool) : null, bw = bl ? [bl[0].replace('{b}', b), bl[1]] : null;
   return ln && bw ? [Math.random() < .5 ? ln : bw] : ln ? [ln] : bw ? [bw] : [];
 };
@@ -585,7 +596,7 @@ SC.latihan = () => {
     S.d.line(pick(DN.review), 'talk');
   };
   const endC = () => {
-    const L = Math.floor((Math.max(tn, 1) - 1) / 4) + 1, pn = store.get('tkm_chain_best', null)?.n || 0, rec = pn > 0 && sc > pn; if (sc > pn) store.set('tkm_chain_best', { n: sc, lv: L }); Ach.hold = false; Ach.check();
+    const L = Math.floor((Math.max(tn, 1) - 1) / 4) + 1, pn = chBest()?.n || 0, rec = pn > 0 && sc > pn; if (sc > pn) store.set('tkm_chain_best', { n: sc, lv: L }); Ach.hold = false; Ach.check();
     const bn = Math.max(sc, pn), avg = tn ? tsum / tn / 1000 : 0, bd = [rec && ['Rekor baru', 'Lebih jauh dari rekor sebelumnya'], heals && ['Hati pulih ×' + heals, 'Nyawa kembali berkat jawaban beruntun']].filter(Boolean);
     const show = fx => {
     S.panel.innerHTML = `<div class="startcard sc res lres"><h2>RANGKAIAN PUTUS</h2><div class="rbody"><div class="rl"><div class="ring" style="--p:${bn ? sc / bn * 100 : 0}%"><p class="score">${sc}</p></div>${bd.length ? `<div class="bdg" role="list" aria-label="Lencana">${bd.map(([a, b], k) => `<span class="bd" role="listitem" style="--i:${k}" title="${b}" aria-label="${a}: ${b}">${a}</span>`).join('')}</div>` : ''}${rvBtn()}</div><div class="rside"><p class="bestp">${IC.best}Rekor: <b>${bn}</b></p><p class="bestp">${IC.chain}Level tertinggi: <b>${L}</b></p>${mx >= 2 ? `<p class="bestp">Beruntun terbaik: <b>×${mx}</b></p>` : ''}${tn ? `<p class="bestp">${IC.clock.replace('<svg', '<svg class="ck"')}<span>Rata-rata <b>${Math.round(avg)} dtk</b>${tout ? ` · habis waktu <b>${tout}×</b>` : ''}</span></p>` : ''}<button class="btn big" id="go">ULANGI ↻</button><button class="btn sm" id="go2">MODE LAIN</button></div></div></div>`;
@@ -616,13 +627,13 @@ SC.latihan = () => {
     const tier = sc === N ? 'perfect' : sc >= 6 ? 'good' : sc >= 4 ? 'mid' : 'low', e = { perfect: 'happy', good: 'happy', mid: 'smug', low: 'angry' }[tier];
     S.d.say([...(out ? [[pick(LIFE_SAY.out), 'hmph'], ...cameo('natsuki', 'out')] : []), [pick(DN.res[tier]), e], ...(rec ? [[pick(DN.record), 'smug']] : []), ...SL.lat('end', sc)]);
   };
-  startCard(S, 'LATIHAN', `<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b>${Story.on || !store.get('tkm_latihan_best_w', 0) ? '' : ` · Waktu: <b>${store.get('tkm_latihan_best_w', 0)}/${N}</b>`}${Story.on || !store.get('tkm_chain_best', null) ? '' : ` · Berantai: <b>${store.get('tkm_chain_best').n}</b>`}</p>`, () => begin('santai'), Story.on ? null : [['MODE WAKTU', '', () => begin('waktu')], ['BERANTAI', '', () => begin('berantai'), IC.chain]]);
+  startCard(S, 'LATIHAN', `<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b>${Story.on || !store.get('tkm_latihan_best_w', 0) ? '' : ` · Waktu: <b>${store.get('tkm_latihan_best_w', 0)}/${N}</b>`}${Story.on || !chBest() ? '' : ` · Berantai: <b>${chBest().n}</b>`}</p>`, () => begin('santai'), Story.on ? null : [['MODE WAKTU', '', () => begin('waktu')], ['BERANTAI', '', () => begin('berantai'), IC.chain]]);
   S.d.say([...entryExtra('natsuki'), ...pick(DN.intro), ...SL.enter('lat')]);
 };
 
 /* EVALUASI (Monika) */
 SC.evaluasi = () => {
-  const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => store.get('tkm_eval_best', null); let qs, i, right, log, lastK, late;
+  const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late;
   const bestTxt = () => best() == null ? 'Belum ada' : `${best() * 10} (${best()}/${N} benar)`;
   const begin = () => { qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; Ach.hold = true; q() };
   const q = () => {

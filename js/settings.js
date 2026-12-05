@@ -4,6 +4,8 @@ const Settings = {
   save() { store.set('tkm_settings', this.data) },
   set(k, v) { this.data[k] = v; clearTimeout(this._t); this._t = setTimeout(() => this.save(), 250) }   // slider: tulis localStorage sekali setelah berhenti
 };
+{ const c = Settings.data, v = (x, f) => Number.isFinite(x) ? clamp01(x) : f;   // simpanan rusak (bukan angka, nilai tak dikenal) kembali ke bawaan
+  c.music = v(c.music, .55); c.sfx = v(c.sfx, .7); if (!['auto', 'desktop', 'mobile'].includes(c.layout)) c.layout = 'auto'; if (!['window', 'full'].includes(c.display)) c.display = 'window' }
 Snd.mv = clamp01(+Settings.data.music); Snd.sv = clamp01(+Settings.data.sfx);   // terapkan volume tersimpan
 
 /* Fullscreen (Fullscreen API; pada iOS Safari tidak tersedia) */
