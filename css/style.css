@@ -1401,3 +1401,10 @@ body:not(.m) .tour h2{padding:6px 0;margin-bottom:8px}
 /* v64: Hapus progres di Pengaturan. Tombol konfirmasi memakai merah muda yang sama dengan jawaban salah (teks tinta, kontras 6,6) */
 .btn.danger,.btn.danger:hover:not(:disabled){background:#ff9aa8}
 .srow small.warn{opacity:1}
+/* v65: latar gradien tiga warna sesuai foto referensi pemain (pink muda, pink, biru muda; sudut 150 derajat, titik henti 12, 46, dan 87 persen; selisih rata-rata 0,3 per kanal terhadap foto). Ini memulihkan gradien yang diratakan di v42, atas permintaan pemain. Dipakai layar awal, menu, Peta, Achievement, dan Pengaturan. */
+#start,.mbg{background:linear-gradient(150deg,#ffd1e6 12%,#ffb3d6 46%,#bfe4ff 87%)}
+/* v65: lingkaran putih transparan di belakang karakter menu, mengikuti foto referensi: garis tengah 0,95 tinggi gambar, putih dengan alfa 0,35, tepi tajam, sedikit di kiri dan di bawah titik tengah gambar. Di desktop gambar grup setinggi .mchar dan berada di tengah secara mendatar, jadi ukuran dan posisi lingkaran cukup berupa persen tinggi .mchar. */
+.mchar{isolation:isolate}
+.mchar::before{content:"";position:absolute;z-index:-1;left:50%;top:4%;height:94.8%;aspect-ratio:1;translate:-54.7% 0;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none}
+/* v65: di HP gambar grup memakai object-fit contain dan menempel di dasar kotak, jadi pada layar yang lebih tinggi (tablet 4:3) gambar dibatasi lebar dan lebih pendek dari kotak. --a adalah tinggi gambar yang tergambar (rasio gambar 1303:1386), dan lingkaran dihitung darinya dengan satuan kontainer. Peramban tanpa satuan itu tetap memakai aturan persen di atas, yang benar untuk layar lebar. */
+@supports (height:1cqh){.m .mchar{container-type:size}.m .mchar::before{--a:min(100cqh,106.37cqw);left:calc(50cqw - var(--a)*.04437);top:calc(100cqh - var(--a)*.96);height:calc(var(--a)*.948);translate:-50% 0}}
