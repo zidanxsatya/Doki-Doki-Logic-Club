@@ -366,7 +366,7 @@ const ST = {
     enter: [L('n', 'Evaluasi, ya? Kali ini nggak ada hint dariku. Jangan ngandelin aku!', 'smug'), L('y', 'Baca tiap soal sampai selesai. Banyak kesalahan terjadi di kata terakhir.', 'talk'), L('s', 'Tarik napas dulu. Aku selalu lupa itu waktu ujian.', 'playful'), L('m', 'Natsuki bilang tanpa hint, tapi dia yang paling gelisah.', 'wink'), L('n', 'A-aku nggak gelisah!', 'shy')],
     half: [L('s', 'Udah setengah. Aku udah ngantuk, tapi kamu jangan.', 'cheer'), L('y', 'Ritmemu masih konsisten. Pertahankan.', 'explain'), L('n', 'Setengahnya lagi bukan alasan buat santai. Teliti!', 'hmph')],
     swap: [L('n', 'Yakin mau diganti? Hmph... terserah, itu hakmu.', 'grump'), L('m', 'Ganti jawaban itu boleh. Asal ada alasannya, bukan cuma karena ragu.', 'calm')],
-    end: s => [s >= 7 ? L('n', 'Bagus juga. Jangan senang dulu!', 'smug') : L('n', 'Masih bisa lebih baik. Lihat PEMBAHASAN.', 'talk'), L('s', s >= 7 ? 'Natsuki, kamu senyum lagi!' : 'Tos dulu. Nanti aku yang traktir es krim.', s >= 7 ? 'playful' : 'cheer'), L('y', 'Soal yang salah tadi bisa dibuka lewat PEMBAHASAN. Itu bahan belajar yang bagus.', 'calm')]
+    end: s => [s >= 7 ? L('n', 'Bagus juga. Jangan senang dulu!', 'smug') : L('n', 'Masih bisa lebih baik. Lihat PEMBAHASAN.', 'talk'), L('s', s >= 7 ? 'Natsuki, kamu senyum lagi!' : 'Tos dulu. Nanti aku yang traktir es krim.', s >= 7 ? 'playful' : 'cheer'), L('y', 'Soal yang salah tadi bisa dibuka lewat PEMBAHASAN.', 'calm')]
   }
 };
 
@@ -424,7 +424,7 @@ const KASUS = {
       L('s', 'Wah, ada tiga gerbang! Aku bantu pegang kuncinya!', 'cheer'),
       L('m', 'Tahap pertama untuk tombol darurat, kedua untuk dua kunci, ketiga menggabungkan keduanya.', 'calm')
     ],
-    win: [L('y', 'NOT membalik tombol darurat: aktif jadi 0, dan 0 menahan AND terakhir. Dua kunci digabung AND, lalu digabung lagi dengan hasil NOT.', 'explain'), L('m', 'Cara berpikirnya sama dengan panel kontrol di mesin: beberapa sinyal masuk, gerbang yang memutuskan.', 'happy'), L('n', 'Tiga kasus selesai. Tinggal sekali lagi: Evaluasi.', 'smug')]
+    win: [L('y', 'NOT membalik tombol darurat: aktif jadi 0, dan 0 menahan AND terakhir. Dua kunci digabung AND, lalu digabung lagi dengan hasil NOT.', 'explain'), L('m', 'Panel kontrol di mesin bekerja begini juga: beberapa sinyal masuk, gerbang menentukan keluarannya.', 'happy'), L('n', 'Tiga kasus selesai. Tinggal sekali lagi: Evaluasi.', 'smug')]
   }
 };
 const kzCalc = (c, pick, v) => {   // keluaran rangkaian untuk nilai masukan v; null bila ada tahap belum dipilih
