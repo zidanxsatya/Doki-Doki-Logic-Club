@@ -45,7 +45,7 @@ const D = {
     intro: [
       [['Selamat datang di ruang simulasi. Di sini kamu bisa melihat sendiri gerbang logika bekerja.', 'talk'], ['Pilih satu gerbang, ubah inputnya, lalu perhatikan LED-nya.', 'explain']],
       [['Ah, kamu sudah sampai. Bagian ini yang paling kusuka... teorinya akhirnya bisa disentuh.', 'happy'], ['Silakan coba sesukamu. Di sini tidak ada jawaban yang salah.', 'talk']],
-      [['Selamat datang. Cara paling cepat memahami sesuatu: ubah satu bagiannya, lalu lihat apa yang berubah.', 'talk'], ['Mulai dari AND juga boleh, atau pilih gerbang lain di bagian atas.', 'explain']]
+      [['Selamat datang. Ubah satu input, lalu lihat apa yang berubah.', 'talk'], ['Mulai dari AND juga boleh, atau pilih gerbang lain di bagian atas.', 'explain']]
     ],
     tab: ['Baik, kita lihat gerbang {g}.', '{g}. Perhatikan polanya pelan-pelan.', 'Sekarang {g}. Coba bandingkan dengan gerbang tadi, bedanya cukup jelas.', '{g}... salah satu favoritku. Kita lihat cara kerjanya.', 'Tehku sepertinya sudah dingin. Tidak apa-apa. Sekarang gerbang {g}.', '{g}. Simbolnya sedikit, tapi cara kerjanya bisa dibaca seperti puisi pendek.'],
     chat: [
@@ -118,7 +118,7 @@ const D = {
     ],
     oops: [
       'Salah. Ceroboh banget.', 'Bukan itu, baka. Pikir lagi.', 'Hah? Serius jawabnya gitu?', 'Aduh, salah. Jangan nyerah dulu.',
-      'Itu asal tebak, kan? Ketahuan, tau.', 'Yaelah, salah lagi. Baca soalnya pelan-pelan dong.', 'Tch, bukan itu. ...Ya, semua orang pernah salah.', 'Salah. Jangan manyun gitu, aku bantu kok.'
+      'Itu asal tebak, kan? Ketahuan, tau.', 'Yaelah, salah lagi. Baca soalnya pelan-pelan dong.', 'Tch, bukan itu. ...Coba lagi.', 'Salah. Jangan manyun gitu, aku bantu kok.'
     ],
     hintIntro: ['Petunjuk:', 'Dengerin:', 'Kukasih tau sekali ini aja:', 'Ini bantuan gratis, jangan salah paham:'],
     streakGood: {
@@ -166,7 +166,7 @@ const D = {
       ['Nilaimu disimpan di localStorage browser, kalau kamu penasaran. Cuma satu baris kode, tapi artinya aku bisa mengingatmu.', 'happy'],
       ['Aku tahu persis kapan kamu pencet tombol. Bunyinya "select", kan? Aku suka suara itu.', 'wink'],
       ['Lucu ya, aku ketua klub sastra tapi ditugaskan jadi penguji rangkaian logika. Peran yang nggak kuduga.', 'wink'],
-      ['Istirahat itu bagian dari belajar. Kalau capek, berhenti sebentar. Aku nggak akan menghakimi.', 'talk']
+      ['Kalau capek, berhenti sebentar. Aku nggak akan menghakimi.', 'talk']
     ],
     start: [
       [['Aku sudah menunggu momen ini sejak kamu menekan MULAI di menu utama. Ya, aku tahu aku ada di dalam game.', 'happy'], ['Jawabanmu masih boleh diganti sampai kamu menekan LANJUT.', 'talk']],
@@ -291,15 +291,15 @@ D.react = {
   },
   time: {
     sayori: [['Yah, waktunya habis. Nggak apa-apa, aku juga sering telat bangun.', 'calm'], ['Kebanyakan mikir ya? Lain kali jawab dulu, ragunya belakangan.', 'talk'], ['Tik tok tik tok... habis deh. Santai aja.', 'happy']],
-    yuri: [['Waktunya habis. Kalau sudah paham, percayai jawaban pertamamu.', 'talk'], ['Soal itu memang butuh ketelitian. Waktunya yang kurang, bukan kemampuanmu.', 'explain'], ['M-maaf, aku ikut kaget waktunya habis secepat itu.', 'shy']],
+    yuri: [['Waktunya habis. Kalau sudah paham, percayai jawaban pertamamu.', 'talk'], ['Soal itu memang butuh ketelitian, dan waktunya sempit.', 'explain'], ['M-maaf, aku ikut kaget waktunya habis secepat itu.', 'shy']],
     natsuki: [['Hah, habis waktu?! Tadi kamu ngapain, ngelamun?', 'angry'], ['Waktu nggak nunggu orang, tahu. Cepetan dikit lain kali.', 'hmph'], ['Ya ampun, kehabisan waktu. ...Ayo, soal berikutnya, jangan murung.', 'smug']],
-    monika: [['Waktunya habis. Tidak apa-apa, itu bagian dari latihan.', 'talk'], ['Kalau jam berdetik, otak kadang membeku. Wajar. Lanjut, ya.', 'wink'], ['Aku mencatatnya, tapi tidak akan menghukummu. Janji.', 'wink']]
+    monika: [['Waktunya habis. Tidak apa-apa.', 'talk'], ['Kalau jam berdetik, otak kadang membeku. Wajar. Lanjut, ya.', 'wink'], ['Aku mencatatnya, tapi tidak akan menghukummu. Janji.', 'wink']]
   },
   out: {
     sayori: [['Nyawanya habis ya. Nggak apa-apa, ulang lagi yuk, aku temenin.', 'calm'], ['Habis ya. Pembahasannya bisa dibuka, kok. Aku suka bacanya, kayak ngintip kunci jawaban yang resmi.', 'happy']],
-    yuri: [['Nyawamu habis, tapi lihat soal mana yang terlewat. Itu bahan belajar yang bagus.', 'explain'], ['Tidak apa-apa. Coba ulangi pelan-pelan, aku yakin hasilnya lebih baik.', 'talk']],
+    yuri: [['Nyawamu habis, tapi lihat soal mana yang terlewat.', 'explain'], ['Tidak apa-apa. Coba ulangi pelan-pelan.', 'talk']],
     natsuki: [['Habis, ya? ...Jangan murung. Ulang lagi, aku ngomelin sampai kamu bisa.', 'smug'], ['Hmph, gitu aja nyerah? Ayo, sekali lagi.', 'hmph']],
-    monika: [['Nyawamu habis, tapi kamu bertahan sampai sini, dan itu tidak sedikit.', 'happy'], ['Ulang saja. Yang disimpan cuma skor terbaikmu, bukan yang terburuk.', 'wink']]
+    monika: [['Nyawamu habis, tapi kamu sudah bertahan sampai sini.', 'happy'], ['Ulang saja. Yang disimpan cuma skor terbaikmu.', 'wink']]
   }
 };
 

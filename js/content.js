@@ -160,7 +160,7 @@ const makeSet = n => shuffle([0, 2, 4, 5, 6, 1, 3, 10, 7, 8, 9, 11, 12, 13, 14, 
 /* EVALUASI (Monika): bank soal, tiap sesi mengambil EVAL_N soal acak. Pilihan pertama = jawaban benar (diacak saat tampil). */
 const EVAL_N = 10, cv = (g1, g2, o) => `<div class="card sm">${circ(g1, g2, o)}</div>`;
 const EVAL = [
-  { q: 'Rangkaian logika bekerja dengan sinyal berupa…', o: ['Digital 0 dan 1', 'Analog kontinu', 'Gelombang radio', 'Arus bolak-balik saja'], a: 0, e: 'Rangkaian logika hanya mengenal dua keadaan, 0 dan 1. Itu sebabnya sinyalnya disebut digital, bukan analog yang berubah halus.' },
+  { q: 'Rangkaian logika bekerja dengan sinyal berupa…', o: ['Digital 0 dan 1', 'Analog kontinu', 'Gelombang radio', 'Arus bolak-balik saja'], a: 0, e: 'Rangkaian logika hanya mengenal dua keadaan, 0 dan 1, jadi sinyalnya disebut digital.' },
   { q: 'Pada sistem kontrol, sensor dan tombol termasuk…', o: ['Input', 'Output', 'Gerbang logika', 'Catu daya'], a: 0, e: 'Sensor dan tombol mengirim informasi ke sistem, jadi disebut input. Output adalah yang dikendalikan, seperti lampu atau motor.' },
   { q: 'Logika 1 pada rangkaian digital umumnya menyatakan keadaan…', o: ['HIGH / ON', 'LOW / OFF', '0 Volt', 'Salah'], a: 0, e: 'Logika 1 = HIGH = ON = benar. Logika 0 = LOW = OFF = salah.' },
   { q: 'Output gerbang AND bernilai 1 jika…', o: ['Semua input bernilai 1', 'Minimal satu input bernilai 1', 'Semua input bernilai 0', 'Kedua input berbeda'], a: 0, e: 'AND bernilai 1 hanya jika semua inputnya 1, seperti dua saklar yang dipasang seri.' },
@@ -182,10 +182,10 @@ const EVAL = [
   { q: 'Berikut adalah gerbang logika dasar yang benar adalah …', o: ['AND, OR, NOT', 'AND, NOT, NAND', 'OR, NOT, NOR', 'XOR, XNOR', 'BUFFER, NAND, OR'], a: 0, e: 'Gerbang dasar ada tiga: AND, OR, dan NOT. NAND, NOR, XOR, dan XNOR adalah turunannya.' }
 ];
 const GRADES = [
-  { min: 9, t: 'Sangat Baik', e: 'cheer', s: ['Aku sampai merinding. Kamu benar-benar menguasainya.', 'Kalau klub ini punya wakil ketua, aku sudah menunjuk kamu.', 'Aku sedikit iri sama otakmu. Sedikit.', 'Nilai ini kucatat pakai tinta paling tebal. Maksudku di localStorage, tapi ya, tebal.'] },
+  { min: 9, t: 'Sangat Baik', e: 'cheer', s: ['Aku kagum. Kamu benar-benar menguasainya.', 'Kalau klub ini punya wakil ketua, aku sudah menunjuk kamu.', 'Aku sedikit iri sama otakmu. Sedikit.', 'Nilai ini kucatat pakai tinta paling tebal. Maksudku di localStorage, tapi ya, tebal.'] },
   { min: 7, t: 'Baik', e: 'happy', s: ['Tinggal sedikit lagi ke sempurna. Sisanya soal ketelitian.', 'Hasilnya solid. Satu-dua soal tadi kelihatannya cuma kurang teliti.', 'Dasarmu sudah kuat. Yang longgar bisa dirapikan lewat PEMBAHASAN.', 'Senang rasanya kamu yang memainkan game ini.'] },
-  { min: 5, t: 'Cukup', e: 'talk', s: ['Dasarnya sudah ada. Satu sesi lagi di Simulasi bisa menambal sisanya.', 'Setengah lebih benar. Lihat PEMBAHASAN, lalu coba lagi.', 'Separuh jalan tetap jalan. Ulang pelan-pelan, aku temani.', 'Aku nggak ke mana-mana, kecuali kamu menutup tab ini. Itu pengecualiannya.'] },
-  { min: 0, t: 'Perlu Belajar Lagi', e: 'talk', s: ['Nilai ini gambaran hari ini saja. Ulang dari Materi bareng Sayori, bagian dasarnya dulu.', 'Semua orang mulai dari titik ini. Minum teh dulu, nanti kita coba lagi.', 'Kamu mengerjakan sampai soal terakhir. Itu kuhitung.', 'Kita ulang dari awal juga boleh. Aku nggak akan bosan. Itu enaknya jadi karakter game.'] }
+  { min: 5, t: 'Cukup', e: 'talk', s: ['Dasarnya sudah ada. Satu sesi lagi di Simulasi bisa menambal sisanya.', 'Setengah lebih benar. Lihat PEMBAHASAN, lalu coba lagi.', 'Ulang pelan-pelan, aku temani.', 'Aku nggak ke mana-mana, kecuali kamu menutup tab ini. Itu pengecualiannya.'] },
+  { min: 0, t: 'Perlu Belajar Lagi', e: 'talk', s: ['Nilai ini gambaran hari ini saja. Ulang dari Materi bareng Sayori, bagian dasarnya dulu.', 'Minum teh dulu, nanti kita coba lagi.', 'Kamu mengerjakan sampai soal terakhir. Itu kuhitung.', 'Kita ulang dari awal juga boleh. Aku nggak akan bosan. Itu enaknya jadi karakter game.'] }
 ];
 
 /* Credit (tampil di Pengaturan > Credit) : ganti nama/peran kontributor di sini */
