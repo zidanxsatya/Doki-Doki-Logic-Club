@@ -191,7 +191,7 @@ const F = { AND: (a, b) => a & b, OR: (a, b) => a | b, NOT: a => +!a, NAND: (a, 
 const GL = ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'];
 const nb = s => `<span class="ov">${s}</span>`;   // NOT = garis di atas ekspresi (tanpa ' atau ¬)
 const FORM = { AND: 'Y = A · B', OR: 'Y = A + B', NOT: `Y = ${nb('A')}`, NAND: `Y = ${nb('A · B')}`, NOR: `Y = ${nb('A + B')}`, XOR: 'Y = A ⊕ B', XNOR: `Y = ${nb('A ⊕ B')}` };
-const INK = '#4a2040', wc = v => v == null ? INK : v ? '#18b04a' : '#b9a9c8';
+const INK = 'var(--ink)', wc = v => v == null ? INK : v ? '#18b04a' : 'var(--wo)';
 const gBody = g => g === 'NOT' ? 'M52 15V85L118 50Z' : /AND/.test(g) ? 'M52 15H92A35 35 0 0 1 92 85H52Z' : 'M47 15Q82 15 130 50Q82 85 47 85Q70 50 47 15Z';   // bentuk badan gerbang (dipakai juga oleh Simulasi+)
 // a,b,o: 0/1 atau null (tidak diketahui). sw=true -> saklar input bisa diklik (.sw[data-i])
 // Nama gerbang selalu di ATAS gerbang (bukan di dalam badan gerbang). Gaya: Materi (a null) = LED kuning, Latihan (a angka, o null) = keluaran "?", Simulasi (sw) = saklar + LED menyala.
@@ -203,22 +203,22 @@ function gateSVG(g, a, b, o, sw) {
   ys.forEach((y, i) => {
     const wire = sw ? wc(vs[i]) : INK;
     s += `<path d="M${sw ? 20 : -14} ${y}H58" stroke="${wire}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    if (sw) s += `<g class="sw" data-i="${i}" role="button" aria-label="Input ${'AB'[i]} = ${vs[i]}"><rect x="-52" y="${y - 18}" width="86" height="36" fill="transparent"/><circle cx="-40" cy="${y}" r="11" fill="${INK}"/><text x="-40" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><rect class="swp" x="-24" y="${y - 13}" width="52" height="26" rx="13" fill="${vs[i] ? '#ff7eb6' : '#e6dcf5'}" stroke="${INK}" stroke-width="2.5"/><circle cx="${vs[i] ? 15 : -11}" cy="${y}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${vs[i] ? 15 : -11}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text></g>`;
+    if (sw) s += `<g class="sw" data-i="${i}" role="button" aria-label="Input ${'AB'[i]} = ${vs[i]}"><rect x="-52" y="${y - 18}" width="86" height="36" fill="transparent"/><circle cx="-40" cy="${y}" r="11" fill="${INK}"/><text x="-40" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><rect class="swp" x="-24" y="${y - 13}" width="52" height="26" rx="13" fill="${vs[i] ? 'var(--pink)' : 'var(--lo)'}" stroke="${INK}" stroke-width="2.5"/><circle cx="${vs[i] ? 15 : -11}" cy="${y}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${vs[i] ? 15 : -11}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text></g>`;
     else if (known) s += `<rect x="-50" y="${y - 12}" width="50" height="24" rx="12" fill="${INK}"/><text x="-38" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><circle cx="-14" cy="${y}" r="9" fill="#ffd54a" stroke="${INK}" stroke-width="1.5"/><text x="-14" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text>`;
     else s += `<text x="-34" y="${y + 6}" font-size="16" font-weight="800" text-anchor="middle" fill="${INK}">${'AB'[i]}</text>`;
   });
   s += `<path d="M${ox} 50H${sw || known ? 244 : 256}" stroke="${sw ? wc(o) : INK}" stroke-width="5" stroke-linecap="round"/>`;
   if (g.startsWith('X')) s += `<path d="M36 15Q59 50 36 85" fill="none" stroke="${INK}" stroke-width="4"/>`;
-  s += `<path d="${body}" fill="#ffd1e6" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  s += `<path d="${body}" fill="var(--dot)" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
   if (neg) s += `<circle cx="${tip + 6}" cy="50" r="6" fill="#fff" stroke="${INK}" stroke-width="4"/>`;
   // nama gerbang di atas
   s += sw ? `<rect x="${gx - 24}" y="-20" width="48" height="22" rx="11" fill="${INK}"/><text x="${gx}" y="-4.5" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${g}</text>`
     : `<text x="${gx}" y="2" font-size="15" font-weight="800" fill="${INK}" text-anchor="middle">${g}</text>`;
   // keluaran
   if (sw) {
-    if (o) s += [0, 45, 90, 135, 180, 225, 270, 315].map(r => `<line class="ray" x1="272" y1="25" x2="272" y2="17" transform="rotate(${r} 272 50)" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"/>`).join('');
-    s += `<circle class="${o ? 'led lit' : 'led'}" cx="272" cy="50" r="14" fill="${o ? '#ff8fb0' : '#e6dcf5'}" stroke="${INK}" stroke-width="3" style="${o ? 'filter:drop-shadow(0 0 8px #ff4d6d)' : ''}"/><text x="272" y="100" font-size="12" font-weight="800" fill="${o ? '#ff4d6d' : INK}" text-anchor="middle">${o ? 'LED NYALA' : 'LED MATI'}</text>`;
-  } else if (known) s += `<circle cx="262" cy="50" r="20" fill="#fff" stroke="${INK}" stroke-width="3" stroke-dasharray="5 4"/><text x="262" y="59" font-size="24" font-weight="800" fill="#ff7eb6" text-anchor="middle">?</text><text x="262" y="92" font-size="13" font-weight="800" fill="${INK}" text-anchor="middle">Y</text>`;
+    if (o) s += [0, 45, 90, 135, 180, 225, 270, 315].map(r => `<line class="ray" x1="272" y1="25" x2="272" y2="17" transform="rotate(${r} 272 50)" stroke="var(--ledg)" stroke-width="3" stroke-linecap="round"/>`).join('');
+    s += `<circle class="${o ? 'led lit' : 'led'}" cx="272" cy="50" r="14" fill="${o ? 'var(--led)' : 'var(--lo)'}" stroke="${INK}" stroke-width="3" style="${o ? 'filter:drop-shadow(0 0 8px var(--ledg))' : ''}"/><text x="272" y="100" font-size="12" font-weight="800" fill="${o ? 'var(--ledg)' : INK}" text-anchor="middle">${o ? 'LED NYALA' : 'LED MATI'}</text>`;
+  } else if (known) s += `<circle cx="262" cy="50" r="20" fill="#fff" stroke="${INK}" stroke-width="3" stroke-dasharray="5 4"/><text x="262" y="59" font-size="24" font-weight="800" fill="var(--pink)" text-anchor="middle">?</text><text x="262" y="92" font-size="13" font-weight="800" fill="${INK}" text-anchor="middle">Y</text>`;
   else s += `<circle cx="264" cy="50" r="13" fill="#ffd54a" stroke="${INK}" stroke-width="3"/><text x="264" y="26" font-size="12" font-weight="800" fill="${INK}" text-anchor="middle">LED</text><text x="264" y="86" font-size="14" font-weight="800" fill="${INK}" text-anchor="middle">Y</text>`;
   return s + '</svg>';
 }
@@ -229,7 +229,7 @@ function circ(g1, g2, o = {}) {
   const x1 = L + 8, X1 = x1 + end(g1), two2 = g2 && g2 !== 'NOT', c2 = two2 ? 88 : 50, x2 = X1 + 10, gl = g2 || g1, xl = g2 ? x2 : x1, XE = xl + end(gl), cl = g2 ? c2 : 50, W = XE + 36 + 14 + out.length * 12;
   const line = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`, tx = (t, x, y, a = 'middle', c = INK) => `<text x="${x}" y="${y}" font-size="20" font-weight="800" fill="${c}" text-anchor="${a}">${t}</text>`;
   const pin = (n, y, x) => line(`M${L} ${y}H${x}`) + (T ? `<rect x="2" y="${y - 14}" width="${L - 8}" height="28" rx="14" fill="${INK}"/>` + tx(T[n], (L - 4) / 2 + 2, y + 6, 'middle', '#fff').replace('20"', '16"') : tx(n, L - 12, y + 7, 'end'));
-  const gate = (g, x, c) => `<g transform="translate(${x} ${c - 50})">${g[0] === 'X' ? `<path d="M36 15Q59 50 36 85" fill="none" stroke="${INK}" stroke-width="4"/>` : ''}<path d="${gBody(g)}" fill="#ffd1e6" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${neg(g) ? `<circle cx="${tip(g) + 6}" cy="50" r="6" fill="#fff" stroke="${INK}" stroke-width="4"/>` : ''}${o.names ? tx(g, g === 'NOT' ? 85 : 88, 2).replace('20"', '16"') : ''}</g>`;
+  const gate = (g, x, c) => `<g transform="translate(${x} ${c - 50})">${g[0] === 'X' ? `<path d="M36 15Q59 50 36 85" fill="none" stroke="${INK}" stroke-width="4"/>` : ''}<path d="${gBody(g)}" fill="var(--dot)" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${neg(g) ? `<circle cx="${tip(g) + 6}" cy="50" r="6" fill="#fff" stroke="${INK}" stroke-width="4"/>` : ''}${o.names ? tx(g, g === 'NOT' ? 85 : 88, 2).replace('20"', '16"') : ''}</g>`;
   let s = g1 === 'NOT' ? pin('A', 50, x1 + 58) : pin('A', 32, x1 + 58) + pin('B', 68, x1 + 58);
   s += line(`M${X1} 50` + (g2 ? (two2 ? `H${X1 + 34}V${c2 - 18}` : '') + `H${x2 + 58}` : `H${XE + 36}`));
   if (g2) s += (two2 ? pin('C', c2 + 18, x2 + 58) : '') + line(`M${XE} ${cl}H${XE + 36}`);
@@ -245,7 +245,7 @@ function spark(e, n = 6) {
   const st = $('#stage'), { x, y } = Layout.pt(e.clientX, e.clientY);
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i'); s.className = 'sp'; s.textContent = '✦';
-    s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 130}px;--dy:${(Math.random() - .85) * 130}px;color:${pick(['#ffd54a', '#ff7eb6', '#8cd4ff', '#fff'])}`;
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 130}px;--dy:${(Math.random() - .85) * 130}px;color:${pick(['#ffd54a', 'var(--pink)', '#8cd4ff', '#fff'])}`;
     st.appendChild(s); setTimeout(() => s.remove(), 700);
   }
 }

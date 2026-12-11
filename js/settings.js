@@ -1,11 +1,14 @@
-/* settings.js : pengaturan tersimpan (suara, mode tampilan, tata letak) + layout adaptif desktop/mobile */
+/* settings.js : pengaturan tersimpan (suara, mode tampilan, tema warna, tata letak) + layout adaptif desktop/mobile */
 const Settings = {
-  data: { music: .55, sfx: .7, layout: 'auto', display: 'window', ...store.get('tkm_settings', {}) },
+  data: { music: .55, sfx: .7, layout: 'auto', display: 'window', theme: 'pink', ...store.get('tkm_settings', {}) },
   save() { store.set('tkm_settings', this.data) },
   set(k, v) { this.data[k] = v; clearTimeout(this._t); this._t = setTimeout(() => this.save(), 250) }   // slider: tulis localStorage sekali setelah berhenti
 };
 { const c = Settings.data, v = (x, f) => Number.isFinite(x) ? clamp01(x) : f;   // simpanan rusak (bukan angka, nilai tak dikenal) kembali ke bawaan
-  c.music = v(c.music, .55); c.sfx = v(c.sfx, .7); if (!['auto', 'desktop', 'mobile'].includes(c.layout)) c.layout = 'auto'; if (!['window', 'full'].includes(c.display)) c.display = 'window' }
+  c.music = v(c.music, .55); c.sfx = v(c.sfx, .7); if (!['auto', 'desktop', 'mobile'].includes(c.layout)) c.layout = 'auto'; if (!['window', 'full'].includes(c.display)) c.display = 'window'; if (!['pink', 'blue'].includes(c.theme)) c.theme = 'pink' }
+/* Tema warna: token ada di css/style.css (:root dan :root[data-theme=blue]). index.html memasang atribut lebih awal supaya halaman tidak berkedip. */
+const Theme = { apply() { const t = Settings.data.theme; document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'blue' ? '#0d1b2f' : '#1b1030' } };
+Theme.apply();
 Snd.mv = clamp01(+Settings.data.music); Snd.sv = clamp01(+Settings.data.sfx);   // terapkan volume tersimpan
 
 /* Fullscreen (Fullscreen API; pada iOS Safari tidak tersedia) */

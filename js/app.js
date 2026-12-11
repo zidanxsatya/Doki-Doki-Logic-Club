@@ -238,7 +238,7 @@ SC.tutor = () => {
   show();
 };
 
-/* PENGATURAN: volume musik, volume efek, mode tampilan, tata letak (tersimpan di localStorage) */
+/* PENGATURAN: volume musik, volume efek, mode tampilan, tema warna, tata letak (tersimpan di localStorage) */
 let installEv = null;   // 'beforeinstallprompt' (Chrome/Android): disimpan agar tombol Pasang di Pengaturan bisa memunculkan dialog pemasangan
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e });
 addEventListener('appinstalled', () => { installEv = null });
@@ -249,6 +249,7 @@ function buildSettings() {
     <div class="srow"><label>Volume Musik <b id="mvv"></b></label><input type="range" id="mv" min="0" max="100" step="1" aria-label="Volume Musik"></div>
     <div class="srow"><label>Volume Efek Suara <b id="svv"></b></label><input type="range" id="sv" min="0" max="100" step="1" aria-label="Volume Efek Suara"></div>
     <div class="srow"><label>Mode Tampilan</label><div class="seg" id="sdisp"><button class="btn sm" data-v="window">Jendela</button><button class="btn sm" data-v="full">Fullscreen</button></div><small id="fsn"></small></div>
+    <div class="srow"><label>Tema Warna</label><div class="seg" id="sthem"><button class="btn sm" data-v="pink">Pink</button><button class="btn sm" data-v="blue">Biru Muda</button></div></div>
     <div class="srow"><label>Tata Letak</label><div class="seg" id="slay"><button class="btn sm" data-v="auto">Otomatis</button><button class="btn sm" data-v="desktop">Desktop</button><button class="btn sm" data-v="mobile">Mobile / Android</button></div><small>Otomatis menyesuaikan ukuran layar. Pilih Mobile / Android untuk tampilan ponsel.</small></div>
     <div class="srow"><label>Panduan dan Aplikasi</label><div class="seg"><button class="btn sm" id="stour">Lihat panduan</button><button class="btn sm" id="sinst" hidden>Pasang di perangkat</button></div><small id="insn"></small></div>
     <div class="srow"><label>Data Permainan</label><div class="seg"><button class="btn sm" id="sreset">Hapus progres</button><button class="btn sm" id="sno" hidden>Batal</button></div><small id="rsn" aria-live="polite"></small></div>
@@ -284,10 +285,12 @@ function buildSettings() {
   const mark = () => {
     $$('#sdisp .btn').forEach(b => { b.classList.toggle('on', b.dataset.v === (Full.on ? 'full' : 'window')); if (b.dataset.v === 'full') b.disabled = !Full.ok });
     $$('#slay .btn').forEach(b => b.classList.toggle('on', b.dataset.v === Settings.data.layout));
+    $$('#sthem .btn').forEach(b => b.classList.toggle('on', b.dataset.v === Settings.data.theme));
     $('#fsn').textContent = Full.ok ? '' : 'Browser ini tidak mendukung layar penuh (misalnya iPhone/iPad). Di Android, gunakan Chrome.';
   };
   $('#sdisp').onclick = async e => { const b = e.target.closest('.btn'); if (!b || b.disabled) return; Snd.sfx('select'); await Full.set(b.dataset.v === 'full'); Settings.set('display', Full.on ? 'full' : 'window'); mark() };
   $('#slay').onclick = e => { const b = e.target.closest('.btn'); if (!b) return; Snd.sfx('select'); Settings.set('layout', b.dataset.v); Layout.apply(); mark() };
+  $('#sthem').onclick = e => { const b = e.target.closest('.btn'); if (!b) return; Snd.sfx('select'); Settings.set('theme', b.dataset.v); Settings.save(); Theme.apply(); mark() };
   addEventListener('settingschange', mark);
   const back = () => { Snd.sfx('cancelMenu'); cred.hidden ? go('menu') : showCred(false) };
   $('#sback').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
@@ -530,7 +533,7 @@ function renderQ(panel, Q, i, n, { reveal, onAns, next, onPick, timer, onTime, l
 /* efek hasil: hitung naik, konfeti, lompatan karakter (transform/opacity saja; mati bila 'kurangi gerakan') */
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const countUp = (el, to, fmt = x => x, ms = 750) => { if (!el || !to || still()) return; const t0 = performance.now(); el.textContent = fmt(0); (function f(t) { const k = Math.min(1, (t - t0) / ms); el.textContent = fmt(Math.round(to * (1 - (1 - k) ** 3))); k < 1 && requestAnimationFrame(f) })(t0) };
-const confetti = (host, n) => { if (!host || still()) return; for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `--x:${Math.round((Math.random() - .5) * 420)}px;--y:${-40 - Math.round(Math.random() * 110)}px;--r:${Math.round(Math.random() * 720 - 360)}deg;--d:${(Math.random() * .3).toFixed(2)}s;background:${pick(['#ffd54a', '#ff7eb6', '#8cd4ff', '#6fdc8c', '#fff'])}`; host.append(c); setTimeout(() => c.remove(), 1900) } };
+const confetti = (host, n) => { if (!host || still()) return; for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `--x:${Math.round((Math.random() - .5) * 420)}px;--y:${-40 - Math.round(Math.random() * 110)}px;--r:${Math.round(Math.random() * 720 - 360)}deg;--d:${(Math.random() * .3).toFixed(2)}s;background:${pick(['#ffd54a', 'var(--pink)', '#8cd4ff', '#6fdc8c', '#fff'])}`; host.append(c); setTimeout(() => c.remove(), 1900) } };
 const hop = n => { const c = $('.cw canvas'); if (!c || still()) return; c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-16px)', offset: .4 }, { transform: 'translateY(0)' }], { duration: 440, iterations: n, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }) };
 const starRow = (n, tot) => `<div class="stars" aria-label="${n} dari ${tot} bintang">${Array.from({ length: tot }, (_, k) => `<i class="${k < n ? 'on' : ''}" style="--i:${k}">★</i>`).join('')}</div>`;
 
