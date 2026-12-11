@@ -85,6 +85,7 @@ Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, syarat Simulas
 
 - Volume musik dan volume efek suara punya slider sendiri.
 - Mode tampilan: jendela atau layar penuh (layar penuh tidak tersedia di Safari iPhone dan iPad).
+- Tema warna: Pink (bawaan) atau Biru Muda. Pilihan langsung berlaku di semua layar dan tersimpan di browser. Warna karakter, kartu bab Cerita, dan ikon aplikasi tidak berubah.
 - Tata letak: otomatis, desktop, atau mobile. Mode mobile selalu memakai tata letak mendatar. Kalau HP dipegang tegak, tampilan diputar 90 derajat lewat CSS (tepi atas game ada di sisi kanan layar), jadi cukup memiringkan HP ke kiri, dan kunci rotasi layar tidak mengganggu. Mode otomatis memilih mobile pada layar sentuh kecil dan pada jendela mendatar yang lebih sempit dari 768 px; jendela desktop yang tinggi dan sempit tetap memakai tata letak desktop.
 - Panduan dan Aplikasi: membuka panduan lagi dan, bila browser mendukung, memasang game ke perangkat.
 - Data Permainan: tombol Hapus progres menghapus kemajuan Cerita, skor, tantangan, Harian, dan Achievement di perangkat itu setelah satu konfirmasi, lalu memuat ulang. Pengaturan tetap tersimpan dan Panduan tampil lagi. Ini juga jalan pulih bila data tersimpan rusak.
@@ -179,7 +180,7 @@ Semuanya disimpan di `localStorage` browser pemain. Tidak ada data yang dikirim 
 
 | Kunci | Isi |
 |---|---|
-| `tkm_settings` | Volume, mode tampilan, tata letak |
+| `tkm_settings` | Volume, mode tampilan, tema warna, tata letak |
 | `tkm_story` | Kemajuan Mode Cerita, termasuk jumlah kasus nyata yang selesai |
 | `tkm_latihan_best` | Skor terbaik Latihan Santai |
 | `tkm_latihan_best_w` | Skor terbaik Latihan Mode Waktu |

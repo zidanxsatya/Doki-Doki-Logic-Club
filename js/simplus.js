@@ -10,7 +10,7 @@ const gGfx = (g, tx, ty, s) => {
   o.ys.forEach(y => h += `<path d="M${o.xi} ${y}H58" stroke-width="5"/>`);
   h += `<path d="M${o.ox} 50H${o.xo}" stroke-width="5"/>`;
   if (g.startsWith('X')) h += '<path d="M36 15Q59 50 36 85" stroke-width="4"/>';
-  h += `<path d="${gBody(g)}" fill="#ffd1e6" stroke-width="4"/>`;
+  h += `<path d="${gBody(g)}" fill="var(--dot)" stroke-width="4"/>`;
   if (o.neg) h += `<circle cx="${o.tip + 6}" cy="50" r="6" fill="#fff" stroke-width="4"/>`;
   return h + '</g>';
 };
@@ -68,7 +68,7 @@ const solText = s => { const [st, o] = s.split('>'), src = x => /^g\d+$/.test(x)
 /* pemilih mode: SIMULASI DASAR / SIMULASI+ */
 SC.simpick = () => {
   const el = $('#scene');
-  const plus = `<svg class="pkic" viewBox="0 0 200 90" aria-hidden="true">${gGfx('AND', 6, 26, .5)}${gGfx('XOR', 6, 64, .5)}${gGfx('OR', 118, 45, .55)}<path d="M66 26C92 26 92 35 118 35M67 64C92 64 92 55 118 55" stroke="#ff7eb6" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+  const plus = `<svg class="pkic" viewBox="0 0 200 90" aria-hidden="true">${gGfx('AND', 6, 26, .5)}${gGfx('XOR', 6, 64, .5)}${gGfx('OR', 118, 45, .55)}<path d="M66 26C92 26 92 35 118 35M67 64C92 64 92 55 118 55" stroke="var(--pink)" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
   el.innerHTML = `<div class="bg" data-b="DDLCbg" style="background-image:url(assets/img/DDLCbg.webp)"></div><div class="top"><button class="btn sm" id="back">◀ MENU</button><b>SIMULASI</b></div>
   <div class="pick"><button class="pickc" data-go="simulasi"><svg class="pkic" viewBox="0 0 160 80" aria-hidden="true">${gGfx('AND', 14, 40, .9)}</svg><b>SIMULASI DASAR</b><em>BUKA</em></button>
   <button class="pickc" data-go="simplus">${plus}<b>SIMULASI+</b><em>BUKA</em></button></div>`;
@@ -80,7 +80,7 @@ SC.simpick = () => {
 };
 
 /* saklar input (pil) : dipakai di kanvas dan di kartu palet */
-const pillG = (v, x0, cy, k) => `<rect x="${x0}" y="${cy - 15}" width="56" height="30" rx="15" fill="${v ? '#ff9cc6' : '#e6dcf5'}" stroke="${INK}" stroke-width="3"/><circle cx="${v ? x0 + 41 : x0 + 15}" cy="${cy}" r="11" fill="${INK}"/><text x="${v ? x0 + 41 : x0 + 15}" y="${cy + 5}" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${k}</text><text x="${v ? x0 + 15 : x0 + 41}" y="${cy + 7}" font-size="19" font-weight="800" fill="${v ? INK : '#8a6b86'}" text-anchor="middle">${v}</text>`;
+const pillG = (v, x0, cy, k) => `<rect x="${x0}" y="${cy - 15}" width="56" height="30" rx="15" fill="${v ? 'var(--led2)' : 'var(--lo)'}" stroke="${INK}" stroke-width="3"/><circle cx="${v ? x0 + 41 : x0 + 15}" cy="${cy}" r="11" fill="${INK}"/><text x="${v ? x0 + 41 : x0 + 15}" y="${cy + 5}" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${k}</text><text x="${v ? x0 + 15 : x0 + 41}" y="${cy + 7}" font-size="19" font-weight="800" fill="${v ? INK : 'var(--mu)'}" text-anchor="middle">${v}</text>`;
 
 /* SIMULASI+ */
 SC.simplus = () => {
@@ -218,7 +218,7 @@ SC.simplus = () => {
   /* gambar */
   const wpath = (a, b) => { const dx = Math.max(36, Math.abs(b.x - a.x) / 2); return `M${a.x} ${a.y}C${a.x + dx} ${a.y} ${b.x - dx} ${b.y} ${b.x} ${b.y}` };   // kabel lentur (kurva Bezier) dari pin ke pin
   const vtxt = v => v == null ? '?' : v;
-  const sc = v => v == null ? INK : v ? '#18b04a' : '#a592bd';   // satu warna sinyal: 1 = hijau, 0 = lavender, belum diketahui = tinta
+  const sc = v => v == null ? INK : v ? '#18b04a' : 'var(--wo2)';   // satu warna sinyal: 1 = hijau, 0 = lavender, belum diketahui = tinta
   /* mode LANGKAH: telusuri rangkaian dari input ke X, satu gerbang per langkah */
   const RULE = { AND: 'AND: keluaran 1 hanya jika semua masukan 1', OR: 'OR: keluaran 1 jika minimal satu masukan 1', NOT: 'NOT: membalik masukan', NAND: 'NAND: kebalikan AND, keluaran 0 hanya jika semua masukan 1', NOR: 'NOR: kebalikan OR, keluaran 1 hanya jika semua masukan 0', XOR: 'XOR: keluaran 1 jika kedua masukan berbeda', XNOR: 'XNOR: keluaran 1 jika kedua masukan sama' };
   const order = () => { const w = yw(); if (!w || w.from.t !== 'g') return []; const out = [], seen = new Set(), vis = id => { if (seen.has(id)) return; seen.add(id); (gate(id).type === 'NOT' ? [0] : [0, 1]).forEach(p => { const x = into(id, p); if (x && x.from.t === 'g') vis(x.from.id) }); out.push(id) }; vis(w.from.id); return out };
@@ -257,35 +257,35 @@ SC.simplus = () => {
     const vis = new Set(ord.slice(0, stp + 1)), cur = stp >= 0 && stp < ord.length ? ord[stp] : -1, wdim = w => stp >= 0 && ((w.from.t === 'g' && !vis.has(w.from.id)) || (w.to.t === 'g' ? !vis.has(w.to.id) : stp < ord.length)), gdim = n => stp >= 0 && !vis.has(n.id);
     W.forEach(w => {
       const a = pm[keyOf(w.from)], b = pm[keyOf(w.to)], v = ev.v(w.from), d = wpath(a, b), on = sel && sel.k === 'w' && sel.id === w.id;
-      h += `<g class="xw${wdim(w) ? ' xdim' : ''}" data-w="${w.id}">${on ? `<path d="${d}" stroke="#ff7eb6" stroke-width="14" fill="none" stroke-linecap="round" opacity=".5"/>` : ''}<path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${v == null ? '#cdbfd6' : sc(v)}" stroke-width="3.6" fill="none" stroke-linecap="round"${v == null ? ' stroke-dasharray="7 6"' : ''}/><path class="xwh" d="${d}" stroke="transparent" stroke-width="20" fill="none"/></g>`;
+      h += `<g class="xw${wdim(w) ? ' xdim' : ''}" data-w="${w.id}">${on ? `<path d="${d}" stroke="var(--pink)" stroke-width="14" fill="none" stroke-linecap="round" opacity=".5"/>` : ''}<path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${v == null ? 'var(--lo4)' : sc(v)}" stroke-width="3.6" fill="none" stroke-linecap="round"${v == null ? ' stroke-dasharray="7 6"' : ''}/><path class="xwh" d="${d}" stroke="transparent" stroke-width="20" fill="none"/></g>`;
     });
     G.forEach(n => {
       const p = gp(n), on = sel && sel.k === 'g' && sel.id === n.id, nx = p.tx + ((n.type === 'NOT' ? 85 : 88) - 30) * K;
-      h += `<g class="xg${on ? ' on' : ''}${gdim(n) ? ' xdim' : ''}" data-g="${n.id}">${n.id === cur ? `<rect class="xhl" x="${p.tx - 12}" y="${n.y - 35 * K - 28}" width="${p.w + 24}" height="${70 * K + 36}" rx="12" fill="#ffd54a33" stroke="#ff7eb6" stroke-width="3.5"/>` : ''}${on ? `<rect x="${p.tx - 12}" y="${n.y - 35 * K - 28}" width="${p.w + 24}" height="${70 * K + 36}" rx="12" fill="#ff7eb61f" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="6 4"/>` : ''}<rect x="${p.tx - 8}" y="${n.y - 35 * K - 6}" width="${p.w + 16}" height="${70 * K + 12}" fill="transparent"/>${gGfx(n.type, p.tx, n.y, K)}<rect x="${nx - 24}" y="${n.y - 35 * K - 24}" width="48" height="17" rx="8.5" fill="${INK}"/><text x="${nx}" y="${n.y - 35 * K - 11}" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">${n.type}</text></g>`;
+      h += `<g class="xg${on ? ' on' : ''}${gdim(n) ? ' xdim' : ''}" data-g="${n.id}">${n.id === cur ? `<rect class="xhl" x="${p.tx - 12}" y="${n.y - 35 * K - 28}" width="${p.w + 24}" height="${70 * K + 36}" rx="12" fill="#ffd54a33" stroke="var(--pink)" stroke-width="3.5"/>` : ''}${on ? `<rect x="${p.tx - 12}" y="${n.y - 35 * K - 28}" width="${p.w + 24}" height="${70 * K + 36}" rx="12" fill="var(--pink)" fill-opacity=".1216" stroke="var(--pink)" stroke-width="2.5" stroke-dasharray="6 4"/>` : ''}<rect x="${p.tx - 8}" y="${n.y - 35 * K - 6}" width="${p.w + 16}" height="${70 * K + 12}" fill="transparent"/>${gGfx(n.type, p.tx, n.y, K)}<rect x="${nx - 24}" y="${n.y - 35 * K - 24}" width="48" height="17" rx="8.5" fill="${INK}"/><text x="${nx}" y="${n.y - 35 * K - 11}" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">${n.type}</text></g>`;
     });
     I.forEach(n => {   // input = saklar bebas: huruf + angka 0/1; pink saat 1, lavender saat 0. Ketuk = ubah nilai, seret = pindah
       const v = n.v, x0 = n.x - 70, on = sel && sel.k === 'i' && sel.id === n.id;
-      h += `<g class="xt${v ? ' on' : ''}" data-t="${n.id}" role="button" aria-label="Input ${n.name} = ${v}. Ketuk untuk mengubah, seret untuk memindah">${on ? `<rect x="${x0 - 8}" y="${n.y - 23}" width="${56 + 8 + 14 + 8 + 6}" height="64" rx="12" fill="#ff7eb61f" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="6 4"/>` : ''}<rect x="${x0 - 6}" y="${n.y - 19}" width="${56 + 6 + 16}" height="54" fill="transparent"/><path d="M${n.x - 14} ${n.y}H${n.x}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${n.x - 14} ${n.y}H${n.x}" stroke="${sc(v)}" stroke-width="3.6" stroke-linecap="round"/>${pillG(v, x0, n.y, n.name)}<text x="${x0 + 28}" y="${n.y + 31}" font-size="11" font-weight="800" fill="${v ? '#a8426c' : '#8a6b86'}" text-anchor="middle">${v ? 'AKTIF (1)' : 'MATI (0)'}</text></g>`;
+      h += `<g class="xt${v ? ' on' : ''}" data-t="${n.id}" role="button" aria-label="Input ${n.name} = ${v}. Ketuk untuk mengubah, seret untuk memindah">${on ? `<rect x="${x0 - 8}" y="${n.y - 23}" width="${56 + 8 + 14 + 8 + 6}" height="64" rx="12" fill="var(--pink)" fill-opacity=".1216" stroke="var(--pink)" stroke-width="2.5" stroke-dasharray="6 4"/>` : ''}<rect x="${x0 - 6}" y="${n.y - 19}" width="${56 + 6 + 16}" height="54" fill="transparent"/><path d="M${n.x - 14} ${n.y}H${n.x}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${n.x - 14} ${n.y}H${n.x}" stroke="${sc(v)}" stroke-width="3.6" stroke-linecap="round"/>${pillG(v, x0, n.y, n.name)}<text x="${x0 + 28}" y="${n.y + 31}" font-size="11" font-weight="800" fill="${v ? 'var(--lab)' : 'var(--mu)'}" text-anchor="middle">${v ? 'AKTIF (1)' : 'MATI (0)'}</text></g>`;
     });
     const yv = yVal(vals), yl = yw(), lx = t.Y.x + 38, ly = t.Y.y;   // output X: lingkaran polos; pink + cahaya lembut saat 1, lavender saat 0, putus-putus saat belum diketahui
-    h += `<defs><radialGradient id="xhalo"><stop offset=".4" stop-color="#ff9cc6" stop-opacity=".5"/><stop offset="1" stop-color="#ff9cc6" stop-opacity="0"/></radialGradient></defs>`;
+    h += `<defs><radialGradient id="xhalo"><stop offset=".4" stop-color="var(--led2)" stop-opacity=".5"/><stop offset="1" stop-color="var(--led2)" stop-opacity="0"/></radialGradient></defs>`;
     if (yv) h += `<circle cx="${lx}" cy="${ly}" r="40" fill="url(#xhalo)"/>`;
-    h += `<path d="M${t.Y.x} ${ly}H${lx - 12}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${t.Y.x} ${ly}H${lx - 12}" stroke="${yl ? sc(yv) : '#cdbfd6'}" stroke-width="3.6" stroke-linecap="round"/>`;
-    h += `<circle cx="${lx}" cy="${ly}" r="19" fill="${yv ? '#ff9cc6' : yv === 0 ? '#d9cbe8' : '#fff'}" stroke="${INK}" stroke-width="3.5"${yv == null ? ' stroke-dasharray="5 4"' : ''}/><text x="${lx}" y="${ly + 6}" font-size="17" font-weight="800" fill="${INK}" text-anchor="middle">X</text><text x="${lx}" y="${ly + 40}" font-size="13" font-weight="800" fill="${yv ? '#a8426c' : INK}" text-anchor="middle">${yl ? `X = ${vtxt(yv)}` : 'X kosong'}</text>`;
+    h += `<path d="M${t.Y.x} ${ly}H${lx - 12}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${t.Y.x} ${ly}H${lx - 12}" stroke="${yl ? sc(yv) : 'var(--lo4)'}" stroke-width="3.6" stroke-linecap="round"/>`;
+    h += `<circle cx="${lx}" cy="${ly}" r="19" fill="${yv ? 'var(--led2)' : yv === 0 ? 'var(--lo3)' : '#fff'}" stroke="${INK}" stroke-width="3.5"${yv == null ? ' stroke-dasharray="5 4"' : ''}/><text x="${lx}" y="${ly + 6}" font-size="17" font-weight="800" fill="${INK}" text-anchor="middle">X</text><text x="${lx}" y="${ly + 40}" font-size="13" font-weight="800" fill="${yv ? 'var(--lab)' : INK}" text-anchor="middle">${yl ? `X = ${vtxt(yv)}` : 'X kosong'}</text>`;
     // pin
     const cand = drag && drag.k === 'wire' ? nearest(pm, drag.p, 24, drag.from.key) : null;
     for (const k in pm) {
       const q = pm[k], d = q.d, linked = q.kind === 'dst' ? W.some(w => keyOf(w.to) === k) : true;
       const v = q.kind === 'src' ? ev.v(d) : (W.find(w => keyOf(w.to) === k) ? ev.v(W.find(w => keyOf(w.to) === k).from) : null);
       h += `<circle class="xpin" data-pin="${k}" cx="${q.x}" cy="${q.y}" r="7" fill="${v == null ? '#fff' : sc(v)}" stroke="${q.kind === 'dst' && !linked ? '#ff4d6d' : INK}" stroke-width="3"${q.kind === 'dst' && !linked ? ' stroke-dasharray="3 2.5"' : ''}/>`;
-      if (q.kind === 'src' && d.t === 'g') h += `<text x="${q.x + 3}" y="${q.y - 12}" font-size="12" font-weight="800" fill="${v == null ? '#a8809f' : INK}" text-anchor="middle">${vtxt(v)}</text>`;
-      if (flash === k) h += `<circle cx="${q.x}" cy="${q.y}" r="13" fill="none" stroke="#ff7eb6" stroke-width="3"/>`;
+      if (q.kind === 'src' && d.t === 'g') h += `<text x="${q.x + 3}" y="${q.y - 12}" font-size="12" font-weight="800" fill="${v == null ? 'var(--mu2)' : INK}" text-anchor="middle">${vtxt(v)}</text>`;
+      if (flash === k) h += `<circle cx="${q.x}" cy="${q.y}" r="13" fill="none" stroke="var(--pink)" stroke-width="3"/>`;
     }
     if (drag && drag.k === 'wire') {
       const f = drag.from, c = cand ? pm[cand] : null, bad = c ? why(f, c) : null, e2 = c || drag.p, a = f.kind === 'src' ? f : e2, b = f.kind === 'src' ? e2 : f;
-      h += `<path d="${wpath(a, b)}" stroke="${bad ? '#ff4d6d' : '#ff7eb6'}" stroke-width="4" fill="none" stroke-dasharray="8 6" stroke-linecap="round"/>`;
+      h += `<path d="${wpath(a, b)}" stroke="${bad ? '#ff4d6d' : 'var(--pink)'}" stroke-width="4" fill="none" stroke-dasharray="8 6" stroke-linecap="round"/>`;
       if (c) h += `<circle cx="${c.x}" cy="${c.y}" r="14" fill="none" stroke="${bad ? '#ff4d6d' : '#18b04a'}" stroke-width="3.5"/>`;
-      h += `<circle cx="${f.x}" cy="${f.y}" r="12" fill="none" stroke="#ff7eb6" stroke-width="3"/>`;
+      h += `<circle cx="${f.x}" cy="${f.y}" r="12" fill="none" stroke="var(--pink)" stroke-width="3"/>`;
     }
     svg.innerHTML = h;
     stepUI(ev, ord, yv);
