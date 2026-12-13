@@ -5,9 +5,9 @@ const Settings = {
   set(k, v) { this.data[k] = v; clearTimeout(this._t); this._t = setTimeout(() => this.save(), 250) }   // slider: tulis localStorage sekali setelah berhenti
 };
 { const c = Settings.data, v = (x, f) => Number.isFinite(x) ? clamp01(x) : f;   // simpanan rusak (bukan angka, nilai tak dikenal) kembali ke bawaan
-  c.music = v(c.music, .55); c.sfx = v(c.sfx, .7); if (!['auto', 'desktop', 'mobile'].includes(c.layout)) c.layout = 'auto'; if (!['window', 'full'].includes(c.display)) c.display = 'window'; if (!['pink', 'blue', 'green'].includes(c.theme)) c.theme = 'pink' }
-/* Tema warna: token ada di css/style.css (:root, :root[data-theme=blue], :root[data-theme=green]). index.html memasang atribut lebih awal supaya halaman tidak berkedip dan punya salinan warna bilah browser untuk tema selain Pink. */
-const Theme = { bar: { pink: '#1b1030', blue: '#0d1b2f', green: '#0e2416' }, apply() { const t = Settings.data.theme; document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = this.bar[t] } };
+  c.music = v(c.music, .55); c.sfx = v(c.sfx, .7); if (!['auto', 'desktop', 'mobile'].includes(c.layout)) c.layout = 'auto'; if (!['window', 'full'].includes(c.display)) c.display = 'window'; if (!['pink', 'blue', 'green', 'purple'].includes(c.theme)) c.theme = 'pink' }
+/* Tema warna: token ada di css/style.css (:root, :root[data-theme=blue], :root[data-theme=green], :root[data-theme=purple]). index.html memasang atribut lebih awal supaya halaman tidak berkedip dan punya salinan warna bilah browser untuk tema selain Pink. */
+const Theme = { bar: { pink: '#1b1030', blue: '#0d1b2f', green: '#0e2416', purple: '#150a35' }, apply() { const t = Settings.data.theme; document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = this.bar[t] } };
 Theme.apply();
 Snd.mv = clamp01(+Settings.data.music); Snd.sv = clamp01(+Settings.data.sfx);   // terapkan volume tersimpan
 
