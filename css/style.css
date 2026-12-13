@@ -1,8 +1,10 @@
 @font-face{font-family:Anton;src:url(../assets/fonts/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Nunito;src:url(../assets/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
-/* Token warna. Nilai di :root sama dengan warna sebelum v67 (tema Pink). Tema Biru Muda menimpa token yang sama lewat atribut data-theme pada elemen html; atribut dipasang oleh index.html dan js/settings.js. Warna karakter, kartu bab Cerita, dan warna makna (benar, salah) sengaja tidak ikut tema. */
+/* Token warna. Nilai di :root sama dengan warna sebelum v67 (tema Pink). Tema Biru Muda dan tema Hijau menimpa token yang sama lewat atribut data-theme pada elemen html; atribut dipasang oleh index.html dan js/settings.js. Warna karakter, kartu bab Cerita, dan warna makna (benar, salah) sengaja tidak ikut tema. */
 :root{--ink:#4a2040;--pink:#ff7eb6;--soft:#ffe3f0;--blue:#8cd4ff;--pt:#ff7eb6;--on:#fff;--dot:#ffd1e6;--hov:#ff95c4;--w1:#fff7fb;--w2:#fffafd;--w3:#fff0f7;--w4:#f6e9f1;--g1:#ffd1e6;--g2:#ffb3d6;--g3:#bfe4ff;--sg:linear-gradient(120deg,#ff9fcb,#a9dcff);--on1:#ffc9df;--on2:#ff8fb3;--f1:#fff4fa;--f2:#ffc4e0;--ink2:#3d1c38;--ia1:#4a204026;--ia2:#4a204080;--bar:#1b1030;--lo:#e6dcf5;--lo2:#efe7fa;--lo3:#d9cbe8;--lo4:#cdbfd6;--led:#ff8fb0;--led2:#ff9cc6;--ledg:#ff4d6d;--lab:#a8426c;--mu:#8a6b86;--mu2:#a8809f;--mu3:#6b4a66;--mu4:#9d7a94;--wo:#b9a9c8;--wo2:#a592bd;--po:.65}
 :root[data-theme=blue]{--ink:#1d3557;--pink:#6fc3ff;--soft:#e0f1ff;--blue:#1e6fd9;--pt:#1c6fb5;--on:#1d3557;--dot:#c4e6ff;--hov:#9bd6ff;--w1:#f6fbff;--w2:#f9fcff;--w3:#eef7ff;--w4:#e8f1f8;--g1:#d4eeff;--g2:#a8d8ff;--g3:#c6f1f3;--sg:linear-gradient(120deg,#8fd0ff,#bfeef0);--on1:#cde9ff;--on2:#62b8f7;--f1:#f2faff;--f2:#bfe0ff;--ink2:#152b46;--ia1:#1d355726;--ia2:#1d355780;--bar:#0d1b2f;--lo:#dce9f5;--lo2:#e8f1fa;--lo3:#c9dbec;--lo4:#bccddf;--led:#7cc9ff;--led2:#8fd0ff;--ledg:#2f9bff;--lab:#1a6fb5;--mu:#5a7391;--mu2:#6f89a6;--mu3:#4a6482;--mu4:#7a93ad;--wo:#a9bdd1;--wo2:#93a9c0;--po:.7}
+/* Tema Hijau, warna Monika. Aksen sama dengan warna karakternya di js/core.js (#8cd465). Teks di atas aksen memakai tinta hijau tua karena putih di atas hijau muda ini hanya sekitar 1,8:1. */
+:root[data-theme=green]{--ink:#163a21;--pink:#8cd465;--soft:#e3f5d8;--blue:#1564bf;--pt:#1d7532;--on:#163a21;--dot:#cfeeba;--hov:#a3e085;--w1:#f6fcf2;--w2:#fafdf7;--w3:#eef9e7;--w4:#e7f1e2;--g1:#d8f2c6;--g2:#b4e497;--g3:#c4f0df;--sg:linear-gradient(120deg,#9ddb7c,#c3f0de);--on1:#d2f1bf;--on2:#78cf5a;--f1:#f3fced;--f2:#c4e9ab;--ink2:#102e19;--ia1:#163a2126;--ia2:#163a2180;--bar:#0e2416;--lo:#dfeddb;--lo2:#eaf4e6;--lo3:#cbddc4;--lo4:#bdd0b6;--led:#6fda8c;--led2:#86e19f;--ledg:#1f9d46;--lab:#237831;--mu:#547954;--mu2:#688d66;--mu3:#436446;--mu4:#739370;--wo:#b9c2b2;--wo2:#a2ae9a;--po:.7}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bar);font-family:Nunito,"Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);user-select:none}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;overflow:hidden;background:#000;transform-origin:center;--vh:7.2px}
@@ -422,7 +424,7 @@ body:not(.m) .cw{left:0;width:350px;display:flex;justify-content:center}
 .tt tr.hl td{background:#ffd54a}
 .tt.wide{font-size:17px}
 .board .tt td:last-child{background:#dff7e5}
-.qo .tt th,.qv .tt th{background:var(--pink)}
+.qo .tt th,.qv .tt th{background:var(--pink);color:var(--on)}
 .sim .tt th{background:var(--soft);color:var(--ink)}
 .tt tr.hl td:first-child{position:relative}
 .tt tr.hl td:first-child::before{content:"▶";position:absolute;left:4px;top:50%;translate:0 -50%;font-size:9px;color:var(--pt)}
@@ -1411,6 +1413,6 @@ body:not(.m) .tour h2{padding:6px 0;margin-bottom:8px}
 /* v65: di HP gambar grup memakai object-fit contain dan menempel di dasar kotak, jadi pada layar yang lebih tinggi (tablet 4:3) gambar dibatasi lebar dan lebih pendek dari kotak. --a adalah tinggi gambar yang tergambar (rasio gambar 1303:1386), dan lingkaran dihitung darinya dengan satuan kontainer. Peramban tanpa satuan itu tetap memakai aturan persen di atas, yang benar untuk layar lebar. */
 @supports (height:1cqh){.m .mchar{container-type:size}.m .mchar::before{--a:min(100cqh,106.37cqw);left:calc(50cqw - var(--a)*.04437);top:calc(100cqh - var(--a)*.96);height:calc(var(--a)*.948);translate:-50% 0}}
 
-/* v67: tema warna (Pengaturan > Tema Warna). Token ada di awal berkas. Bulatan contoh di tombol pilihan tema memakai warna tetap supaya tampil sama di kedua tema. Cincin putih memisahkan isi bulatan dari latar tombol yang sedang dipilih. */
+/* v67: tema warna (Pengaturan > Tema Warna). Token ada di awal berkas. Bulatan contoh di tombol pilihan tema memakai warna tetap supaya tampil sama di semua tema. Cincin putih memisahkan isi bulatan dari latar tombol yang sedang dipilih. */
 #sthem .btn::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:calc(.5em + 2px);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink);vertical-align:-.05em}
-#sthem .btn[data-v=pink]::before{background:#ff7eb6}#sthem .btn[data-v=blue]::before{background:#6fc3ff}
+#sthem .btn[data-v=pink]::before{background:#ff7eb6}#sthem .btn[data-v=blue]::before{background:#6fc3ff}#sthem .btn[data-v=green]::before{background:#8cd465}
