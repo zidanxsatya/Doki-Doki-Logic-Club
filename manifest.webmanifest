@@ -8,7 +8,7 @@
   "id": "./",
   "display": "standalone",
   "background_color": "#1b1030",
-  "theme_color": "#1b1030",
+  "theme_color": "#0e2416",
   "categories": ["education", "games"],
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
