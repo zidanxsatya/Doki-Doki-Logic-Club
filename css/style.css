@@ -744,12 +744,18 @@ body.m{--cs:.6}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.res .stars i.on{animation:none}.xhl,.xstb,.xstp,.combo.pop{animation:none}}
 .xstp:not([hidden]) ~ .xtoast{opacity:0!important}
 
-/* v17: pilihan cerita, undo/redo Simulasi+, timer Evaluasi */
-.choice{margin-top:0!important}
-.choice .qq{margin:16px 16px 10px;font-size:21px}
-.choice .qo{padding:0 16px;gap:10px}
-.m .choice .qq{margin:8px 10px 6px;font-size:15px;padding:5px 10px}.m .choice .qo{padding:0 10px;gap:6px}.m .choice{padding-bottom:10px}
-.m:not(.p) .choice .qq{font-size:13px;margin:4px 8px 4px}.m:not(.p) .choice .qo{gap:4px}
+/* v17: undo/redo Simulasi+, timer Evaluasi */
+/* v73: pilihan jawaban di Mode Cerita. Tidak ada kartu putih: tombol putih satu baris tepat di bawah kotak dialog (.askrow ada di dalam .dlg), dan kotak dialog naik setinggi baris itu selama pilihan tampil. Baris selebar kotak dialog, tetapi minimal 580px (di layar sempit kotak dialog lebih kecil dan teks pilihan terpanjang akan turun baris). Dialog biasa tidak berubah. JS (narrScene) memasang kelas asking di #scene dan mengisi --ab dengan tinggi baris. */
+#scene.narr{--rb:12px;--rg:8px}
+#scene.narr .dlg{transition:bottom .28s var(--ease)}
+#scene.asking .dlg{bottom:calc(var(--rb) + var(--ab,0px) + var(--rg));cursor:default}
+#scene.asking .dlg:hover .box{filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}
+.askrow{position:absolute;left:min(0px,calc((100% - 580px) / 2));top:100%;width:max(100%,580px);margin-top:var(--rg);display:flex;justify-content:center;gap:12px;z-index:3;animation:rise .26s var(--ease) backwards}
+#scene .askrow .opt{flex:0 1 302px;min-width:0;margin:0;font-size:22px}
+.m #scene.narr{--rb:5px;--rg:6px}
+.m #scene .askrow{gap:6px}
+.m #scene .askrow .opt{flex-basis:200px;padding:6px;font-size:16px}
+.m.sh #scene .askrow .opt{padding:3px 6px;font-size:15px}
 .xundo{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:6px}.xundo[hidden]{display:none}
 .xundo .btn{display:grid;place-items:center;padding:3px 9px;min-width:40px}
 .xundo .btn:disabled{opacity:.45;cursor:not-allowed}

@@ -173,13 +173,19 @@ function narrScene(id) {
   d.onSpeaker = k => { if (!vis.has(k)) { vis.add(k); place() } $$('.ns', el).forEach(n => n.classList.toggle('on', n.dataset.k === k)) };
   const goBtn = $('.ngo', el); let finished = false;
   const done = () => { if (finished) return; finished = true; goBtn.hidden = false; if (A.card) { A.card($('#panel', el), d); const ft = $('.kzm', el) || $('.rfoot', el); if (ft) ft.append(goBtn) } if (Story.replay) goBtn.textContent = 'KEMBALI KE PETA ▶'; goBtn.onclick = () => { Snd.sfx('select'); A.next ? A.next() : Story.replay ? Story.leave() : Story.advance() } };
-  /* pilihan (A.ask): dialog sampai pertanyaan -> kartu pilihan -> reaksi sesuai pilihan -> sisa dialog (setelah A.skip baris). Tanpa A.ask: perilaku lama. */
+  /* pilihan (A.ask): dialog sampai pertanyaan -> baris pilihan di bawah kotak dialog -> reaksi sesuai pilihan -> sisa dialog (setelah A.skip baris). Tanpa A.ask: perilaku lama. */
   const ask = A.ask, first = ask ? lines.slice(0, ask.at + 1) : lines, rest = ask ? lines.slice(ask.at + 1 + (ask.skip || 0)) : [];
   let phase = ask ? 0 : 2;   // 0 = sebelum pilihan, 1 = menunggu pilihan, 2 = setelah
+  let ro = null;
+  const askEnd = () => { if (ro) ro.disconnect(); ro = null; const r = $('.askrow', el); if (r) r.remove(); el.classList.remove('asking'); el.style.removeProperty('--ab') };
   const askUI = () => {
-    const P = $('#panel', el); P.innerHTML = `<div class="startcard sc choice" role="group" aria-label="${ask.q}"><div class="qq">${ask.q}</div><div class="qo">${ask.opts.map((o, i) => `<button class="opt" data-i="${i}">${o.t}</button>`).join('')}</div></div>`;
-    P.onclick = e => { const b = e.target.closest('.opt'); if (!b) return; const o = ask.opts[+b.dataset.i]; P.onclick = null; Snd.sfx('select'); P.innerHTML = ''; phase = 2; d.say([...o.lines, ...rest], after) };
-    $('.opt', P).focus({ preventScroll: true });
+    /* tanpa kartu putih: tombol pilihan satu baris di dalam .dlg, tepat di bawah kotak dialog. Kelas asking menaikkan kotak dialog setinggi baris itu (CSS), tinggi baris dibaca ResizeObserver supaya tetap benar bila teks tombol turun baris atau layar berputar. */
+    const R = document.createElement('div'); R.className = 'askrow'; R.setAttribute('role', 'group'); R.setAttribute('aria-label', ask.q);
+    R.innerHTML = ask.opts.map((o, i) => `<button class="opt" data-i="${i}">${o.t}</button>`).join('');
+    $('.dlg', el).append(R);
+    const fitAsk = () => el.style.setProperty('--ab', R.offsetHeight + 'px'); fitAsk(); el.classList.add('asking'); ro = new ResizeObserver(fitAsk); ro.observe(R);
+    R.onclick = e => { e.stopPropagation(); const b = e.target.closest('.opt'); if (!b) return; const o = ask.opts[+b.dataset.i]; Snd.sfx('select'); askEnd(); phase = 2; d.say([...o.lines, ...rest], after) };   // stopPropagation: klik tombol tidak boleh ikut memajukan dialog (.dlg)
+    $('.opt', R).focus({ preventScroll: true });
   };
   const after = () => { if (phase === 0) { phase = 1; askUI() } else if (phase === 2) done() };
   const watch = setInterval(() => { if (!d.typing && !d.q.length && d.shown && phase !== 1) { after(); if (phase === 2) clearInterval(watch) } }, 200);
@@ -188,7 +194,7 @@ function narrScene(id) {
   $('#back').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
   $$('.ns', el).forEach(n => n.classList.toggle('on', n.dataset.k === lines[0][2]));
   el.classList.add('on');
-  scene = { cleanup() { clearInterval(watch); d.destroy(); el.classList.remove('narr', 'kz'); el.innerHTML = ''; document.onkeydown = null } };
+  scene = { cleanup() { clearInterval(watch); askEnd(); d.destroy(); el.classList.remove('narr', 'kz'); el.innerHTML = ''; document.onkeydown = null } };
 }
 
 /* NASKAH CERITA */
