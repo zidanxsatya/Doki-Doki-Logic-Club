@@ -154,15 +154,15 @@ const ACH = [
   { id: 'cara', g: 'latihan', k: 'natsuki', t: 'Tiga cara', d: 'Dapat skor di mode Santai, Waktu, dan Berantai.', s: 'Tiga mode udah kamu coba. Sekarang pilih yang paling bikin keringetan.', p: c => [(c.bs > 0) + (c.bw > 0) + (c.bc > 0), 3] },
   { id: 'rantai10', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 10', d: 'Capai skor 10 di mode Berantai.', s: 'Sepuluh soal tanpa putus. Jangan berhenti sekarang, tanggung.', p: c => [c.bc, 10] },
   { id: 'rantai20', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 20', d: 'Capai skor 20 di mode Berantai.', s: 'Dua puluh. ...Oke, aku berhenti meremehkanmu. Sedikit.', p: c => [c.bc, 20] },
-  { id: 'utuh', g: 'latihan', k: 'natsuki', t: 'Hati utuh', d: 'Selesaikan Latihan tanpa kehilangan satu nyawa pun (semua soal benar).', s: 'Tiga nyawa masih utuh sampai soal terakhir. Teliti juga kamu.', p: c => AB(Math.max(c.bs, c.bw) >= 8 || AH(c, 'bd', 'utuh')) },
+  { id: 'utuh', g: 'latihan', k: 'natsuki', t: 'Skor penuh', d: 'Jawab benar semua 8 soal di Latihan (mode Santai atau Waktu).', s: 'Delapan dari delapan. Teliti juga kamu.', p: c => AB(Math.max(c.bs, c.bw) >= 8 || AH(c, 'bd', 'utuh')) },
   { id: 'beruntun', g: 'latihan', k: 'natsuki', t: 'Beruntun', d: 'Jawab 5 soal benar berturut-turut dalam satu sesi Latihan.', s: 'Lima benar beruntun. Jangan ge-er, soal berikutnya belum tentu gampang.', p: c => AB(AH(c, 'bd', 'beruntun')) },
-  { id: 'tipis', g: 'latihan', k: 'natsuki', t: 'Lolos tipis', d: 'Selesaikan Latihan dengan satu nyawa tersisa.', s: 'Tinggal satu nyawa dan kamu tetap sampai akhir. Jantungku hampir copot.', p: c => AB(AH(c, 'bd', 'tipis')) },
   { id: 'kilat', g: 'latihan', k: 'natsuki', t: 'Kilat', d: 'Skor 6 atau lebih dengan rata-rata di bawah 12 detik per soal.', s: 'Di bawah dua belas detik per soal dan skornya tetap bagus. Cepet juga.', p: c => AB(AH(c, 'bd', 'kilat')) },
   { id: 'tepat', g: 'latihan', k: 'natsuki', t: 'Tepat waktu', d: 'Selesaikan Mode Waktu tanpa satu soal pun kehabisan waktu.', s: 'Nggak ada soal yang kehabisan waktu. Nggak ada alasan buatku ngomel.', p: c => AB(AH(c, 'bd', 'tepat')) },
   { id: 'bangkit', g: 'latihan', k: 'natsuki', t: 'Bangkit', d: 'Benar 3 kali berturut-turut setelah sempat salah 2 kali berturut-turut.', s: 'Dua kali salah dan kamu nggak nyerah. Aku suka yang begitu. Cuma bilang.', p: c => AB(AH(c, 'bd', 'bangkit')) },
   { id: 'ev7', g: 'evaluasi', k: 'monika', b: 1, t: 'Nilai Baik', d: 'Jawab benar 7 soal atau lebih di Evaluasi.', s: 'Tujuh benar atau lebih. Dasarmu kuat, tinggal soal ketelitian.', p: c => [c.ev, 7] },
   { id: 'ev9', g: 'evaluasi', k: 'monika', b: 1, t: 'Sangat Baik', d: 'Jawab benar 9 soal atau lebih di Evaluasi.', s: 'Sembilan dari sepuluh. Aku sampai ingin menyimpan lembar jawabanmu.', p: c => [c.ev, 9] },
   { id: 'ev10', g: 'evaluasi', k: 'monika', b: 1, t: 'Sempurna', d: 'Jawab benar semua soal Evaluasi.', s: 'Sepuluh dari sepuluh. Aku tidak menemukan celah di jawabanmu.', p: c => [c.ev, EVAL_N] },
+  { id: 'tipis', g: 'evaluasi', k: 'monika', t: 'Lolos tipis', d: 'Selesaikan Evaluasi dengan satu nyawa tersisa.', s: 'Tinggal satu nyawa dan kamu tetap sampai soal terakhir. Aku ikut menahan napas.', p: c => AB(AH(c, 'bd', 'tipis')) },
   { id: 'h3', g: 'harian', k: 'monika', b: 1, t: 'Tiga hari', d: 'Kerjakan Harian 3 hari berturut-turut.', s: 'Tiga hari berturut-turut kamu datang. Aku mulai hafal jam kedatanganmu.', p: c => [c.hb, 3] },
   { id: 'h7', g: 'harian', k: 'monika', b: 1, t: 'Seminggu penuh', d: 'Kerjakan Harian 7 hari berturut-turut.', s: 'Seminggu penuh, satu soal kecil tiap hari.', p: c => [c.hb, 7] },
   { id: 'h30', g: 'harian', k: 'monika', b: 1, t: 'Sebulan penuh', d: 'Kerjakan Harian 30 hari berturut-turut.', s: 'Tiga puluh hari tanpa putus. Orang lain mungkin kaget, aku tidak.', p: c => [c.hb, 30] },
@@ -220,8 +220,8 @@ function buildAch() {
 /* PANDUAN: tutorial empat halaman. Tampil otomatis satu kali (tkm_intro): pemain baru dan pemain lama yang belum pernah melihatnya. Bisa dibuka lagi dari Pengaturan. */
 const TOUR = [
   { t: 'SELAMAT DATANG', say: [['Hai, aku Sayori. Panduan ini tidak sampai satu menit.', 'cheer']], b: '<p>Di klub ini, empat anggota membantumu belajar gerbang logika: AND, OR, NOT, dan kawan-kawannya.</p><p>Gerbang logika menentukan sinyal keluar dari satu atau beberapa sinyal masuk. Alarm, saklar tangga, dan PLC di pabrik memakainya.</p>' },
-  { t: 'URUTAN BELAJAR', say: [['Paling mudah: Materi, Simulasi, Latihan, lalu Evaluasi. Mau ditemani cerita? Mulai dari Cerita.', 'happy']], b: [['Cerita', 'Ikuti kisahnya bersama keempat anggota klub.'], ['Materi', 'Sayori: 11 halaman dan kartu ulang.'], ['Simulasi', 'Yuri: nyalakan saklar, lihat LED menyala.'], ['Latihan', 'Natsuki: soal acak, 3 nyawa. Ada mode Waktu dan Berantai.'], ['Evaluasi', 'Monika: 10 soal dan nilai akhir.']] },
-  { t: 'CARA MAIN', say: [['Aku sering salah, jadi tenang saja. Di Latihan, nyawa habis cuma berarti mulai lagi dengan soal yang diacak.', 'calm']], b: [['Dialog', 'Klik kotak dialog untuk lanjut. Klik karakter untuk mengajaknya mengobrol.'], ['Soal', 'Pilih jawaban, lalu tekan CEK JAWABAN. Di Latihan, jawaban salah mengurangi nyawa.'], ['Kembali', 'Tombol ◀ MENU di kiri atas, atau tombol Esc di keyboard.']] },
+  { t: 'URUTAN BELAJAR', say: [['Paling mudah: Materi, Simulasi, Latihan, lalu Evaluasi. Mau ditemani cerita? Mulai dari Cerita.', 'happy']], b: [['Cerita', 'Ikuti kisahnya bersama keempat anggota klub.'], ['Materi', 'Sayori: 11 halaman dan kartu ulang.'], ['Simulasi', 'Yuri: nyalakan saklar, lihat LED menyala.'], ['Latihan', 'Natsuki: soal acak tanpa nyawa. Ada mode Waktu dan Berantai.'], ['Evaluasi', 'Monika: 10 soal, 3 nyawa, lalu nilai akhir.']] },
+  { t: 'CARA MAIN', say: [['Aku sering salah, jadi tenang saja. Di Latihan, salah tidak mengurangi apa pun. Nyawa baru berlaku di Evaluasi.', 'calm']], b: [['Dialog', 'Klik kotak dialog untuk lanjut. Klik karakter untuk mengajaknya mengobrol.'], ['Soal', 'Pilih jawaban, lalu tekan CEK JAWABAN di Latihan atau LANJUT di Evaluasi. Hanya di Evaluasi jawaban salah mengurangi nyawa.'], ['Kembali', 'Tombol ◀ MENU di kiri atas, atau tombol Esc di keyboard.']] },
   { t: 'PETA DAN PENGATURAN', say: [['Itu saja. Aku tunggu di Materi.', 'cheer']], b: [['Harian', 'Satu soal per hari lewat tombol HARIAN. Jawab tiap hari untuk menjaga hari beruntun.'], ['Peta', 'Ikon peta di pojok kanan atas menu. Isinya bagian yang sudah dicoba dan skor terbaik. Kemajuan tersimpan di browser ini dan hilang bila datanya dihapus.'], ['Pengaturan', 'Ikon roda gigi di sebelah peta. Atur suara dan tampilan, pasang game ke layar utama, atau buka panduan ini lagi.'], ['Achievement', 'Ikon piala di kanan peta. Isinya progres achievement.']] }
 ];
 SC.tutor = () => {
@@ -328,6 +328,7 @@ function scaffold(id) {
 }
 const IC = { out: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg>', gate: '<svg viewBox="0 0 16 16"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>', tab: '<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 8h11M8 2.5v11"/></svg>', wire: '<svg viewBox="0 0 16 16"><path d="M2 5h6v6h4"/><circle cx="13" cy="11" r="1.4" fill="currentColor"/></svg>', clock: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8l2.3 1.4"/></svg>', best: '<svg viewBox="0 0 16 16"><path d="M8 1.8l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="#ffd54a" stroke="none"/></svg>' };
 IC.chain = '<svg viewBox="0 0 16 16"><path d="M6.6 9.4l2.8-2.8M5.2 8L4 9.2a2.5 2.5 0 003.5 3.5L8.7 11.5M10.8 8L12 6.8A2.5 2.5 0 008.5 3.3L7.3 4.5"/></svg>';
+IC.heart = '<svg viewBox="0 0 16 16"><path d="M8 14S1.6 9.7 1.6 5.5A3.5 3.5 0 0 1 8 3.8a3.5 3.5 0 0 1 6.4 1.7C14.4 9.7 8 14 8 14Z"/></svg>';
 const chipRow = a => `<div class="chips">${a.map(([i, t]) => `<span class="chip">${i ? IC[i] : ''}${t}</span>`).join('')}</div>`;
 const startCard = (S, title, desc, onGo, alt) => {   // alt = [label, keterangan, fn, ikon?] atau daftar beberapa: tombol tambahan (Mode Waktu, Berantai)
   const alts = !alt ? [] : Array.isArray(alt[0]) ? alt : [alt];
@@ -461,7 +462,6 @@ const kindLed = (o, qv, Q, done) => {
   draw();
 };
 /* renderer soal (dipakai Latihan & Evaluasi) */
-const EVAL_TIME = 60;   // detik per soal Evaluasi
 function renderQ(panel, Q, i, n, { reveal, onAns, next, onPick, timer, onTime, lives, marks, chain, last }) {   // chain = {lv}: Mode Berantai (tanpa jumlah soal tetap, 4 titik = kemajuan menuju level berikut); last() = apakah ini soal penutup
   clearInterval(panel._tm); clearInterval(panel._tt); document.removeEventListener('visibilitychange', panel._vc);
   panel.innerHTML = `<div class="qhd"><div class="qh">${chain ? `Level ${chain.lv} · Soal ${i + 1}` : `Soal ${i + 1} / ${n}`}</div>${reveal ? `<div class="qs" aria-hidden="true">${Array.from({ length: chain ? 4 : n }, (_, k) => { const j = chain ? i - i % 4 + k : k; return `<i class="${j < i ? 'done' + (marks?.[j] ? ' ' + marks[j] : '') : j === i ? 'cur' : ''}"></i>` }).join('')}</div>` : ''}${lives != null ? `<div class="lives" role="status" aria-label="Sisa nyawa ${lives}">${hearts(lives)}</div>` : ''}</div><div class="qq">${Q.q}</div><div class="qv">${Q.vis || ''}</div><div class="qo"></div><div class="qf"></div>`;
@@ -547,12 +547,11 @@ const starSnd = n => { for (let k = 0; k < n; k++) setTimeout(() => Snd.cue('sta
 
 /* LATIHAN (Natsuki) */
 SC.latihan = () => {
-  const S = scaffold('latihan'), DN = D.natsuki, N = 8, W = () => mode === 'waktu', C = () => mode === 'berantai', lv = () => Math.floor(i / 4) + 1, bk = () => W() ? 'tkm_latihan_best_w' : 'tkm_latihan_best', best = () => store.get(bk(), 0), LIM = { tt: 45, det: 45, match: 45, led: 35 };   // detik per soal di Mode Waktu
-  let qs, i, sc, good, bad, wasBad, mx, heals = 0, lives, mode = 'santai', late = false, tout = 0, tq = 0, tsum = 0, tn = 0, marks = [], hb = 0, cb = false, gap = 9, log = [], pk = -1;   // log: tiap soal yang dijawab (untuk PEMBAHASAN); pk: pilihan terakhir pada soal berjalan; marks: hasil tiap soal (titik progres); hb/cb: lencana Bangkit; gap: jarak sejak tamu terakhir
-  const begin = m => { mode = m || mode; qs = C() ? [] : makeSet(N); heals = 0; i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; lives = 3; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; Ach.hold = W() || C(); q() };
+  const S = scaffold('latihan'), DN = D.natsuki, N = 8, W = () => mode === 'waktu', C = () => mode === 'berantai', lv = () => Math.floor(i / 4) + 1, bk = () => W() ? 'tkm_latihan_best_w' : 'tkm_latihan_best', best = () => store.get(bk(), 0);
+  let qs, i, sc, good, bad, wasBad, mx, mode = 'santai', late = false, tout = 0, tq = 0, tsum = 0, tn = 0, marks = [], hb = 0, cb = false, gap = 9, log = [], pk = -1;   // log: tiap soal yang dijawab (untuk PEMBAHASAN); pk: pilihan terakhir pada soal berjalan; marks: hasil tiap soal (titik progres); hb/cb: lencana Bangkit; gap: jarak sejak tamu terakhir
+  const begin = m => { mode = m || mode; qs = C() ? [] : makeSet(N); i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; Ach.hold = W() || C(); q() };
   const POOL = [[0, 1, 3, 11, 8], [2, 4, 13, 14, 12, 0, 1, 11], [5, 6, 10, 7, 9, 15, 2, 4], [5, 6, 7, 9, 10, 15, 12, 14]];   // Berantai: indeks QGEN per tingkat level
   const gen = () => { const p = POOL[Math.min(lv(), 4) - 1]; let x; for (let t = 0; t < 6; t++) if ((x = QGEN[pick(p)]()).kind !== qs[i - 1]?.kind) break; return x };
-  const lim = () => Math.round(Math.max(.6, 1 - .08 * (lv() - 1)) * (LIM[qs[i].kind] || 30));
   const cmb = pop => {   // lencana COMBO di kepala soal; hanya selama sesi, tidak disimpan
     const h = $('.qhd', S.panel); if (!h) return; let c = $('.combo', h); if (good < 2) { c?.remove(); return }
     if (!c) { c = document.createElement('div'); c.className = 'combo'; c.setAttribute('role', 'status'); h.append(c) }
@@ -560,25 +559,22 @@ SC.latihan = () => {
     if (pop) { void c.offsetWidth; c.classList.add('pop'); if (good === 3 || good === 5) Snd.cue('up'); if (good >= 3) { const r = c.getBoundingClientRect(); spark({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }, good >= 5 ? 9 : 5) } }
   };
   const lose = () => { const c = $('.combo', S.panel); if (c) { c.className = 'combo lost'; c.textContent = 'COMBO PUTUS' } };
-  const heartsUI = up => { const l = $('.lives', S.panel); if (!l) return; l.innerHTML = hearts(lives); l.setAttribute('aria-label', 'Sisa nyawa ' + lives); if (up) return l.children[lives - 1]?.classList.add('up'); l.children[lives]?.classList.add('brk'); l.classList.remove('hit'); void l.offsetWidth; l.classList.add('hit') };
   const q = () => {
     pk = -1;
-    if (C()) { qs[i] ||= gen(); if (i === 0) S.d.say([[pick(DN.chain.first), 'smug'], [LIFE_SAY.startB, 'talk']]); else if (i % 4 === 0) S.d.say([[pick(DN.chain.up).replace('{n}', lv()), 'smug']]); else if (!heals || Math.random() < .5) S.d.line(pick(DN.chain.mid), 'talk') }
+    if (C()) { qs[i] ||= gen(); if (i === 0) S.d.say([[pick(DN.chain.first), 'smug'], [LIFE_SAY.startB, 'talk']]); else if (i % 4 === 0) S.d.say([[pick(DN.chain.up).replace('{n}', lv()), 'smug']]); else S.d.line(pick(DN.chain.mid), 'talk') }
     else if (i === 0) S.d.say([[pick(DN.first), 'smug'], [W() ? LIFE_SAY.startT : LIFE_SAY.start, 'talk']]);
     else if (i === N / 2) { const g = sc >= N / 2 - 1; S.d.say([[pick(g ? DN.halfGood : DN.halfBad), g ? 'smug' : 'hmph'], ...SL.lat('half', g)]) } // komentar kemajuan di tengah latihan
     else if (i > 0 && i < N - 1 && Math.random() < .2) { const [t, e] = S.chat(); S.d.line(t, e) }
     else S.d.line(i === N - 1 ? pick(DN.last) : pick(DN.mid), 'talk');
     queueMicrotask(() => cmb(false)); tq = performance.now();
-    renderQ(S.panel, qs[i], i, N, { reveal: true, lives, marks, chain: C() && { lv: lv() }, last: () => C() ? lives <= 0 : i + 1 >= N || lives <= 0, timer: C() ? lim() : W() ? LIM[qs[i].kind] || 30 : 0, onTime: () => { late = true; tout++ }, next: () => (C() ? (++i, lives > 0) : ++i < N && lives > 0) ? q() : end(),
+    renderQ(S.panel, qs[i], i, N, { reveal: true, marks, chain: C() && { lv: lv() }, last: () => C() ? bad > 0 : i + 1 >= N, timer: C() || W() ? LAT_TIME : 0, onTime: () => { late = true; tout++ }, next: () => (C() ? (++i, !bad) : ++i < N) ? q() : end(),
       onPick: (k, prev) => { pk = k; if (prev >= 0 && k !== prev && Math.random() < .7) S.d.line(pick(DN.change), pick(['hmph', 'smug'])) }, onAns: ok => {
       const tu = late; late = false; log.push({ Q: qs[i], ok, k: pk, tu }); tsum += performance.now() - tq; tn++; const had = good; sc += ok ? 1 : 0; ok ? (good++, bad = 0, mx = Math.max(mx, good)) : (bad++, good = 0, hb = Math.max(hb, bad)); const wb = wasBad; wasBad = !ok; ok ? cmb(true) : had >= 2 && lose();
       if (ok && good >= 3 && hb >= 2) cb = true;
       marks[i] = ok ? 'ok' : 'bad'; $$('.qs i', S.panel)[i]?.classList.add(ok ? 'ok' : 'bad'); if (!tu) Snd.cue(ok ? 'ok' : 'bad');
-      if (!ok) { lives--; heartsUI() }
-      const healed = C() && ok && good % 5 === 0 && lives < 3; if (healed) { lives++; heals++; heartsUI(true); setTimeout(() => Snd.cue('badge'), 280) }
-      const g = ok ? (good === 3 || (C() ? good % 5 === 0 : good === 5) ? 'streak' : '') : lives === 1 ? 'last' : tu && gap >= 2 && Math.random() < .7 ? 'time' : '', guest = g ? cameo('natsuki', g, good) : []; gap = guest.length ? 0 : gap + 1;   // tamu: momen penting saja, tidak berturut-turut
-      if (ok) S.d.say([...guest, [DN.streakGood[good] ? pick(DN.streakGood[good]) : wb && Math.random() < .6 ? pick(DN.comeback) : pick(DN.praise), pick(['happy', 'smug'])], ...(healed ? [[pick(DN.chain.heal), 'happy']] : []), ...SL.lat('ok')]);   // tamu tampil duluan saat benar; saat salah, petunjuk tuan rumah dulu
-      else S.d.say([[(tu ? pick(LIFE_SAY.timeUp) : bad >= 2 ? pick(DN.streakBad[Math.min(bad, 3)]) : qs[i].kind === 'tt' && Math.random() < .6 ? pick(DN.ttOops) : pick(DN.oops)) + ' ' + pick(DN.hintIntro) + ' ' + qs[i].hint, pick(['angry', 'hmph'])], ...guest, [lives === 1 ? pick(LIFE_SAY.last) : lives ? `Nyawamu tinggal ${lives}.` : pick(LIFE_SAY.out), lives ? 'hmph' : 'angry'], ...SL.lat('bad')]);
+      const g = ok ? (good === 3 || (C() ? good % 5 === 0 : good === 5) ? 'streak' : '') : tu && gap >= 2 && Math.random() < .7 ? 'time' : '', guest = g ? cameo('natsuki', g, good) : []; gap = guest.length ? 0 : gap + 1;   // tamu: momen penting saja, tidak berturut-turut
+      if (ok) S.d.say([...guest, [DN.streakGood[good] ? pick(DN.streakGood[good]) : wb && Math.random() < .6 ? pick(DN.comeback) : pick(DN.praise), pick(['happy', 'smug'])], ...SL.lat('ok')]);   // tamu tampil duluan saat benar; saat salah, petunjuk tuan rumah dulu
+      else S.d.say([[(tu ? pick(LIFE_SAY.timeUp) : bad >= 2 ? pick(DN.streakBad[Math.min(bad, 3)]) : qs[i].kind === 'tt' && Math.random() < .6 ? pick(DN.ttOops) : pick(DN.oops)) + ' ' + pick(DN.hintIntro) + ' ' + qs[i].hint, pick(['angry', 'hmph'])], ...guest, ...SL.lat('bad')]);
     } });
     if (C() && i && i % 4 === 0) { $('.qh', S.panel)?.classList.add('lvup'); Snd.cue('up') }
   };
@@ -600,7 +596,7 @@ SC.latihan = () => {
   };
   const endC = () => {
     const L = Math.floor((Math.max(tn, 1) - 1) / 4) + 1, pn = chBest()?.n || 0, rec = pn > 0 && sc > pn; if (sc > pn) store.set('tkm_chain_best', { n: sc, lv: L }); Ach.hold = false; Ach.check();
-    const bn = Math.max(sc, pn), avg = tn ? tsum / tn / 1000 : 0, bd = [rec && ['Rekor baru', 'Lebih jauh dari rekor sebelumnya'], heals && ['Hati pulih ×' + heals, 'Nyawa kembali berkat jawaban beruntun']].filter(Boolean);
+    const bn = Math.max(sc, pn), avg = tn ? tsum / tn / 1000 : 0, bd = [rec && ['Rekor baru', 'Lebih jauh dari rekor sebelumnya']].filter(Boolean);
     const show = fx => {
     S.panel.innerHTML = `<div class="startcard sc res lres"><h2>RANGKAIAN PUTUS</h2><div class="rbody"><div class="rl"><div class="ring" style="--p:${bn ? sc / bn * 100 : 0}%"><p class="score">${sc}</p></div>${bd.length ? `<div class="bdg" role="list" aria-label="Lencana">${bd.map(([a, b], k) => `<span class="bd" role="listitem" style="--i:${k}" title="${b}" aria-label="${a}: ${b}">${a}</span>`).join('')}</div>` : ''}${rvBtn()}</div><div class="rside"><p class="bestp">${IC.best}Rekor: <b>${bn}</b></p><p class="bestp">${IC.chain}Level tertinggi: <b>${L}</b></p>${mx >= 2 ? `<p class="bestp">Beruntun terbaik: <b>×${mx}</b></p>` : ''}${tn ? `<p class="bestp">${IC.clock.replace('<svg', '<svg class="ck"')}<span>Rata-rata <b>${Math.round(avg)} dtk</b>${tout ? ` · habis waktu <b>${tout}×</b>` : ''}</span></p>` : ''}<button class="btn big" id="go">ULANGI ↻</button><button class="btn sm" id="go2">MODE LAIN</button></div></div></div>`;
     $('#go').onclick = () => { Snd.sfx('select'); begin() }; $('#go2').onclick = () => { Snd.sfx('select'); go('latihan') };
@@ -608,27 +604,27 @@ SC.latihan = () => {
     if (fx) { countUp($('.score', S.panel), sc, x => x); Snd.cue('over'); if (rec) { setTimeout(() => Snd.cue('up'), 500); confetti($('.startcard', S.panel), 18); hop(1) } }
     };
     show(true);
-    S.d.say([[pick(LIFE_SAY.out), 'hmph'], ...cameo('natsuki', 'out'), [pick(DN.chain.end[L === 1 ? 'low' : L <= 3 ? 'mid' : 'high']).replace('{n}', L), L > 3 ? 'happy' : L > 1 ? 'smug' : 'hmph'], ...(rec ? [[pick(DN.chain.record), 'smug']] : [])]);
+    S.d.say([[pick(DN.chain.end[L === 1 ? 'low' : L <= 3 ? 'mid' : 'high']).replace('{n}', L), L > 3 ? 'happy' : L > 1 ? 'smug' : 'hmph'], ...(rec ? [[pick(DN.chain.record), 'smug']] : [])]);
   };
   const end = () => {
     if (C()) return endC();
-    const out = lives <= 0 && i < N, prev = best(), rec = prev > 0 && sc > prev; if (sc > prev) store.set(bk(), sc);
-    const avg = tn ? tsum / tn / 1000 : 99, stars = out ? 0 : sc >= 7 && avg <= 22 ? 3 : sc >= 5 ? 2 : 1,   // bintang: 3 = skor 7+ dan rata-rata <= 22 dtk, 2 = skor 5+, 1 = selesai, 0 = nyawa habis
-      bd = [!out && lives === 3 && ['Hati utuh', 'Tidak kehilangan satu nyawa pun'], !out && lives === 3 || mx < 5 ? 0 : ['Beruntun ×' + mx, mx + ' jawaban benar berturut-turut'], !out && lives === 1 && ['Lolos tipis', 'Selesai dengan satu nyawa tersisa'], !out && sc >= 6 && avg <= 12 && ['Kilat', 'Rata-rata di bawah 12 detik per soal'], W() && !out && !tout && ['Tepat waktu', 'Tidak ada soal yang kehabisan waktu'], !out && cb && ['Bangkit', 'Benar 3 kali berturut-turut setelah 2 kali salah'], rec && ['Rekor baru', 'Mengalahkan skor terbaik sebelumnya']].filter(Boolean),
-      nxt = ['Selesaikan semua soal tanpa kehabisan nyawa untuk bintang pertama.', 'Skor 5 atau lebih untuk bintang kedua.', 'Skor 7 atau lebih dengan rata-rata di bawah 22 detik untuk bintang ketiga.', ''][stars];
-    Ach.hold = false; Ach.add('bd', ...[!out && lives === 3 && 'utuh', mx >= 5 && 'beruntun', !out && lives === 1 && 'tipis', !out && sc >= 6 && avg <= 12 && 'kilat', W() && !out && !tout && 'tepat', !out && cb && 'bangkit'].filter(Boolean));   // kondisinya sama dengan penanda di layar hasil, tetapi "beruntun" tidak ikut tertutup "Hati utuh"
+    const prev = best(), rec = prev > 0 && sc > prev; if (sc > prev) store.set(bk(), sc);
+    const avg = tn ? tsum / tn / 1000 : 99, stars = sc >= 7 && avg <= 22 ? 3 : sc >= 5 ? 2 : 1,   // bintang: 3 = skor 7+ dan rata-rata <= 22 dtk, 2 = skor 5+, 1 = selesai
+      bd = [sc === N && ['Skor penuh', 'Semua soal benar'], sc === N || mx < 5 ? 0 : ['Beruntun ×' + mx, mx + ' jawaban benar berturut-turut'], sc >= 6 && avg <= 12 && ['Kilat', 'Rata-rata di bawah 12 detik per soal'], W() && !tout && ['Tepat waktu', 'Tidak ada soal yang kehabisan waktu'], cb && ['Bangkit', 'Benar 3 kali berturut-turut setelah 2 kali salah'], rec && ['Rekor baru', 'Mengalahkan skor terbaik sebelumnya']].filter(Boolean),
+      nxt = ['Skor 5 atau lebih untuk bintang kedua.', 'Skor 7 atau lebih dengan rata-rata di bawah 22 detik untuk bintang ketiga.', ''][stars - 1];
+    Ach.hold = false; Ach.add('bd', ...[sc === N && 'utuh', mx >= 5 && 'beruntun', sc >= 6 && avg <= 12 && 'kilat', W() && !tout && 'tepat', cb && 'bangkit'].filter(Boolean));   // kondisinya sama dengan penanda di layar hasil, tetapi "beruntun" tidak ikut tertutup "Skor penuh"
     const show = fx => {
-    S.panel.innerHTML = `<div class="startcard sc res lres"><h2>${out ? 'NYAWA HABIS' : W() ? 'Hasil Mode Waktu' : 'Hasil Latihan'}</h2><div class="rbody"><div class="rl"><div class="ring" style="--p:${sc / N * 100}%"><p class="score">${sc} / ${N}</p></div>${bd.length ? `<div class="bdg" role="list" aria-label="Lencana">${bd.map(([a, b], k) => `<span class="bd" role="listitem" style="--i:${k}" title="${b}" aria-label="${a}: ${b}">${a}</span>`).join('')}</div>` : ''}${rvBtn()}</div><div class="rside">${starRow(stars, 3)}${nxt ? `<p class="srule">${nxt}</p>` : ''}${out ? `<p class="bestp">Berhenti di soal ${i} dari ${N}</p>` : ''}<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b></p>${mx >= 2 ? `<p class="bestp">Beruntun terbaik: <b>×${mx}</b></p>` : ''}${tn ? `<p class="bestp">${IC.clock.replace('<svg', '<svg class="ck"')}<span>Rata-rata <b>${Math.round(avg)} dtk</b>${W() && tout ? ` · habis waktu <b>${tout}×</b>` : ''}</span></p>` : ''}<button class="btn big" id="go">ULANGI ↻</button>${Story.on ? '' : `<button class="btn sm" id="go2">${W() ? 'COBA MODE SANTAI' : 'COBA MODE WAKTU'}</button>`}</div></div></div>`;
+    S.panel.innerHTML = `<div class="startcard sc res lres"><h2>${W() ? 'Hasil Mode Waktu' : 'Hasil Latihan'}</h2><div class="rbody"><div class="rl"><div class="ring" style="--p:${sc / N * 100}%"><p class="score">${sc} / ${N}</p></div>${bd.length ? `<div class="bdg" role="list" aria-label="Lencana">${bd.map(([a, b], k) => `<span class="bd" role="listitem" style="--i:${k}" title="${b}" aria-label="${a}: ${b}">${a}</span>`).join('')}</div>` : ''}${rvBtn()}</div><div class="rside">${starRow(stars, 3)}${nxt ? `<p class="srule">${nxt}</p>` : ''}<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b></p>${mx >= 2 ? `<p class="bestp">Beruntun terbaik: <b>×${mx}</b></p>` : ''}${tn ? `<p class="bestp">${IC.clock.replace('<svg', '<svg class="ck"')}<span>Rata-rata <b>${Math.round(avg)} dtk</b>${W() && tout ? ` · habis waktu <b>${tout}×</b>` : ''}</span></p>` : ''}<button class="btn big" id="go">ULANGI ↻</button>${Story.on ? '' : `<button class="btn sm" id="go2">${W() ? 'COBA MODE SANTAI' : 'COBA MODE WAKTU'}</button>`}</div></div></div>`;
     $('#go').onclick = () => { Snd.sfx('select'); begin() };
     if (!Story.on) $('#go2').onclick = () => { Snd.sfx('select'); begin(W() ? 'santai' : 'waktu') };
     if ($('#rv')) $('#rv').onclick = () => { Snd.sfx('select'); review(() => show(false)) };
     if (Story.on) $('.startcard', S.panel).appendChild(Story.contBtn('latihan'));
-    if (fx) { countUp($('.score', S.panel), sc, x => `${x} / ${N}`); starSnd(stars); bd.slice(0, 3).forEach((_, k) => setTimeout(() => Snd.cue('badge'), 450 + stars * 110 + 150 + k * 140)); if (out) Snd.cue('over'); if (sc >= 6) confetti($('.startcard', S.panel), sc === N ? 30 : 14); if (sc >= 6) hop(sc === N ? 2 : 1) }
+    if (fx) { countUp($('.score', S.panel), sc, x => `${x} / ${N}`); starSnd(stars); bd.slice(0, 3).forEach((_, k) => setTimeout(() => Snd.cue('badge'), 450 + stars * 110 + 150 + k * 140)); if (sc >= 6) confetti($('.startcard', S.panel), sc === N ? 30 : 14); if (sc >= 6) hop(sc === N ? 2 : 1) }
     };
     if (Story.on) Story.record('lat', sc);
     show(true);
     const tier = sc === N ? 'perfect' : sc >= 6 ? 'good' : sc >= 4 ? 'mid' : 'low', e = { perfect: 'happy', good: 'happy', mid: 'smug', low: 'angry' }[tier];
-    S.d.say([...(out ? [[pick(LIFE_SAY.out), 'hmph'], ...cameo('natsuki', 'out')] : []), [pick(DN.res[tier]), e], ...(rec ? [[pick(DN.record), 'smug']] : []), ...SL.lat('end', sc)]);
+    S.d.say([[pick(DN.res[tier]), e], ...(rec ? [[pick(DN.record), 'smug']] : []), ...SL.lat('end', sc)]);
   };
   startCard(S, 'LATIHAN', `<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b>${Story.on || !store.get('tkm_latihan_best_w', 0) ? '' : ` · Waktu: <b>${store.get('tkm_latihan_best_w', 0)}/${N}</b>`}${Story.on || !chBest() ? '' : ` · Berantai: <b>${chBest().n}</b>`}</p>`, () => begin('santai'), Story.on ? null : [['MODE WAKTU', '', () => begin('waktu')], ['BERANTAI', '', () => begin('berantai'), IC.chain]]);
   S.d.say([...entryExtra('natsuki'), ...pick(DN.intro), ...SL.enter('lat')]);
@@ -636,28 +632,32 @@ SC.latihan = () => {
 
 /* EVALUASI (Monika) */
 SC.evaluasi = () => {
-  const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late;
+  const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late, lives, lost;
   const bestTxt = () => best() == null ? 'Belum ada' : `${best() * 10} (${best()}/${N} benar)`;
-  const begin = () => { qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; Ach.hold = true; q() };
+  const begin = () => { qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; lives = 3; lost = late = false; Ach.hold = true; q() };
+  const heartLoss = () => { const l = $('.lives', S.panel); l.children[lives]?.classList.add('brk'); l.classList.remove('hit'); void l.offsetWidth; l.classList.add('hit') };   // nyawa yang baru hilang bergetar di kepala soal berikutnya
   const q = () => {
     lastK = -1;
-    if (i === 0) S.d.say(pick(DM.start));
+    if (i === 0) S.d.say([...pick(DM.start), [DM.life.rule.replace('{t}', EVAL_TIME), 'talk']]);
     else if (i === N - 1) S.d.line(pick(DM.last), 'talk');
     else if (i === N / 2) S.d.say([[pick(DM.half), 'happy'], ...SL.eval('half')]);
     else if (Math.random() < .2) { const [t, e] = S.chat(); S.d.line(t, e) }
     else S.d.line(pick(DM.q), pick(['talk', 'wink', 'happy']));
-    if (late) { late = false; S.d.say([['Waktunya habis, dan jawabannya dihitung salah. Soal berikutnya.', 'talk'], ...(Math.random() < .6 ? cameo('monika', 'time') : [])]) }
+    const tl = late, ls = lost; late = lost = false;   // ls: nyawa baru hilang, komentarnya menggantikan baris biasa
+    if (ls) S.d.say([[pick(tl ? DM.life.timeUp : lives === 1 ? DM.life.last : DM.life.lost).replace('{n}', lives), 'talk'], ...(lives === 1 ? cameo('monika', 'last') : tl && Math.random() < .6 ? cameo('monika', 'time') : [])]);
+    else if (tl) S.d.say([[DM.life.late, 'talk'], ...(Math.random() < .6 ? cameo('monika', 'time') : [])]);
     let swaps = 0; // berapa kali pemain mengganti jawaban pada soal ini
-    renderQ(S.panel, qs[i], i, N, { reveal: false, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { if (ok) right++; log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N ? q() : end(),
+    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { if (ok) right++; else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
       onPick: (k, prev) => { lastK = k; if (prev >= 0 && k !== prev) swaps++; if (swaps >= 3 && prev >= 0 && k !== prev) S.d.line(pick(DM.waver), 'wink'); else if (Story.on && swaps === 2 && prev >= 0 && k !== prev) S.d.say(ST.eval.swap); else if (k !== prev && Math.random() < (prev < 0 ? .4 : .85)) S.d.line(pick(prev < 0 ? DM.noted : DM.change), prev < 0 ? 'talk' : pick(['wink', 'talk'])) } });
+    if (ls) heartLoss();
   };
   const end = () => {
-    const wrong = N - right, gr = GRADES.find(g => right >= g.min), prev = best(), rec = prev != null && right > prev; if (prev == null || right > prev) store.set('tkm_eval_best', right); Ach.hold = false; Ach.check();
+    const out = lives <= 0 && i < N, asked = log.length, wrong = asked - right, gr = GRADES.find(g => right >= g.min), prev = best(), rec = prev != null && right > prev; if (prev == null || right > prev) store.set('tkm_eval_best', right); Ach.hold = false; if (!out && lives === 1) Ach.add('bd', 'tipis'); else Ach.check();   // soal yang belum dikerjakan tidak dihitung benar
     const stN = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0, show = fx => {
-      S.panel.innerHTML = `<div class="startcard sc res"><h2>HASIL EVALUASI</h2><div class="rg"><div class="rb ok"><span>Benar</span><b>${right}</b></div><div class="rb bad"><span>Salah</span><b>${wrong}</b></div></div>${starRow(stN, 3)}<p class="grade">${gr.t}</p><p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p><div class="rbtn"><button class="btn big" id="go">ULANGI ↻</button><button class="btn" id="rv">PEMBAHASAN</button></div></div>`;
+      S.panel.innerHTML = `<div class="startcard sc res"><h2>${out ? 'NYAWA HABIS' : 'HASIL EVALUASI'}</h2><div class="rg"><div class="rb ok"><span>Benar</span><b>${right}</b></div><div class="rb bad"><span>Salah</span><b>${wrong}</b></div></div>${starRow(stN, 3)}<p class="grade">${gr.t}</p>${out ? `<p class="bestp">Berhenti di soal ${asked} dari ${N}</p>` : ''}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p><div class="rbtn"><button class="btn big" id="go">ULANGI ↻</button><button class="btn" id="rv">PEMBAHASAN</button></div></div>`;
       $('#go').onclick = () => { Snd.sfx('select'); begin() };
       $('#rv').onclick = () => { Snd.sfx('select'); review() };
-      if (fx) { starSnd(stN); countUp($('.rb.ok b', S.panel), right); countUp($('.rb.bad b', S.panel), wrong); if (right >= 7) confetti($('.startcard', S.panel), right >= 9 ? 30 : 16); if (right >= 7) hop(right >= 9 ? 2 : 1) }
+      if (fx) { starSnd(stN); if (out) Snd.cue('over'); countUp($('.rb.ok b', S.panel), right); countUp($('.rb.bad b', S.panel), wrong); if (right >= 7) confetti($('.startcard', S.panel), right >= 9 ? 30 : 16); if (right >= 7) hop(right >= 9 ? 2 : 1) }
       if (Story.on) $('.startcard', S.panel).appendChild(Story.contBtn('evaluasi'));
     };
     const review = () => {   // soal salah terbuka, soal benar tertutup (<details> bawaan browser)
@@ -668,9 +668,9 @@ SC.evaluasi = () => {
     };
     if (Story.on) Story.record('ev', right);
     show(true);
-    S.d.say([[pick(DM.res).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t), gr.e], [pick(gr.s), gr.e], ...(rec ? [[pick(DM.record), 'happy']] : []), ...(Math.random() < .6 ? [[pick(DM.after[right >= 7 ? 'high' : right >= 5 ? 'mid' : 'low']), 'wink']] : []), ...SL.eval('end', right)]);
+    S.d.say([...(out ? [[pick(DM.life.out).replace('{a}', asked).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t), 'talk'], ...cameo('monika', 'out')] : [[pick(DM.res).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t), gr.e], [pick(gr.s), gr.e]]), ...(rec ? [[pick(DM.record), 'happy']] : []), ...(Math.random() < .6 ? [[pick(DM.after[right >= 7 ? 'high' : right >= 5 ? 'mid' : 'low']), 'wink']] : []), ...SL.eval('end', right)]);
   };
-  startCard(S, 'EVALUASI AKHIR', `${chipRow([['out', `${N} soal`], ['clock', `${EVAL_TIME} detik / soal`]])}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p>`, begin);
+  startCard(S, 'EVALUASI AKHIR', `${chipRow([['out', `${N} soal`], ['clock', `${EVAL_TIME} detik / soal`], ['heart', '3 nyawa']])}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p>`, begin);
   S.d.say([...entryExtra('monika'), ...pick(DM.intro), ...SL.enter('eval')]);
 };
 

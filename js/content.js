@@ -143,13 +143,13 @@ const QGEN = [
     const opts = shuffle([c, ...shuffle([1, 2, 3, 4, 5, 6, 7].filter(x => x !== c)).slice(0, 3)]);
     return { kind: 'mc', q: 'Dari 8 kombinasi input A, B, C, berapa kombinasi yang membuat output X = 1?', vis: `<div class="card sm">${circ(g1, g2, { names: true, out: 'X' })}</div>`, opts: opts.map(String), a: opts.indexOf(c), hint: `Hitung ${g1}(A,B) dulu, lalu ${g2} dengan C, untuk tiap kombinasi. ${HINT[g1]}` } }
 ];
+const LAT_TIME = 45;   // detik per soal di Latihan Mode Waktu dan Berantai
+const EVAL_TIME = 30;   // detik per soal Evaluasi
 const LIFE_SAY = {
-  start: 'Nyawamu tiga. Tiap jawaban salah mengurangi satu, dan kalau habis, latihannya selesai.',
-  startT: 'Mode waktu. Tiap soal ada batasnya, dan kehabisan waktu dihitung salah. Nyawamu tetap tiga.',
+  start: 'Di Latihan, jawaban salah tidak mengurangi apa pun. Kalau salah, baca petunjuknya, lalu lanjut.',
+  startT: `Mode waktu. Tiap soal punya batas ${LAT_TIME} detik, dan kehabisan waktu dihitung salah.`,
   timeUp: ['Waktunya habis. Itu dihitung salah.', 'Keburu habis. Kalau sudah tahu, jawab dulu, ragunya belakangan.', 'Tuh kan, habis. Jangan diam saja.'],
-  startB: 'Soal datang terus tanpa jeda, makin licik, waktunya makin pendek. Nyawamu tiga, dan lima jawaban benar berturut-turut memulihkan satu.',
-  last: ['Nyawamu tinggal satu. Sekarang bukan waktunya menebak.', 'Satu nyawa lagi. Baca soalnya dua kali, baka.'],
-  out: ['Nyawamu habis. Padahal tadi lumayan.', 'Habis deh. Ya sudah, ulang lagi. Aku masih di sini.']
+  startB: `Soal datang terus tanpa jeda dan makin licik, tiap soal ${LAT_TIME} detik. Satu jawaban salah, dan rantainya putus.`
 };
 function shuffleOpts(c) { const idx = shuffle(c.o.map((_, i) => i)); return { q: c.q, opts: idx.map(i => c.o[i]), a: idx.indexOf(c.a), hint: c.hint, vis: c.vis, e: c.e } }
 // indeks QGEN: 0-6 soal lama, 7 detektif gerbang, 8 cocokkan simbol, 9 nyalakan LED, 10 tabel rangkaian gerbang+NOT, 11 situasi nyata, 12 cari baris salah, 13 hitung baris 1, 14 gerbang mustahil, 15 hitung kombinasi rangkaian

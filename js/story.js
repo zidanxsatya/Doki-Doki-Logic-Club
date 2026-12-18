@@ -79,15 +79,14 @@ const CHAPS = {
   },
   latihan: {
     hold: 2500, out: 520,
-    html: () => `${chapImg('natsuki_wah')}<div class="c_sl"><h2 class="c_ct">Latihan</h2><p class="c_cs">Soal acak dari semua materi. Jawaban salah mengurangi satu nyawa.</p>
-      <div class="c_hr">${[0, 1, 2].map(k => `<svg style="--i:${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.6 9.7 1.6 5.5A3.5 3.5 0 0 1 8 3.8a3.5 3.5 0 0 1 6.4 1.7C14.4 9.7 8 14 8 14Z"/></svg>`).join('')}<b>3 nyawa</b></div></div><p class="c_bn">Bab 3 dari 4</p>`
+    html: () => `${chapImg('natsuki_wah')}<div class="c_sl"><h2 class="c_ct">Latihan</h2><p class="c_cs">Soal acak dari semua materi. Salah tidak mengurangi apa pun, jadi boleh coba lagi.</p></div><p class="c_bn">Bab 3 dari 4</p>`
   },
   evaluasi: {
     hold: 2800, out: 600,
     html: () => `${chapImg('monika_neutral')}<p class="c_cs c_cr">Monika menutup bab terakhir. Kerjakan semua soal, lalu lihat nilaimu.</p>
       <article class="c_sh"><header><h2 class="c_ct">Evaluasi</h2><span>Bab 4 dari 4</span></header>
-      <dl><div class="c_rw"><dt>Jumlah soal</dt><dd>10</dd></div><div class="c_rw"><dt>Waktu tiap soal</dt><dd>60 detik</dd></div><div class="c_rw"><dt>Hasil akhir</dt><dd>Nilai dan kategori</dd></div></dl>
-      <svg class="c_rg" viewBox="0 0 40 40" aria-hidden="true"><circle class="c_r0" cx="20" cy="20" r="16"/><circle class="c_r1" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"/><text class="c_n" x="20" y="24.4">60</text><text class="c_u" x="20" y="31">detik</text></svg>
+      <dl><div class="c_rw"><dt>Jumlah soal</dt><dd>${EVAL_N}</dd></div><div class="c_rw"><dt>Waktu tiap soal</dt><dd>${EVAL_TIME} detik</dd></div><div class="c_rw"><dt>Nyawa</dt><dd>3</dd></div><div class="c_rw"><dt>Hasil akhir</dt><dd>Nilai dan kategori</dd></div></dl>
+      <svg class="c_rg" viewBox="0 0 40 40" aria-hidden="true"><circle class="c_r0" cx="20" cy="20" r="16"/><circle class="c_r1" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"/><text class="c_n" x="20" y="24.4">${EVAL_TIME}</text><text class="c_u" x="20" y="31">detik</text></svg>
       <div class="c_st" aria-hidden="true">SIAP</div></article>`
   }
 };
@@ -261,7 +260,7 @@ const ST = {
       L('n', 'Licik itu maksudnya jebakan buat yang kurang teliti. Ada yang ngira NAND sama kayak AND. Padahal NAND itu AND yang dibalik.', 'hmph'),
       L('n', 'Nah, coba jawab dulu: kalau A = 1 dan B = 1, berapa output NAND?', 'smug'),
       L('y', 'Jebakannya adil, kok. Semuanya bisa dijawab lewat tabel kebenaran.', 'calm'),
-      L('m', 'Salah di Latihan cuma mengurangi nyawa, dan nyawanya ada tiga. Jawabanmu juga masih bisa diganti sebelum dicek.', 'happy'),
+      L('m', 'Salah di Latihan tidak mengurangi apa pun, jadi jangan takut mencoba. Jawabanmu juga masih bisa diganti sebelum dicek.', 'happy'),
       L('s', 'Natsuki, tadi katanya nggak galak.', 'playful'),
       L('n', 'D-diam, Sayori! Ayo mulai!', 'shy')
     ]
@@ -297,7 +296,8 @@ const ST = {
       L('m', 'Dua kalimat pertama itu perhatian, Natsuki. Kalimat terakhir pembelaan diri.', 'wink'),
       L('n', 'Monika!', 'angry'),
       L('s', 'Ngomong-ngomong, kamu sendiri gugup nggak menjelang evaluasi?', 'talk'),
-      L('y', 'Sepuluh soal, tanpa petunjuk, dengan batas 60 detik per soal.', 'calm'),
+      L('y', `Sepuluh soal, tanpa petunjuk, dengan batas ${EVAL_TIME} detik per soal.`, 'calm'),
+      L('m', 'Nyawamu ada tiga. Kalau ketiganya hilang karena jawaban salah, Evaluasinya berhenti.', 'calm'),
       L('s', 'Habis ujian kita makan cupcake bareng, ya? Natsuki pasti udah nyiapin!', 'happy'),
       L('n', 'C-cupcake? Memang udah kubuat. Tapi itu hadiah buat yang ngerjain dengan baik, ya!', 'shy'),
       L('y', 'Eh... kalau boleh tahu, rasanya apa?', 'shy'),

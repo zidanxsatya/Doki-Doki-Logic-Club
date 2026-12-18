@@ -27,7 +27,7 @@ Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluas
 | Materi | Sayori | 11 halaman: pengertian rangkaian logika, input dan output, logika 0 dan 1, gerbang AND, OR, NOT, NAND, NOR, XOR, XNOR, dan tabel kebenaran. Setelah halaman terakhir ada Flash Card. |
 | Simulasi | Yuri | Simulasi Dasar untuk 7 gerbang dengan saklar input, LED output, dan tabel kebenaran. Simulasi+ untuk menyusun rangkaian sendiri dan mengerjakan 24 tantangan. |
 | Latihan | Natsuki | 16 jenis soal dalam tiga mode: Santai, Waktu, dan Berantai. Hasil berupa bintang, lencana, dan skor terbaik. Tombol PEMBAHASAN di layar hasil membuka soal yang salah beserta jawaban benar dan penjelasannya. |
-| Evaluasi | Monika | 10 soal acak dari bank 19 soal, 60 detik per soal tanpa petunjuk, dengan empat kategori nilai dari "Perlu Belajar Lagi" sampai "Sangat Baik" dan pembahasan soal yang salah. |
+| Evaluasi | Monika | 10 soal acak dari bank 19 soal, 30 detik per soal tanpa petunjuk, dengan empat kategori nilai dari "Perlu Belajar Lagi" sampai "Sangat Baik" dan pembahasan soal yang salah. Pemain punya 3 nyawa: setiap jawaban salah mengurangi satu, dan kalau nyawa habis Evaluasi berhenti di soal itu. Soal yang belum dikerjakan tidak dihitung benar. |
 
 ### Panduan sekali tampil
 
@@ -65,15 +65,15 @@ Pemain lama yang sudah punya kemajuan sebelum fitur ini ada mendapat achievement
 
 ### Latihan
 
-Ada 16 jenis soal, antara lain output gerbang, tabel kebenaran, mengenali gerbang, membaca rangkaian, persamaan Boolean, menebak gerbang dari tabel, mencocokkan simbol dengan nama, dan menyalakan LED lewat saklar. Pemain punya 3 nyawa, dan setiap jawaban salah mengurangi satu. Kartu mulai menampilkan skor terbaik dan tombol pilihan mode.
+Ada 16 jenis soal, antara lain output gerbang, tabel kebenaran, mengenali gerbang, membaca rangkaian, persamaan Boolean, menebak gerbang dari tabel, mencocokkan simbol dengan nama, dan menyalakan LED lewat saklar. Latihan tidak memakai nyawa, jadi jawaban salah tidak mengurangi apa pun. Kartu mulai menampilkan skor terbaik dan tombol pilihan mode.
 
 | Mode | Cara kerja |
 |---|---|
 | Santai | 8 soal, tanpa batas waktu. |
-| Waktu | 8 soal dengan timer per soal (30, 35, atau 45 detik menurut jenis soal). Waktu habis dihitung salah. |
-| Berantai | Soal datang terus sampai nyawa habis. Level naik tiap 4 soal: soalnya makin sulit dan waktunya makin pendek, sampai 60 persen dari batas awal. Tiap 5 jawaban benar berturut-turut memulihkan satu nyawa. |
+| Waktu | 8 soal dengan timer 45 detik per soal. Waktu habis dihitung salah. |
+| Berantai | Soal datang terus sampai satu jawaban salah memutus rantainya. Tiap soal punya timer 45 detik, dan waktu habis dihitung salah. Level naik tiap 4 soal dan soalnya makin sulit. |
 
-Di semua mode ada combo untuk jawaban benar beruntun, dan karakter lain sesekali muncul untuk berkomentar. Hasil Santai dan Waktu memberi 0 sampai 3 bintang, lencana sesi (Hati utuh, Beruntun, Lolos tipis, Kilat, Tepat waktu, Bangkit, Rekor baru), rata-rata waktu, dan skor terbaik. Hasil Berantai menampilkan jumlah benar, level tertinggi, dan rekor.
+Di semua mode ada combo untuk jawaban benar beruntun, dan karakter lain sesekali muncul untuk berkomentar. Hasil Santai dan Waktu memberi 1 sampai 3 bintang, lencana sesi (Skor penuh, Beruntun, Kilat, Tepat waktu, Bangkit, Rekor baru), rata-rata waktu, dan skor terbaik. Hasil Berantai menampilkan jumlah benar, level tertinggi, dan rekor.
 
 ### Mode Cerita
 
@@ -169,8 +169,9 @@ CREDITS.md            daftar atribusi aset
 | Tantangan Simulasi+ | `js/simplus.js` (konstanta `CH`; tiap tantangan punya `id` tetap dan kunci solusi `s` untuk hint tingkat 3) |
 | Isi panduan sekali tampil | `js/app.js` (konstanta `TOUR`) |
 | Daftar achievement, syarat, dan komentar karakter | `js/app.js` (konstanta `ACH`; tiap achievement punya `id` tetap yang tersimpan di `tkm_ach`, jadi jangan diganti atau dipakai ulang) |
-| Jumlah dan durasi soal Evaluasi | `EVAL_N` di `js/content.js`, `EVAL_TIME` di `js/app.js` |
-| Kesulitan Mode Berantai (soal per level, penyusutan waktu, pemulihan nyawa) | `SC.latihan` di `js/app.js` (fungsi `lv`, `lim`, dan `good % 5`) |
+| Jumlah dan durasi soal Evaluasi | `EVAL_N` dan `EVAL_TIME` di `js/content.js` |
+| Durasi soal Latihan (Mode Waktu dan Berantai) | `LAT_TIME` di `js/content.js` |
+| Kesulitan Mode Berantai (jenis soal per level) | `SC.latihan` di `js/app.js` (fungsi `lv` dan konstanta `POOL`) |
 
 Menambah kartu Flash Card cukup dengan menambah satu objek ke daftar `FLASH`.
 

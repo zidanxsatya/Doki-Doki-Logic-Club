@@ -836,7 +836,7 @@ body.m{--cs:.6}
 @media (hover:hover){.mre:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 8px 0 var(--ink);background:var(--soft)}}.mre:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}.mre:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){@media (hover:hover){.mre:hover:not(:disabled){transform:none;box-shadow:0 4px 0 var(--ink)}}}
 
-/* v21b: nyawa Latihan, dan tombol ULANG ikut terangkat saat kartu CERITA di-hover/dipilih */
+/* v21b: nyawa (kini hanya di Evaluasi), dan tombol ULANG ikut terangkat saat kartu CERITA di-hover/dipilih */
 .lives{display:flex;gap:4px;margin-left:auto}.lives.hit{animation:badshake .32s}
 .heart{width:26px;height:26px;fill:#ff4d7a;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;transition:fill .2s,opacity .2s}.heart.off{fill:var(--lo);opacity:.7}
 .m .heart{width:22px;height:22px}
@@ -953,13 +953,10 @@ body:not(.m) .qv{margin-bottom:4px}
 .btn.big.ch:hover:not(:disabled){background:var(--lo2)}
 @media (hover:none){.btn.big.ch:hover:not(:disabled){background:var(--lo)}}
 
-.heart.up{transform-box:fill-box;transform-origin:center}
 .panel .qh.lvup{background:var(--pink);color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){
-  .heart.up{animation:hup .55s var(--ease)}
   .panel .qh.lvup{animation:lvup .6s var(--ease)}
 }
-@keyframes hup{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes lvup{0%{transform:scale(.8)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
 .mtools{display:flex;gap:10px}
 .mtools .btn{font-size:20px}
@@ -1265,17 +1262,13 @@ body:not(.m) .mchar{left:26px;bottom:7px}
 [data-s=simulasi] .c_cp{right:5cqw;bottom:0;height:36cqh}
 @keyframes chir{from{clip-path:circle(150% at var(--lx) var(--ly))}to{clip-path:circle(0 at var(--lx) var(--ly))}}
 
-/* Bab 3, Latihan: papan skor miring. Lempengan gelap menghantam dari kiri; tiga nyawa muncul satu per satu */
+/* Bab 3, Latihan: papan skor miring. Lempengan gelap menghantam dari kiri */
 [data-s=latihan]{--bg:#fc95d3}
 .c_sl{position:absolute;left:-6cqw;top:0;bottom:0;width:72cqw;padding:0 0 0 13cqw;display:flex;flex-direction:column;justify-content:center;background:#2a0b25;clip-path:polygon(0 0,100% 0,81% 100%,0 100%);animation:chsl .5s cubic-bezier(.2,1.2,.4,1) backwards}
 @keyframes chsl{from{translate:-105% 0}}
 [data-s=latihan] .c_ct{display:block;font-size:25cqmin;color:#fc95d3;text-shadow:.9cqmin .9cqmin 0 #8c1c63;transform:skewX(-8deg);transform-origin:left bottom;animation:chtl .3s var(--ease) .3s backwards}
 @keyframes chtl{from{scale:1.3;opacity:0}}
 [data-s=latihan] .c_cs{margin-top:3.4cqmin;max-width:42cqmin;color:#ffe3f3;animation:chh .3s linear .55s backwards}
-.c_hr{display:flex;align-items:center;gap:1.6cqmin;margin-top:4.2cqmin}
-.c_hr svg{width:9.5cqmin;height:9.5cqmin;fill:#ff4d7a;stroke:#fff;stroke-width:1;stroke-linejoin:round;animation:chhp .34s cubic-bezier(.3,1.6,.5,1) calc(.75s + var(--i) * .14s) backwards}
-@keyframes chhp{from{scale:0}}
-.c_hr b{margin-left:1.4cqmin;font-weight:800;font-size:4cqmin;color:#fff;animation:chh .3s linear 1.2s backwards}
 [data-s=latihan] .c_cp{right:1cqw;bottom:0;height:98cqh;animation:chnp .5s var(--ease) .3s backwards}
 @keyframes chnp{from{translate:10cqw 6cqh;rotate:5deg;opacity:0}}
 .c_bn{position:absolute;top:4cqmin;right:5cqw;font-weight:800;font-size:max(12px,2.6cqmin);color:#2a0b25}

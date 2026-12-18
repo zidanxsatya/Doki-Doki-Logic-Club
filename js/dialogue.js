@@ -260,6 +260,14 @@ Object.assign(D.monika, {
   enterMax: [['Nilai terbaikmu sudah {b} dari 10, dan tidak ada yang lebih tinggi dari itu. Hari ini kamu datang untuk menjaga ritme, atau sekadar iseng?', 'wink'], ['{b} dari 10 sudah ada di catatanku. Kalau kamu datang lagi, aku anggap kamu kangen. Atau penasaran. Dua-duanya boleh.', 'happy']],
   poke: [['Kamu baru saja mengklikku, ya? Aku bisa merasakannya, lho. Kurang lebih.', 'wink'], ['Kalau kamu terus menekanku begitu, aku curiga kamu cuma mencari alasan untuk menunda soal berikutnya.', 'wink'], ['Aku tahu kamu di sana, di balik layar. Tidak perlu mengetuk.', 'wink']],
   waver: ['Tiga kali berubah pikiran... kamu sedang menguji kesabaranku, ya? Bercanda. Silakan.', 'Kamu menimbang-nimbang lama sekali. Waktunya jalan terus, lho.'],
+  life: {   // nyawa Evaluasi. {t} = detik per soal, {n} = sisa nyawa, {a} = soal terakhir yang dikerjakan, {r} = jumlah benar, {N} = jumlah soal
+    rule: 'Nyawamu ada tiga, dan tiap soal punya batas {t} detik. Jawaban salah mengurangi satu nyawa. Kalau nyawanya habis, Evaluasinya berhenti.',
+    lost: ['Satu nyawa hilang, sisanya {n}. Tarik napas, lalu lanjut.', 'Ada yang kurang tepat tadi. Nyawamu sekarang tinggal {n}.', 'Nyawamu berkurang satu, jadi tinggal {n}. Soal berikutnya masih bisa kamu kejar.'],
+    last: ['Nyawamu tinggal satu. Satu jawaban salah lagi, dan Evaluasinya berhenti.', 'Satu nyawa tersisa. Pelan saja, tidak perlu terburu-buru.', 'Ini nyawa terakhirmu. Baca soalnya sampai habis sebelum memilih.'],
+    timeUp: ['Waktunya habis, dan jawabannya kuhitung salah. Nyawamu tinggal {n}.', 'Waktu habis, jadi nyawamu berkurang satu. Sisanya {n}.'],
+    late: 'Waktunya habis. Yang kuhitung adalah jawaban yang sempat kamu pilih. Soal berikutnya.',
+    out: ['Nyawamu habis di soal {a}, jadi Evaluasinya kuhentikan di sini. {r} dari {N} soal benar, kategorinya "{t}". Soal yang belum kamu kerjakan tidak dihitung.', 'Tiga jawaban salah, dan Evaluasinya berhenti di soal {a}. Nilaimu {r} dari {N}, kategorinya "{t}". Baca PEMBAHASAN dulu sebelum mencoba lagi.']
+  },
   after: {
     high: ['Sayori pasti melompat-lompat kalau tahu nilaimu. Natsuki akan pura-pura tidak peduli, tapi dia pasti senang.', 'Yuri pasti diam-diam tersenyum melihat hasil ini.'],
     mid: ['Bagian yang masih lemah bisa dicoba di Simulasi bareng Yuri. Dia sabar.', 'Mampir ke ruang Simulasi sebentar, lalu coba lagi. Aku menunggu di sini. Ke mana lagi aku bisa pergi, kan?'],
@@ -275,7 +283,7 @@ D.monika.chat.push(
 );
 
 /* Reaksi tamu di Latihan & Evaluasi: karakter lain masuk sebentar pada momen tertentu.
-   streak = benar beruntun ({n} = jumlahnya), last = tinggal satu nyawa, time = waktu habis, out = nyawa habis */
+   streak = benar beruntun ({n} = jumlahnya), time = waktu habis, last = tinggal satu nyawa dan out = nyawa habis (dua terakhir hanya di Evaluasi) */
 D.react = {
   streak: {
     sayori: [['Benar {n} kali berturut-turut! Aku aja nggak pernah selancar itu.', 'cheer'], ['Lancar banget! Aku sampai lupa mau ngemil.', 'happy'], ['Aku tepuk tangan dari sini. Kedengaran nggak? ...Pelan sih, soalnya lagi pegang roti.', 'cheer']],
@@ -285,9 +293,8 @@ D.react = {
   },
   last: {
     sayori: [['Tinggal satu ya. Baca pelan-pelan, kalau perlu bisikin ke diri sendiri.', 'calm'], ['Satu nyawa masih cukup buat lanjut. Tahan dulu, aku mau ngitung jariku... iya, masih satu.', 'cheer'], ['Jangan panik. Tadi aku juga hampir kalah main kartu, terus menang kok.', 'happy']],
-    yuri: [['Tinggal satu nyawa... Pelan-pelan saja. Baca ulang soalnya, jangan menebak.', 'talk'], ['Tarik napas. Kesalahan tadi bisa jadi petunjuk untuk soal berikutnya.', 'explain'], ['A-aku ikut gugup... Aku diam saja supaya kamu bisa berpikir.', 'shy']],
-    natsuki: [['Satu nyawa?! Baka, fokus! Satu salah lagi dan semuanya ulang dari awal.', 'angry'], ['Sisa satu. Jangan asal klik, hitung dulu.', 'hmph'], ['Kalau kamu kalah sekarang, aku bakal ngomel seminggu. Jadi menang aja.', 'smug']],
-    monika: [['Satu nyawa tersisa. Tegang? Baca soalnya sekali lagi, lalu jawab.', 'talk'], ['Ambil waktumu. Tidak ada yang mengejarmu, kecuali timer kalau kamu pakai Mode Waktu.', 'wink'], ['Aku taruhan sama Natsuki kamu bisa melewati ini. Jangan bikin aku traktir.', 'wink']]
+    yuri: [['Tinggal satu nyawa... Pelan-pelan saja. Baca ulang soalnya, jangan menebak.', 'talk'], ['Tarik napas. Jangan biarkan satu jawaban tadi mengganggu soal berikutnya.', 'explain'], ['A-aku ikut gugup... Aku diam saja supaya kamu bisa berpikir.', 'shy']],
+    natsuki: [['Satu nyawa?! Baka, fokus! Satu salah lagi dan semuanya ulang dari awal.', 'angry'], ['Sisa satu. Jangan asal klik, hitung dulu.', 'hmph'], ['Kalau kamu kalah sekarang, aku bakal ngomel seminggu. Jadi menang aja.', 'smug']]
   },
   time: {
     sayori: [['Yah, waktunya habis. Nggak apa-apa, aku juga sering telat bangun.', 'calm'], ['Kebanyakan mikir ya? Lain kali jawab dulu, ragunya belakangan.', 'talk'], ['Tik tok tik tok... habis deh. Santai aja.', 'happy']],
@@ -298,17 +305,15 @@ D.react = {
   out: {
     sayori: [['Nyawanya habis ya. Nggak apa-apa, ulang lagi yuk, aku temenin.', 'calm'], ['Habis ya. Pembahasannya bisa dibuka, kok. Aku suka bacanya, kayak ngintip kunci jawaban yang resmi.', 'happy']],
     yuri: [['Nyawamu habis, tapi lihat soal mana yang terlewat.', 'explain'], ['Tidak apa-apa. Coba ulangi pelan-pelan.', 'talk']],
-    natsuki: [['Habis, ya? ...Jangan murung. Ulang lagi, aku ngomelin sampai kamu bisa.', 'smug'], ['Hmph, gitu aja nyerah? Ayo, sekali lagi.', 'hmph']],
-    monika: [['Nyawamu habis, tapi kamu sudah bertahan sampai sini.', 'happy'], ['Ulang saja. Yang disimpan cuma skor terbaikmu.', 'wink']]
+    natsuki: [['Habis, ya? ...Jangan murung. Ulang lagi, aku ngomelin sampai kamu bisa.', 'smug'], ['Hmph, gitu aja nyerah? Ayo, sekali lagi.', 'hmph']]
   }
 };
 
 /* Mode Berantai di Latihan (Natsuki). {n} = nomor level */
 D.natsuki.chain = {
-  first: ['Berantai, ya. Berani juga. Soal pertama gampang, jangan sombong dulu.', 'Tanpa batas soal. Berhenti kalau nyawamu habis, bukan kalau kamu capek. Siap?'],
+  first: ['Berantai, ya. Berani juga. Soal pertama gampang, jangan sombong dulu.', 'Tanpa batas soal. Kita lihat sejauh mana kamu bisa pergi. Siap?'],
   mid: ['Lanjut. Jangan berhenti di tengah jalan.', 'Soal berikutnya sudah antre.', 'Fokus. Rangkaianmu belum putus.', 'Jangan lirik jam terus, lirik soalnya.', 'Masih kuat? Bagus. Terusin.'],
-  up: ['Level {n}. Mulai ada soal yang licik, dan waktumu menyusut. Hati-hati.', 'Naik ke level {n}. Aku belum mau bilang selamat, ini baru mulai.', 'Level {n}. Dari sini nggak ada soal gratisan lagi.'],
-  heal: ['Lima beruntun, jadi satu nyawa kukembalikan. Jangan disia-siakan.', 'Nih, satu nyawa balik. Anggap bonus, bukan hadiah.'],
+  up: ['Level {n}. Mulai ada soal yang licik. Hati-hati.', 'Naik ke level {n}. Aku belum mau bilang selamat, ini baru mulai.', 'Level {n}. Dari sini nggak ada soal gratisan lagi.'],
   end: {
     low: ['Putus di level {n}. Nggak apa, itu baru pemanasan.', 'Level {n} dan sudah putus. Ulang lagi, aku masih mau lihat kamu lebih jauh.'],
     mid: ['Sampai level {n}. Lumayan untuk yang tadinya ragu.', 'Level {n}. Nggak buruk, tapi aku tahu kamu bisa lebih jauh.'],
