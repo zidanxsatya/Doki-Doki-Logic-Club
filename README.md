@@ -81,6 +81,8 @@ Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Pemain memilih ger
 
 Di bab Simulasi, hanya gerbang AND yang terbuka saat bab dimulai. Tab gerbang lain berwarna gelap dan terbuka berurutan (OR, NOT, NAND, NOR, XOR, XNOR): setiap kali pemain mengubah input gerbang yang terbuka paling akhir, gerbang berikutnya terbuka. Kotak input A dan B yang belum pernah ditekan bersinar sebagai penanda, dan tab yang baru terbuka juga bersinar sampai diklik. Kemajuan buka gerbang tidak disimpan kalau pemain keluar di tengah bab. Simulasi Dasar yang dibuka dari menu tidak dikunci.
 
+Dua pertanyaan di antara bab punya jawaban benar dan salah: gerbang yang outputnya 1 hanya kalau semua inputnya 1 (setelah Materi) dan output NAND untuk A = 1 dan B = 1 (setelah Simulasi). Jawaban benar berbunyi ding (dua nada naik) dan jawaban salah berbunyi tetot (dua nada turun), sama seperti di Latihan. Pilihan yang salah berubah merah lalu hilang, pilihan yang belum ditekan tetap ada, dan cerita baru lanjut setelah pemain menekan jawaban yang benar. Pertanyaan pendapat (alasan belajar, tempat gerbang logika dipakai, perasaan menjelang evaluasi) tidak punya jawaban salah, jadi semua pilihannya langsung melanjutkan cerita.
+
 Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, ketujuh gerbang di Simulasi terbuka, dan Latihan serta Evaluasi selesai. Keempat bagian lain bisa dibuka kapan saja dari menu.
 
 ### Pengaturan

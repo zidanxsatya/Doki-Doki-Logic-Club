@@ -174,6 +174,7 @@ function narrScene(id) {
   const done = () => { if (finished) return; finished = true; goBtn.hidden = false; if (A.card) { A.card($('#panel', el), d); const ft = $('.kzm', el) || $('.rfoot', el); if (ft) ft.append(goBtn) } if (Story.replay) goBtn.textContent = 'KEMBALI KE PETA ▶'; goBtn.onclick = () => { Snd.sfx('select'); A.next ? A.next() : Story.replay ? Story.leave() : Story.advance() } };
   /* pilihan (A.ask): dialog sampai pertanyaan -> baris pilihan di bawah kotak dialog -> reaksi sesuai pilihan -> sisa dialog (setelah A.skip baris). Tanpa A.ask: perilaku lama. */
   const ask = A.ask, first = ask ? lines.slice(0, ask.at + 1) : lines, rest = ask ? lines.slice(ask.at + 1 + (ask.skip || 0)) : [];
+  const graded = !!ask && ask.opts.some(o => o.ok);   // pilihan yang punya ok: true = pertanyaan dengan jawaban benar dan salah. Jawaban salah tidak melanjutkan cerita: pilihannya hilang dan pemain mencoba lagi. Tanpa ok (pertanyaan pendapat): semua pilihan melanjutkan cerita
   let phase = ask ? 0 : 2;   // 0 = sebelum pilihan, 1 = menunggu pilihan, 2 = setelah
   let ro = null;
   const askEnd = () => { if (ro) ro.disconnect(); ro = null; const r = $('.askrow', el); if (r) r.remove(); el.classList.remove('asking'); el.style.removeProperty('--ab') };
@@ -183,7 +184,12 @@ function narrScene(id) {
     R.innerHTML = ask.opts.map((o, i) => `<button class="opt" data-i="${i}">${o.t}</button>`).join('');
     $('.dlg', el).append(R);
     const fitAsk = () => el.style.setProperty('--ab', R.offsetHeight + 'px'); fitAsk(); el.classList.add('asking'); ro = new ResizeObserver(fitAsk); ro.observe(R);
-    R.onclick = e => { e.stopPropagation(); const b = e.target.closest('.opt'); if (!b) return; const o = ask.opts[+b.dataset.i]; Snd.sfx('select'); askEnd(); phase = 2; d.say([...o.lines, ...rest], after) };   // stopPropagation: klik tombol tidak boleh ikut memajukan dialog (.dlg)
+    R.onclick = e => {
+      e.stopPropagation(); const b = e.target.closest('.opt'); if (!b) return; const o = ask.opts[+b.dataset.i];   // stopPropagation: klik tombol tidak boleh ikut memajukan dialog (.dlg)
+      if (graded) Snd.cue(o.ok ? 'ok' : 'bad'); else Snd.sfx('select');   // pertanyaan benar atau salah: ding atau tetot menggantikan bunyi klik
+      if (graded && !o.ok) { b.disabled = true; b.classList.add('bad'); setTimeout(() => b.remove(), 350); d.say(o.lines, after); const nx = $('.opt:not(:disabled)', R); if (nx) nx.focus({ preventScroll: true }); return }   // salah: pilihan itu merah lalu hilang, cerita tidak lanjut (phase tetap 1), pilihan lain tetap sampai yang benar ditekan
+      askEnd(); phase = 2; d.say([...o.lines, ...rest], after)
+    };
     $('.opt', R).focus({ preventScroll: true });
   };
   const after = () => { if (phase === 0) { phase = 1; askUI() } else if (phase === 2) done() };
@@ -232,7 +238,7 @@ const ST = {
   n_1: {
     bg: 'DDLCbg', title: 'Materi selesai', go: 'KE SIMULASI ▶',
     ask: { at: 2, q: 'Gerbang apa yang outputnya 1 hanya kalau semua inputnya 1?', opts: [
-      { t: 'AND', lines: [L('n', 'Betul, AND! Kamu lebih cepet dari Sayori.', 'happy'), L('s', 'Eh, aku juga mau jawab itu! Beneran!', 'worry'), L('y', 'Dua saklar seri: lampu baru menyala kalau keduanya tertutup. Itu AND.', 'explain')] },
+      { t: 'AND', ok: true, lines: [L('n', 'Betul, AND! Kamu lebih cepet dari Sayori.', 'happy'), L('s', 'Eh, aku juga mau jawab itu! Beneran!', 'worry'), L('y', 'Dua saklar seri: lampu baru menyala kalau keduanya tertutup. Itu AND.', 'explain')] },
       { t: 'OR', lines: [L('n', 'OR itu cukup satu input yang bernilai 1. Yang dicari AND!', 'angry'), L('s', 'Yah, sama kayak aku... Kita senasib!', 'worry'), L('y', 'Wajar tertukar. OR itu seperti dua saklar paralel: satu saja tertutup, lampu sudah menyala.', 'explain')] },
       { t: 'XOR', lines: [L('y', 'XOR keluarannya 1 kalau kedua input berbeda. Kalau keduanya 1, hasilnya justru 0. Yang dicari AND.', 'explain'), L('n', 'Berani juga jawabanmu. Tapi salah arah.', 'smug')] }
     ] },
@@ -248,7 +254,7 @@ const ST = {
   n_2: {
     bg: 'Music_Room', title: 'Simulasi selesai', go: 'KE LATIHAN ▶',
     ask: { at: 6, q: 'Kalau A = 1 dan B = 1, berapa output NAND?', opts: [
-      { t: '0', lines: [L('n', 'Betul, 0! AND-nya 1, terus dibalik jadi 0.', 'smug'), L('s', 'Wah, aku tadi hampir jawab 1...', 'worry')] },
+      { t: '0', ok: true, lines: [L('n', 'Betul, 0! AND-nya 1, terus dibalik jadi 0.', 'smug'), L('s', 'Wah, aku tadi hampir jawab 1...', 'worry')] },
       { t: '1', lines: [L('n', 'Salah! AND-nya memang 1, tapi NAND membaliknya jadi 0.', 'hmph'), L('y', 'Jebakan klasik: lupa membalik di akhir. Itu yang Natsuki maksud dengan licik.', 'calm')] }
     ] },
     lines: [
