@@ -193,17 +193,17 @@ const nb = s => `<span class="ov">${s}</span>`;   // NOT = garis di atas ekspres
 const FORM = { AND: 'Y = A · B', OR: 'Y = A + B', NOT: `Y = ${nb('A')}`, NAND: `Y = ${nb('A · B')}`, NOR: `Y = ${nb('A + B')}`, XOR: 'Y = A ⊕ B', XNOR: `Y = ${nb('A ⊕ B')}` };
 const INK = 'var(--ink)', wc = v => v == null ? INK : v ? '#18b04a' : 'var(--wo)';
 const gBody = g => g === 'NOT' ? 'M52 15V85L118 50Z' : /AND/.test(g) ? 'M52 15H92A35 35 0 0 1 92 85H52Z' : 'M47 15Q82 15 130 50Q82 85 47 85Q70 50 47 15Z';   // bentuk badan gerbang (dipakai juga oleh Simulasi+)
-// a,b,o: 0/1 atau null (tidak diketahui). sw=true -> saklar input bisa diklik (.sw[data-i])
+// a,b,o: 0/1 atau null (tidak diketahui). sw=true -> saklar input bisa diklik (.sw[data-i]). hint=true -> kotak input bersinar (penanda di Simulasi Mode Cerita)
 // Nama gerbang selalu di ATAS gerbang (bukan di dalam badan gerbang). Gaya: Materi (a null) = LED kuning, Latihan (a angka, o null) = keluaran "?", Simulasi (sw) = saklar + LED menyala.
-function gateSVG(g, a, b, o, sw) {
+function gateSVG(g, a, b, o, sw, hint) {
   const two = g !== 'NOT', neg = /^(NAND|NOR|XNOR|NOT)$/.test(g), ys = two ? [32, 68] : [50], vs = [a, b], known = a != null;
   const body = gBody(g);
   const tip = g === 'NOT' ? 118 : /AND/.test(g) ? 127 : 130, ox = tip + (neg ? 12 : 0), gx = g === 'NOT' ? 85 : 88;
-  let s = '<svg class="gate' + (sw ? ' sim' : '') + '" viewBox="-52 -22 340 130">';
+  let s = '<svg class="gate' + (sw ? ' sim' : '') + '" viewBox="-52 -22 340 130">' + (hint ? '<defs><filter id="swg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs>' : '');
   ys.forEach((y, i) => {
     const wire = sw ? wc(vs[i]) : INK;
     s += `<path d="M${sw ? 20 : -14} ${y}H58" stroke="${wire}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    if (sw) s += `<g class="sw" data-i="${i}" role="button" aria-label="Input ${'AB'[i]} = ${vs[i]}"><rect x="-52" y="${y - 18}" width="86" height="36" fill="transparent"/><circle cx="-40" cy="${y}" r="11" fill="${INK}"/><text x="-40" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><rect class="swp" x="-24" y="${y - 13}" width="52" height="26" rx="13" fill="${vs[i] ? 'var(--pink)' : 'var(--lo)'}" stroke="${INK}" stroke-width="2.5"/><circle cx="${vs[i] ? 15 : -11}" cy="${y}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${vs[i] ? 15 : -11}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text></g>`;
+    if (sw) s += `<g class="sw" data-i="${i}" role="button" aria-label="Input ${'AB'[i]} = ${vs[i]}">${hint ? `<rect class="swhalo" x="-54" y="${y - 16}" width="85" height="32" rx="16" filter="url(#swg)"/>` : ''}<rect x="-52" y="${y - 18}" width="86" height="36" fill="transparent"/><circle cx="-40" cy="${y}" r="11" fill="${INK}"/><text x="-40" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><rect class="swp" x="-24" y="${y - 13}" width="52" height="26" rx="13" fill="${vs[i] ? 'var(--pink)' : 'var(--lo)'}" stroke="${INK}" stroke-width="2.5"/><circle cx="${vs[i] ? 15 : -11}" cy="${y}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${vs[i] ? 15 : -11}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text></g>`;
     else if (known) s += `<rect x="-50" y="${y - 12}" width="50" height="24" rx="12" fill="${INK}"/><text x="-38" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><circle cx="-14" cy="${y}" r="9" fill="#ffd54a" stroke="${INK}" stroke-width="1.5"/><text x="-14" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text>`;
     else s += `<text x="-34" y="${y + 6}" font-size="16" font-weight="800" text-anchor="middle" fill="${INK}">${'AB'[i]}</text>`;
   });
@@ -217,7 +217,7 @@ function gateSVG(g, a, b, o, sw) {
   // keluaran
   if (sw) {
     if (o) s += [0, 45, 90, 135, 180, 225, 270, 315].map(r => `<line class="ray" x1="272" y1="25" x2="272" y2="17" transform="rotate(${r} 272 50)" stroke="var(--ledg)" stroke-width="3" stroke-linecap="round"/>`).join('');
-    s += `<circle class="${o ? 'led lit' : 'led'}" cx="272" cy="50" r="14" fill="${o ? 'var(--led)' : 'var(--lo)'}" stroke="${INK}" stroke-width="3" style="${o ? 'filter:drop-shadow(0 0 8px var(--ledg))' : ''}"/><text x="272" y="100" font-size="12" font-weight="800" fill="${o ? 'var(--ledg)' : INK}" text-anchor="middle">${o ? 'LED NYALA' : 'LED MATI'}</text>`;
+    s += `<circle class="${o ? 'led lit' : 'led'}" cx="272" cy="50" r="14" fill="${o ? 'var(--led)' : 'var(--lo)'}" stroke="${INK}" stroke-width="3" style="${o ? 'filter:drop-shadow(0 0 8px var(--ledg))' : ''}"/><text x="286" y="100" font-size="12" font-weight="800" fill="${o ? 'var(--ledg)' : INK}" text-anchor="end">${o ? 'LED NYALA' : 'LED MATI'}</text>`;
   } else if (known) s += `<circle cx="262" cy="50" r="20" fill="#fff" stroke="${INK}" stroke-width="3" stroke-dasharray="5 4"/><text x="262" y="59" font-size="24" font-weight="800" fill="var(--pink)" text-anchor="middle">?</text><text x="262" y="92" font-size="13" font-weight="800" fill="${INK}" text-anchor="middle">Y</text>`;
   else s += `<circle cx="264" cy="50" r="13" fill="#ffd54a" stroke="${INK}" stroke-width="3"/><text x="264" y="26" font-size="12" font-weight="800" fill="${INK}" text-anchor="middle">LED</text><text x="264" y="86" font-size="14" font-weight="800" fill="${INK}" text-anchor="middle">Y</text>`;
   return s + '</svg>';

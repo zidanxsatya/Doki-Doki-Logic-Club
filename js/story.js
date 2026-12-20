@@ -348,7 +348,7 @@ const ST = {
     end: [L('m', 'Itu halaman terakhir. Semua materi sudah kamu baca.', 'happy'), L('n', 'Jangan senang dulu. Hafal belum tentu paham.', 'smug'), L('s', 'Aku sih udah paham semuanya. Kecuali XNOR, nanti kutanya Yuri lagi.', 'happy')]
   },
   sim: {
-    enter: [L('s', 'Wah, ada lampunya! Boleh aku yang pencet duluan?', 'cheer'), L('y', 'Silakan. Klik kotak A atau B, lalu perhatikan LED-nya.', 'talk'), L('n', 'Lihat tabelnya dulu, baru pencet. Jangan asal, kayak ngetik PIN sambil ngelamun.', 'smug'), L('m', 'Supaya ceritanya lanjut, coba minimal empat gerbang berbeda dan ubah inputnya beberapa kali. Nanti kukasih tahu kalau sudah cukup.', 'calm')],
+    enter: [L('s', 'Wah, ada lampunya! Boleh aku yang pencet duluan?', 'cheer'), L('y', 'Silakan. Klik kotak A atau B yang bersinar, lalu perhatikan LED-nya.', 'talk'), L('n', 'Lihat tabelnya dulu, baru pencet. Jangan asal, kayak ngetik PIN sambil ngelamun.', 'smug'), L('m', 'Gerbang lain masih gelap. Ubah input AND dulu, nanti OR terbuka, begitu seterusnya. Ceritanya lanjut kalau semua gerbang sudah terbuka.', 'calm')],
     gate: {
       AND: [L('n', 'AND: kalau ada satu saja yang 0, selesai. Mati.', 'smug'), L('s', 'Aku coba A nyala, B mati... lampunya mati! Natsuki benar!', 'shock')],
       OR: [L('s', 'OR itu kayak "mau es krim atau kue?" Dapat salah satu pun senang!', 'playful'), L('n', 'Dan kalau dapat dua-duanya, kamu lebih senang lagi. Outputnya tetap 1, ya.', 'smug')],
@@ -358,8 +358,14 @@ const ST = {
       XOR: [L('m', 'XOR itu "salah satu, tapi nggak dua-duanya." Perhatikan bedanya sama OR.', 'wink'), L('n', 'Cek baris A = 1, B = 1. OR nyala di situ, XOR mati.', 'smug')],
       XNOR: [L('n', 'Kebalikan XOR. Sama-sama = nyala. Gampang, kan?', 'talk'), L('s', 'Gampang! ...asal kamu nggak nanya aku lima menit lagi.', 'playful')]
     },
-    ok: [L('m', 'Cukup! Kamu sudah coba banyak gerbang. Siap lanjut ke Latihan?', 'happy'), L('s', 'Yuk yuk! Natsuki udah nungguin tuh.', 'cheer'), L('n', 'Siapa yang nungguin? Aku cuma... lagi nyiapin soal. Kebetulan di sini.', 'shy')],
-    need: (g, t) => `Syarat lanjut cerita: gerbang berbeda ${Math.min(g, 4)}/4 · ubah input ${Math.min(t, 6)}/6`
+    unlock: {
+      OR: [L('y', 'OR sudah terbuka. Klik tab OR yang bersinar, lalu ubah inputnya.', 'talk')],
+      NOT: [L('s', 'NOT terbuka! Tabnya bersinar, ayo klik. Habis itu pencet kotaknya.', 'cheer')],
+      NAND: [L('n', 'NAND terbuka. Tabnya bersinar, klik sana. Jangan cuma dipelototin.', 'smug')],
+      NOR: [L('m', 'NOR terbuka. Sama seperti tadi: klik tabnya, lalu ubah inputnya.', 'happy')],
+      XOR: [L('s', 'XOR terbuka! Klik tabnya yang bersinar. Setelah ini tinggal satu gerbang lagi.', 'cheer')]
+    },
+    ok: [L('m', 'Semua gerbang sudah terbuka! Siap lanjut ke Latihan?', 'happy'), L('s', 'Yuk yuk! Natsuki udah nungguin tuh.', 'cheer'), L('n', 'Siapa yang nungguin? Aku cuma... lagi nyiapin soal. Kebetulan di sini.', 'shy')]
   },
   lat: {
     enter: [L('m', 'Latihan ini delapan soal acak. Kalau hasilnya kurang, tinggal diulang, dan soalnya diacak lagi.', 'talk'), L('y', 'Kalau ragu, bayangkan tabel kebenarannya.', 'talk'), L('s', 'Aku nonton dari belakang aja ya. Aku nggak akan bantu, soalnya aku juga belum tentu bisa.', 'cheer'), L('n', 'Diam aja, Sayori! ...Tapi nyemangatin boleh, sedikit.', 'shy')],

@@ -387,27 +387,32 @@ SC.materi = () => {
 
 /* SIMULASI (Yuri) */
 SC.simulasi = () => {
-  const S = scaffold('simulasi'), DY = D.yuri; let g = 'AND', togg = 0; const v = [0, 0], visited = new Set(), combos = {}, full = new Set(); let simOk = false;
-  const gp = () => new Set([...visited, 'AND']).size, met = () => gp() >= 4 && togg >= 6;
+  const S = scaffold('simulasi'), DY = D.yuri; let g = 'AND', togg = 0; const v = [0, 0], visited = new Set(), combos = {}, full = new Set(), touched = new Set();
+  // Mode Cerita: gerbang terbuka satu per satu menurut urutan GL. Mengubah input gerbang yang terbuka paling akhir membuka gerbang berikutnya, dan cerita lanjut setelah ketujuhnya terbuka. Simulasi mandiri: semua gerbang langsung terbuka.
+  let open = Story.on ? 1 : GL.length;
+  const met = () => open === GL.length;
   const st = () => g === 'NOT' ? `A=${v[0]}` : `A=${v[0]}, B=${v[1]}`;
   const draw = () => {
     const o = F[g](v[0], v[1]), hl = g === 'NOT' ? v[0] : v[0] * 2 + v[1];
-    S.panel.innerHTML = `<div class="tabs">${GL.map(x => `<button class="tab${x === g ? ' on' : ''}" data-g="${x}">${x}</button>`).join('')}</div>
-    <div class="sim"><div class="card big">${gateSVG(g, v[0], g === 'NOT' ? null : v[1], o, true)}<div class="schips"><span class="${v[0] ? 'on' : ''}">A = ${v[0]}</span>${g === 'NOT' ? '' : `<span class="${v[1] ? 'on' : ''}">B = ${v[1]}</span>`}<em>→</em><span class="y ${o ? 'on' : ''}">Y = ${o}</span></div><p class="tip">Klik saklar A / B untuk mengubah input · LED menunjukkan output Y</p></div><div class="card">${tt(g, hl)}<p class="fm">${FORM[g]}</p></div></div>${Story.on ? `<div class="sbar">${met() ? `<button class="btn big contstory" id="sgo">${NEXT_LABEL.simulasi}</button>` : `<span>${ST.sim.need(gp(), togg)}</span>`}</div>` : ''}`;
+    const nw = Story.on && open > 1 && !visited.has(GL[open - 1]) ? GL[open - 1] : '';   // gerbang yang baru terbuka dan belum diklik: tabnya bersinar
+    S.panel.innerHTML = `<div class="tabs">${GL.map((x, k) => k < open ? `<button class="tab${x === g ? ' on' : ''}${x === nw ? ' hint' : ''}" data-g="${x}">${x}</button>` : `<button class="tab lock" data-g="${x}" disabled aria-label="${x}, terkunci. Ubah input ${GL[k - 1]} dulu">${x}</button>`).join('')}</div>
+    <div class="sim"><div class="card big">${gateSVG(g, v[0], g === 'NOT' ? null : v[1], o, true, Story.on && !touched.has(g))}<div class="schips"><span class="${v[0] ? 'on' : ''}">A = ${v[0]}</span>${g === 'NOT' ? '' : `<span class="${v[1] ? 'on' : ''}">B = ${v[1]}</span>`}<em>→</em><span class="y ${o ? 'on' : ''}">Y = ${o}</span></div><p class="tip">Klik saklar A / B untuk mengubah input · LED menunjukkan output Y</p></div><div class="card">${tt(g, hl)}<p class="fm">${FORM[g]}</p></div></div>${Story.on && met() ? `<div class="sbar"><button class="btn big contstory" id="sgo">${NEXT_LABEL.simulasi}</button></div>` : ''}`;
     const sg = $('#sgo', S.panel); if (sg) sg.onclick = () => { Snd.sfx('select'); Story.advance() };
   };
   S.panel.onclick = e => {
-    const t = e.target.closest('.tab'), w = e.target.closest('.sw');
+    const t = e.target.closest('.tab:not(:disabled)'), w = e.target.closest('.sw');
     if (t) { // ganti gerbang
       g = t.dataset.g; const first = !visited.has(g); visited.add(g); draw(); Snd.sfx('select');
-      S.d.say([[pick(DY.tab).replace('{g}', g), 'talk'], [SIM_SAY[g], 'explain'], ...(first ? [[DY.deep[g], 'happy']] : []), ...(first && new Set([...visited, 'AND']).size === 4 ? [[DY.milestone.gates, 'explain']] : []), ...SL.gate(g, first), ...(Story.on && !simOk && met() ? (simOk = true, ST.sim.ok) : [])]);
+      S.d.say([[pick(DY.tab).replace('{g}', g), 'talk'], [SIM_SAY[g], 'explain'], ...(first ? [[DY.deep[g], 'happy']] : []), ...(first && new Set([...visited, 'AND']).size === 4 ? [[DY.milestone.gates, 'explain']] : []), ...SL.gate(g, first)]);
     } else if (w) { // ubah input: 1 = metronomeBar (aksen), 0 = metronomeBeat
-      const i = +w.dataset.i; v[i] ^= 1; togg++; draw(); Snd.sfx(v[i] ? 'metronomeBar' : 'metronomeBeat');
+      const i = +w.dataset.i; v[i] ^= 1; togg++; touched.add(g);
+      const opened = Story.on && open < GL.length && GL[open - 1] === g; if (opened) open++;
+      draw(); Snd.sfx(v[i] ? 'metronomeBar' : 'metronomeBeat');
       const o = F[g](v[0], v[1]), key = g === 'NOT' ? '' + v[0] : '' + v[0] + v[1], set = combos[g] ??= new Set(); set.add(key);
       let line, isFull = false;
       if (set.size === (g === 'NOT' ? 2 : 4) && !full.has(g)) { full.add(g); Ach.add('gt', g); isFull = true; line = full.size === GL.length ? DY.all : pick(DY.explored).replace('{g}', g) }
       else line = Math.random() < .5 ? pick(DY.insight[g].slice(o ? 1 : 0, o ? 2 : 1)) : pick(o ? DY.on : DY.off).replace('{s}', st()).replace('{y}', o);
-      if (Story.on && !simOk && met()) { simOk = true; S.d.say(ST.sim.ok) }
+      if (opened) S.d.say(met() ? ST.sim.ok : ST.sim.unlock[GL[open - 1]])
       else if (togg === 8) S.d.line(DY.milestone.toggles, 'happy');
       else if (!isFull && Math.random() < .12) { const [t, e] = S.chat(); S.d.line(t, e) } else S.d.line(line, o ? 'happy' : 'explain');
     }

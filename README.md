@@ -79,7 +79,9 @@ Di semua mode ada combo untuk jawaban benar beruntun, dan karakter lain sesekali
 
 Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Pemain memilih gerbang untuk tiap tahap rangkaian (misalnya OR lalu AND pada alarm), dan rangkaian langsung diuji dengan lima skenario. Setiap skenario menampilkan hasil yang diharapkan dan hasil rangkaian pemain. Tombol petunjuk menjelaskan tahap pertama yang masih salah, dan tombol lanjut baru muncul setelah semua skenario lolos.
 
-Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, syarat Simulasi terpenuhi, dan Latihan serta Evaluasi selesai. Keempat bagian lain bisa dibuka kapan saja dari menu.
+Di bab Simulasi, hanya gerbang AND yang terbuka saat bab dimulai. Tab gerbang lain berwarna gelap dan terbuka berurutan (OR, NOT, NAND, NOR, XOR, XNOR): setiap kali pemain mengubah input gerbang yang terbuka paling akhir, gerbang berikutnya terbuka. Kotak input A dan B yang belum pernah ditekan bersinar sebagai penanda, dan tab yang baru terbuka juga bersinar sampai diklik. Kemajuan buka gerbang tidak disimpan kalau pemain keluar di tengah bab. Simulasi Dasar yang dibuka dari menu tidak dikunci.
+
+Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, ketujuh gerbang di Simulasi terbuka, dan Latihan serta Evaluasi selesai. Keempat bagian lain bisa dibuka kapan saja dari menu.
 
 ### Pengaturan
 
