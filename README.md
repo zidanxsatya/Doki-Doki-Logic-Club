@@ -85,7 +85,7 @@ Dua pertanyaan di antara bab punya jawaban benar dan salah: gerbang yang outputn
 
 Di Mode Cerita, dialog bisa dimajukan dengan mengetuk di bagian mana saja pada layar, tidak harus tepat di kotak dialog. Tombol, tab, saklar, pilihan jawaban, kartu bab, dan potret karakter tetap memakai fungsinya sendiri. Di luar Mode Cerita, dialog tetap maju lewat kotak dialognya saja.
 
-Bintang kecil yang muncul saat layar disentuh memakai warna keempat karakter: biru muda (Sayori), ungu (Yuri), pink muda (Natsuki), dan hijau muda (Monika). Efek ini berlaku di semua layar, bukan hanya Mode Cerita.
+Bintang kecil yang muncul saat layar disentuh memakai warna keempat karakter dalam versi yang lebih terang: biru muda (Sayori), ungu (Yuri), pink muda (Natsuki), dan hijau muda (Monika), dengan sinar tipis sewarna dirinya. Efek ini berlaku di semua layar, bukan hanya Mode Cerita.
 
 Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, ketujuh gerbang di Simulasi terbuka, dan Latihan serta Evaluasi selesai. Keempat bagian lain bisa dibuka kapan saja dari menu.
 
