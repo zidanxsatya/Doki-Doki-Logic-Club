@@ -111,7 +111,7 @@ Story.chap = async (id, run, fade) => {   // selalu memanggil run() tepat sekali
   } catch (e) { if (bad) throw e; console.warn('kartu bab', e) }   // v64: galat dari run() (membangun layar) diteruskan ke go(); galat kartu saja cukup dicatat
   finally { c?.remove(); go1() }
 };
-Story.menuSub = () => { const p = Story.prog(); return p.step > 0 ? `Lanjutkan: ${STEP_NAME[STEPS[p.step]]}` : p.done ? `Selesai · nilai ${p.ev * 10}` : 'Bersama keempat karakter' };
+Story.menuSub = () => { const p = Story.prog(); return p.step > 0 ? `Lanjutkan: ${STEP_NAME[STEPS[p.step]]}` : p.done ? `Selesai · nilai ${p.ev * 10}` : '' };
 
 /* potret kiri (layout diskusi edukasi) */
 function makeCast(ptEl) {
