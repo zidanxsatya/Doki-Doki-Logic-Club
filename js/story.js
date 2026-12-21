@@ -205,7 +205,7 @@ function narrScene(id) {
 /* NASKAH CERITA */
 const ST = {
   n_intro: {
-    bg: 'DDLCbg', title: 'Klik kotak dialog untuk lanjut', go: 'MULAI BELAJAR: MATERI ▶', reveal: true,   // karakter masuk satu per satu saat pertama kali bicara
+    bg: 'DDLCbg', title: 'Ketuk di mana saja untuk lanjut', go: 'MULAI BELAJAR: MATERI ▶', reveal: true,   // karakter masuk satu per satu saat pertama kali bicara
     ask: { at: 16, q: 'Kenapa kamu mau belajar rangkaian logika?', opts: [
       { t: 'Supaya lulus ujian', lines: [L('n', 'Bagus, tujuannya jelas. Aku suka orang yang tahu maunya.', 'smug'), L('s', 'Ujiannya kapan, sih? ...Eh, aku juga belum belajar.', 'worry')] },
       { t: 'Penasaran saja', lines: [L('m', 'Penasaran aja udah cukup buat mulai, kok.', 'happy'), L('y', 'Orang yang penasaran biasanya cepat menangkap. ...Aku senang mendengarnya.', 'shy')] },
@@ -500,3 +500,10 @@ Story.record = (k, v) => { const p = Story.prog(); p[k] = v; Story.save(p) };
 
 SC.n_intro = () => narrScene('n_intro'); SC.n_1 = () => narrScene('n_1'); SC.n_2 = () => narrScene('n_2'); SC.n_3 = () => narrScene('n_3'); SC.n_4 = () => narrScene('n_4');
 SC.n_end = () => { const p = Story.prog(); p.step = 0; p.done = true; Story.save(p); Ach.add('tm', Date.now()); narrScene('n_end') };
+
+/* v78: di Mode Cerita, mengetuk di mana saja memajukan dialog, sama seperti mengetuk kotak dialognya. Pengecekan dilakukan di fase capture, sebelum handler lain mengubah isi layar. Yang dilewati: tombol, tab, saklar, pilihan, kartu bab, kotak dialog dan potret (semuanya berkursor tangan atau berupa kontrol), karena masing-masing sudah punya handler sendiri. Target yang sudah lepas dari halaman dan layar penutup peralihan (#fade) juga dilewati, supaya ketukan saat berpindah layar tidak mengenai dialog yang akan dibuang. */
+document.addEventListener('click', e => {
+  const d = Dialogue.cur, t = e.target;
+  if (!Story.on || !d || d.dead || !d.el.isConnected || !t.isConnected || t.id === 'fade' || t.closest('button,a,input,select,textarea,label,summary,[role=button],[tabindex]') || getComputedStyle(t).cursor === 'pointer') return;
+  d.advance();
+}, true);
