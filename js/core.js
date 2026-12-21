@@ -241,11 +241,13 @@ const tt = (g, hl = -1) => g === 'NOT'
   : `<table class="tt"><tr><th>A</th><th>B</th><th>Y</th></tr>${[0, 1, 2, 3].map(i => `<tr class="${i === hl ? 'hl' : ''}"><td>${i >> 1}</td><td>${i & 1}</td><td>${F[g](i >> 1, i & 1)}</td></tr>`).join('')}</table>`;
 
 /* Efek sparkle */
+/* v79: warna bintang sentuh. Sama keluarga warnanya dengan CHARS (Sayori biru, Yuri ungu, Natsuki pink, Monika hijau), tetapi lebih jenuh dan terang karena warna pastel aslinya terlihat pudar saat dipakai pada bintang kecil. */
+const SPARK_COLORS = ['#3fd2ff', '#b57bff', '#ff6ec7', '#6bff4f'];
 function spark(e, n = 6) {
   const st = $('#stage'), { x, y } = Layout.pt(e.clientX, e.clientY);
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i'); s.className = 'sp'; s.textContent = '✦';
-    s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 130}px;--dy:${(Math.random() - .85) * 130}px;color:${pick(Object.values(CHARS)).color}`;   // v78: warna bintang = warna keempat karakter (biru muda, ungu, pink muda, hijau muda)
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 130}px;--dy:${(Math.random() - .85) * 130}px;color:${pick(SPARK_COLORS)}`;   // v78: warna bintang mengikuti keempat karakter (biru muda, ungu, pink muda, hijau muda); v79: dipakai versi yang lebih terang, lihat SPARK_COLORS
     st.appendChild(s); setTimeout(() => s.remove(), 700);
   }
 }
