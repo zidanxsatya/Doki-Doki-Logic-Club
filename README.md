@@ -79,9 +79,13 @@ Di semua mode ada combo untuk jawaban benar beruntun, dan karakter lain sesekali
 
 Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Pemain memilih gerbang untuk tiap tahap rangkaian (misalnya OR lalu AND pada alarm), dan rangkaian langsung diuji dengan lima skenario. Setiap skenario menampilkan hasil yang diharapkan dan hasil rangkaian pemain. Tombol petunjuk menjelaskan tahap pertama yang masih salah, dan tombol lanjut baru muncul setelah semua skenario lolos.
 
-Di bab Simulasi, hanya gerbang AND yang terbuka saat bab dimulai. Tab gerbang lain berwarna gelap dan terbuka berurutan (OR, NOT, NAND, NOR, XOR, XNOR): setiap kali pemain mengubah input gerbang yang terbuka paling akhir, gerbang berikutnya terbuka. Kotak input A dan B yang belum pernah ditekan bersinar sebagai penanda, dan tab yang baru terbuka juga bersinar sampai diklik. Kemajuan buka gerbang tidak disimpan kalau pemain keluar di tengah bab. Simulasi Dasar yang dibuka dari menu tidak dikunci.
+Di bab Simulasi, hanya gerbang AND yang terbuka saat bab dimulai. Tab gerbang lain berwarna gelap dan terbuka berurutan (OR, NOT, NAND, NOR, XOR, XNOR): setiap kali pemain mengubah input gerbang yang terbuka paling akhir, gerbang berikutnya terbuka. Kotak input A dan B yang belum pernah ditekan bersinar redup sebagai penanda, dan tab yang baru terbuka juga bersinar sampai diklik. Kemajuan buka gerbang tidak disimpan kalau pemain keluar di tengah bab. Simulasi Dasar yang dibuka dari menu tidak dikunci.
 
 Dua pertanyaan di antara bab punya jawaban benar dan salah: gerbang yang outputnya 1 hanya kalau semua inputnya 1 (setelah Materi) dan output NAND untuk A = 1 dan B = 1 (setelah Simulasi). Jawaban benar berbunyi ding (dua nada naik) dan jawaban salah berbunyi tetot (dua nada turun), sama seperti di Latihan. Pilihan yang salah berubah merah lalu hilang, pilihan yang belum ditekan tetap ada, dan cerita baru lanjut setelah pemain menekan jawaban yang benar. Pertanyaan pendapat (alasan belajar, tempat gerbang logika dipakai, perasaan menjelang evaluasi) tidak punya jawaban salah, jadi semua pilihannya langsung melanjutkan cerita.
+
+Di Mode Cerita, dialog bisa dimajukan dengan mengetuk di bagian mana saja pada layar, tidak harus tepat di kotak dialog. Tombol, tab, saklar, pilihan jawaban, kartu bab, dan potret karakter tetap memakai fungsinya sendiri. Di luar Mode Cerita, dialog tetap maju lewat kotak dialognya saja.
+
+Bintang kecil yang muncul saat layar disentuh memakai warna keempat karakter: biru muda (Sayori), ungu (Yuri), pink muda (Natsuki), dan hijau muda (Monika). Efek ini berlaku di semua layar, bukan hanya Mode Cerita.
 
 Tombol lanjut baru muncul setelah halaman materi terakhir dibaca, ketujuh gerbang di Simulasi terbuka, dan Latihan serta Evaluasi selesai. Keempat bagian lain bisa dibuka kapan saja dari menu.
 

@@ -159,7 +159,7 @@ class Dialogue {
     this.tx = $('.tx', el); this.r = $('.r', el); this.hd = $('.h', el); this.nx = $('.nx', el);
     loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint() });
     this.onLayout = () => this.fit(); addEventListener('layoutchange', this.onLayout);
-    el.onclick = () => this.advance();
+    el.onclick = () => this.advance(); Dialogue.cur = this;   // v78: dialog yang sedang aktif, dipakai ketuk-di-mana-saja Mode Cerita (story.js)
   }
   paint() {   // kotak dialog digambar apa adanya dari atlas
     const f = this.f, c = $('.box', this.el); if (!f || !c) return;
@@ -183,7 +183,7 @@ class Dialogue {
   fit() { let s = parseFloat(getComputedStyle(this.tx).getPropertyValue('--fs')) || 24; this.tx.style.fontSize = s + 'px'; while (this.tx.scrollHeight > this.tx.clientHeight + 1 && s > 12) this.tx.style.fontSize = (--s) + 'px' }
   fin() { clearInterval(this.iv); this.r.textContent = this.full; this.hd.textContent = ''; this.typing = false; this.nx.style.visibility = this.q.length ? 'visible' : 'hidden' }
   advance() { if (this.typing) this.fin(); else if (this.q.length) { Snd.sfx('select'); this.next() } else if (this.onDone) { const f = this.onDone; this.onDone = null; f() } }
-  destroy() { this.dead = true; clearInterval(this.iv); removeEventListener('layoutchange', this.onLayout) }
+  destroy() { this.dead = true; clearInterval(this.iv); removeEventListener('layoutchange', this.onLayout); if (Dialogue.cur === this) Dialogue.cur = null }
 }
 
 /* Gerbang logika */
@@ -245,7 +245,7 @@ function spark(e, n = 6) {
   const st = $('#stage'), { x, y } = Layout.pt(e.clientX, e.clientY);
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i'); s.className = 'sp'; s.textContent = '✦';
-    s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 130}px;--dy:${(Math.random() - .85) * 130}px;color:${pick(['#ffd54a', 'var(--pink)', '#8cd4ff', '#fff'])}`;
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 130}px;--dy:${(Math.random() - .85) * 130}px;color:${pick(Object.values(CHARS)).color}`;   // v78: warna bintang = warna keempat karakter (biru muda, ungu, pink muda, hijau muda)
     st.appendChild(s); setTimeout(() => s.remove(), 700);
   }
 }
