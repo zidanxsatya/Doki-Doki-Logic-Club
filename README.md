@@ -27,7 +27,7 @@ Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluas
 | Materi | Sayori | 11 halaman: pengertian rangkaian logika, input dan output, logika 0 dan 1, gerbang AND, OR, NOT, NAND, NOR, XOR, XNOR, dan tabel kebenaran. Setelah halaman terakhir ada Flash Card. |
 | Simulasi | Yuri | Simulasi Dasar untuk 7 gerbang dengan saklar input, LED output, dan tabel kebenaran. Simulasi+ untuk menyusun rangkaian sendiri dan mengerjakan 24 tantangan. |
 | Latihan | Natsuki | 16 jenis soal dalam tiga mode: Santai, Waktu, dan Berantai. Hasil berupa bintang, lencana, dan skor terbaik. Tombol PEMBAHASAN di layar hasil membuka soal yang salah beserta jawaban benar dan penjelasannya. |
-| Evaluasi | Monika | 10 soal acak dari bank 19 soal, 30 detik per soal tanpa petunjuk, dengan empat kategori nilai dari "Perlu Belajar Lagi" sampai "Sangat Baik" dan pembahasan soal yang salah. Pemain punya 3 nyawa: setiap jawaban salah mengurangi satu, dan kalau nyawa habis Evaluasi berhenti di soal itu. Soal yang belum dikerjakan tidak dihitung benar. |
+| Evaluasi | Monika | 10 soal acak dari bank 19 soal, 30 detik per soal tanpa petunjuk, dengan empat kategori nilai dari "Perlu Belajar Lagi" sampai "Sangat Baik" dan pembahasan soal yang salah. Pemain punya 3 nyawa: setiap jawaban salah mengurangi satu, dan kalau nyawa habis Evaluasi berhenti di soal itu. Soal yang belum dikerjakan tidak dihitung benar. Di luar Mode Cerita, saat nyawa habis kadang muncul jumpscare Monika (peluang 30%): layar jadi hitam, suara lain diam, dan layar hasil baru tampil setelah efek suaranya selesai. |
 
 ### Panduan sekali tampil
 
@@ -178,6 +178,7 @@ CREDITS.md            daftar atribusi aset
 | Isi panduan sekali tampil | `js/app.js` (konstanta `TOUR`) |
 | Daftar achievement, syarat, dan komentar karakter | `js/app.js` (konstanta `ACH`; tiap achievement punya `id` tetap yang tersimpan di `tkm_ach`, jadi jangan diganti atau dipakai ulang) |
 | Jumlah dan durasi soal Evaluasi | `EVAL_N` dan `EVAL_TIME` di `js/content.js` |
+| Peluang jumpscare Evaluasi (0 sampai 1) | `SCARE_CHANCE` di `js/app.js` |
 | Durasi soal Latihan (Mode Waktu dan Berantai) | `LAT_TIME` di `js/content.js` |
 | Kesulitan Mode Berantai (jenis soal per level) | `SC.latihan` di `js/app.js` (fungsi `lv` dan konstanta `POOL`) |
 

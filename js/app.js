@@ -635,6 +635,16 @@ SC.latihan = () => {
   S.d.say([...entryExtra('natsuki'), ...pick(DN.intro), ...SL.enter('lat')]);
 };
 
+/* JUMPSCARE Evaluasi (tidak di Mode Cerita): saat nyawa habis, kadang layar jadi hitam dengan gambar Monika. Lamanya mengikuti berkas suara. */
+const SCARE_CHANCE = .3;   // peluang muncul tiap kali nyawa habis (0 sampai 1)
+const scareImg = Object.assign(new Image(), { src: 'assets/img/jumpscare.webp', alt: '' });
+const scare = () => new Promise(done => {
+  const el = document.createElement('div'), st = $('#stage'), eat = e => e.stopPropagation();   // tombol (mis. Esc) ditahan selama jumpscare
+  el.id = 'scare'; el.appendChild(scareImg); document.body.appendChild(el);
+  st.inert = true; addEventListener('keydown', eat, true);
+  setTimeout(() => { el.remove(); st.inert = false; removeEventListener('keydown', eat, true); Snd.unsolo(); done() }, Snd.solo('jumpscare.mp3') * 1000);
+});
+
 /* EVALUASI (Monika) */
 SC.evaluasi = () => {
   const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late, lives, lost;
@@ -656,7 +666,8 @@ SC.evaluasi = () => {
       onPick: (k, prev) => { lastK = k; if (prev >= 0 && k !== prev) swaps++; if (swaps >= 3 && prev >= 0 && k !== prev) S.d.line(pick(DM.waver), 'wink'); else if (Story.on && swaps === 2 && prev >= 0 && k !== prev) S.d.say(ST.eval.swap); else if (k !== prev && Math.random() < (prev < 0 ? .4 : .85)) S.d.line(pick(prev < 0 ? DM.noted : DM.change), prev < 0 ? 'talk' : pick(['wink', 'talk'])) } });
     if (ls) heartLoss();
   };
-  const end = () => {
+  const end = async () => {
+    if (lives <= 0 && !Story.on && Math.random() < SCARE_CHANCE) await scare();
     const out = lives <= 0 && i < N, asked = log.length, wrong = asked - right, gr = GRADES.find(g => right >= g.min), prev = best(), rec = prev != null && right > prev; if (prev == null || right > prev) store.set('tkm_eval_best', right); Ach.hold = false; if (!out && lives === 1) Ach.add('bd', 'tipis'); else Ach.check();   // soal yang belum dikerjakan tidak dihitung benar
     const stN = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0, show = fx => {
       S.panel.innerHTML = `<div class="startcard sc res"><h2>${out ? 'NYAWA HABIS' : 'HASIL EVALUASI'}</h2><div class="rg"><div class="rb ok"><span>Benar</span><b>${right}</b></div><div class="rb bad"><span>Salah</span><b>${wrong}</b></div></div>${starRow(stN, 3)}<p class="grade">${gr.t}</p>${out ? `<p class="bestp">Berhenti di soal ${asked} dari ${N}</p>` : ''}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p><div class="rbtn"><button class="btn big" id="go">ULANGI ↻</button><button class="btn" id="rv">PEMBAHASAN</button></div></div>`;
