@@ -1433,7 +1433,8 @@ body:not(.m) .tour h2{padding:6px 0;margin-bottom:8px}
 /* v81: judul kartu pembuka Latihan dan Evaluasi Akhir memakai gaya yang sama dengan judul putih di kiri atas (Anton polos, tanpa garis tepi), tetapi warnanya mengikuti karakter, bukan tema: Natsuki pink untuk Latihan, Monika hijau untuk Evaluasi. Keduanya dipilih sedalam yang diperlukan agar kontras terhadap latar header kartu tetap sekitar 3:1 atau lebih (batas teks besar), tanpa menjadi gelap seperti tinta tema. Berlaku juga di Mode Cerita karena kartunya sama. Kartu hasil dan kartu CARA MAIN tidak diubah. */
 .startcard.sc[data-k=natsuki]:not(.tour) h2{color:#dd3a93;-webkit-text-stroke:0}
 .startcard.sc[data-k=monika]:not(.tour) h2{color:#27923a;-webkit-text-stroke:0}
+/* v84: garis tepi diperbesar dan isi putih dikecilkan: garis kini digambar di atas isi (paint-order normal), jadi separuh tebalnya memakan isi putih. Tebalnya .0722em (v84 .08em, v85 .076em, v86 masing-masing 5 persen lebih tipis) agar ikut mengecil di layar HP. */
 /* v83: dibalik dari v82. Isi huruf putih, garis tepi warna karakter (pink Natsuki, hijau Monika). Garis digambar di luar huruf (paint-order) supaya isi putihnya tetap penuh. */
-.startcard.sc[data-k=natsuki]:not(.tour) h2,.startcard.sc[data-k=monika]:not(.tour) h2{color:#fff;paint-order:stroke fill;-webkit-text-stroke-width:6px;letter-spacing:3px}
+.startcard.sc[data-k=natsuki]:not(.tour) h2,.startcard.sc[data-k=monika]:not(.tour) h2{color:#fff;paint-order:normal;-webkit-text-stroke-width:.0722em;letter-spacing:4px}
 .startcard.sc[data-k=natsuki]:not(.tour) h2{-webkit-text-stroke-color:#dd3a93}
 .startcard.sc[data-k=monika]:not(.tour) h2{-webkit-text-stroke-color:#27923a}
