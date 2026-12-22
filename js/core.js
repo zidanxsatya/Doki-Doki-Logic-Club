@@ -97,19 +97,19 @@ const Snd = {
   apply(a) { a.volume = clamp01(a._k * this.mv * a._g) },
   fade(a, k1, cb, ms = 900) { clearInterval(a._iv); const k0 = a._k, t0 = performance.now(); a._iv = setInterval(() => { const t = Math.min(1, (performance.now() - t0) / ms); a._k = k0 + (k1 - k0) * t * t * (3 - 2 * t); this.apply(a); if (t >= 1) { clearInterval(a._iv); cb && cb() } }, 30) },
   // ---- SFX latensi rendah: semua file didecode SEKALI di awal (preload) lalu diputar lewat Web Audio (tanpa membuat objek Audio per bunyi) ----
-  async preload(names = ['scrollMenu', 'select', 'cancelMenu', 'openOS', 'metronomeBar', 'metronomeBeat', 'flip_page', 'confirmMenu']) {
+  async preload(names = ['scrollMenu', 'select', 'cancelMenu', 'openOS', 'metronomeBar', 'metronomeBeat', 'flip_page', 'confirmMenu', 'jumpscare.mp3']) {
     const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return;   // decode tanpa AudioContext -> tidak butuh gestur pengguna
     const oc = new OC(2, 1, 44100);
     await Promise.all(names.map(async n => {
       try {
-        const ab = await (await fetch(`assets/audio/${n}.ogg`)).arrayBuffer();
+        const ab = await (await fetch(`assets/audio/${n.includes('.') ? n : n + '.ogg'}`)).arrayBuffer();
         this.buf[n] = await new Promise((ok, no) => { const p = oc.decodeAudioData(ab, ok, no); p && p.catch && p.catch(no) });
       } catch (e) { /* gagal -> pakai HTMLAudio cadangan */ }
     }));
   },
   unlock() { // dipanggil dari gestur pengguna (klik/tap/tombol): buat & resume AudioContext sesuai kebijakan autoplay
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    if (!this.ac) { try { this.ac = new AC({ latencyHint: 'interactive' }) } catch (e) { this.ac = new AC() } this.g = this.ac.createGain(); this.g.connect(this.ac.destination) }
+    if (!this.ac) { try { this.ac = new AC({ latencyHint: 'interactive' }) } catch (e) { this.ac = new AC() } this.out = this.ac.createGain(); this.out.connect(this.ac.destination); this.g = this.ac.createGain(); this.g.connect(this.out) }
     if (this.ac.state !== 'running') this.ac.resume().catch(() => { });
   },
   sfx(n) {
@@ -123,13 +123,13 @@ const Snd = {
     const c = this.ac; if (this.muted || this.sv <= 0 || !c || c.state !== 'running') return;
     const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = 'triangle'; o.frequency.value = 480 + Math.random() * 90;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07 * clamp01(this.sv), t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .035);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .04);
+    o.connect(g); g.connect(this.out); o.start(t); o.stop(t + .04);
   },
   // nada sintetis pendek (tanpa file): seq = [[hz, mulai, lama], ...] dalam detik; mengikuti slider SFX & mute, diam bila AudioContext belum aktif
   tone(seq, type = 'sine', vol = .1) {
     const c = this.ac; if (this.muted || this.sv <= 0 || !c || c.state !== 'running') return;
     const t0 = c.currentTime, v = vol * clamp01(this.sv), dt = 1 + (Math.random() - .5) * .03;   // variasi nada ±1,5%: bunyi yang sama tidak terdengar mesin
-    seq.forEach(([f, s, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f * dt; g.gain.setValueAtTime(0, t0 + s); g.gain.linearRampToValueAtTime(v, t0 + s + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + s + d); o.connect(g); g.connect(c.destination); o.start(t0 + s); o.stop(t0 + s + d + .02) });
+    seq.forEach(([f, s, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f * dt; g.gain.setValueAtTime(0, t0 + s); g.gain.linearRampToValueAtTime(v, t0 + s + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + s + d); o.connect(g); g.connect(this.out); o.start(t0 + s); o.stop(t0 + s + d + .02) });
   },
   cue(n, k = 0) {   // ok/bad = jawaban, time = waktu habis, up = naik level (combo), star = bintang ke-k, badge = lencana, over = nyawa habis
     const t = performance.now(); if (t - (this.last['c' + n] || -1e9) < 60) return; this.last['c' + n] = t;
@@ -137,6 +137,14 @@ const Snd = {
       up: [[[523, 0, .12], [659, .08, .12], [784, .16, .12], [1047, .24, .32]], 'triangle', .09], star: [[[784 * 1.12246 ** k, 0, .3], [1568 * 1.12246 ** k, .05, .16]], 'sine', .08], badge: [[[988, 0, .1], [1319, .07, .24]], 'sine', .08], over: [[[262, 0, .3], [196, .15, .45]], 'triangle', .08] }[n];
     q && this.tone(...q);
   },
+  // jumpscare: semua suara lain (musik, SFX, nada, tick) diam, hanya berkas n yang berbunyi; mengembalikan lamanya (detik). unsolo() memulihkan.
+  solo(n) {
+    const c = this.ac, b = this.buf[n];
+    if (this.out) this.out.gain.value = 0; if (this.m) this.m.muted = true;
+    if (b && c && c.state === 'running' && !this.muted && this.sv > 0) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = clamp01(this.sv); s.connect(g).connect(c.destination); s.start() }
+    return b ? b.duration : 2.3;
+  },
+  unsolo() { if (this.out) this.out.gain.value = 1; if (this.m) this.m.muted = this.muted },
   music(n) {
     if (this.cur === n) return; this.cur = n; const old = this.m, g = this.MG[n] || 1, slow = g < 1 || (old && old._g < 1);   // lagu Mode Cerita: lebih keras di sumbernya (~-10 LUFS vs BGM ~-15.6) -> diturunkan & fade lebih lambat
     const a = new Audio(`assets/audio/${n}.ogg`); a.loop = true; a._k = 0; a._g = g; a.muted = this.muted; this.apply(a); this.m = a; this.mg = g; a.play().catch(() => { });
