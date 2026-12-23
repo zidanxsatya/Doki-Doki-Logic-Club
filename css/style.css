@@ -1082,8 +1082,13 @@ body:not(.m) .startcard.lres h2{line-height:1.05;padding-top:14px;margin-bottom:
 body:not(.m) .startcard.lres{padding-bottom:14px}
 body:not(.m) .lres .rside .bestp{margin-bottom:6px}
 body:not(.m) .lres .stars{margin-bottom:6px}
-body:not(.m) .rv h2{line-height:1.05;padding-top:14px}
-body:not(.m) .rv .rvl{max-height:calc(30*var(--vh))}
+/* v89: PEMBAHASAN desktop selesai di atas kotak dialog (y=498). Tinggi daftar memakai piksel panggung karena panggung desktop selalu 720, sedangkan --vh mengikuti tinggi jendela asli: di monitor besar daftarnya masuk ke bawah dialog */
+body:not(.m) .panel .startcard.rv{margin-top:-48px;padding-bottom:10px}
+body:not(.m) .rv h2{line-height:1.05;padding-top:10px;font-size:44px;margin-bottom:8px}
+body:not(.m) .rv .rvl{max-height:340px}
+body:not(.m) .rv .rvl .circ{max-height:104px}
+body:not(.m) .rv>.btn{margin-top:4px}
+body:not(.m) .story .panel .startcard.rv{padding-top:2px}
 /* v37: hasil Latihan di Mode Cerita (desktop) memuat tombol lanjut di bawah kartu: ring dan pil dipadatkan */
 body:not(.m) .story .startcard.lres{padding:8px 18px 8px}
 body:not(.m) .story .startcard.lres h2{line-height:1.05}
