@@ -330,7 +330,7 @@ const ST = {
     },
     card: panel => {
       const p = Story.prog(), r = p.ev ?? 0, g = GRADES.find(x => r >= x.min);
-      panel.innerHTML = `<div class="startcard res"><h2>HASIL CERITA</h2><div class="rg"><div><b>${p.lat ?? '-'}</b>Latihan /8</div><div><b>${r * 10}</b>Evaluasi</div><div><b>${r / EVAL_N * 100}%</b>Benar</div></div><p class="grade">${g.t}</p><div class="rfoot"><button class="btn" id="again">↻ MAIN CERITA LAGI</button></div></div>`;
+      panel.innerHTML = `<div class="startcard res" data-t="monika"><h2>HASIL CERITA</h2><div class="rg"><div><b>${p.lat ?? '-'}</b>Latihan /8</div><div><b>${r * 10}</b>Evaluasi</div><div><b>${r / EVAL_N * 100}%</b>Benar</div></div><p class="grade">${g.t}</p><div class="rfoot"><button class="btn" id="again">↻ MAIN CERITA LAGI</button></div></div>`;
       $('#again', panel).onclick = () => { Snd.sfx('select'); Story.start(true) };
     }
   },
@@ -457,7 +457,7 @@ const kzExpr = (c, pick) => {   // teks rumus dari pilihan pemain
 function kasusCard(id, panel, d) {
   const c = KASUS[id], pick = {}, n = c.sc.length, nIn = Object.keys(c.in).length, ans = Object.fromEntries(c.st.map(s => [s.id, s.ans])); let solved = false;
   const go = $('.ngo'); go.hidden = true;   // tombol lanjut tampil setelah semua skenario lolos
-  panel.innerHTML = `<div class="startcard sc kz"><h2>${c.name}</h2><p class="kzd">${c.desc}</p><p class="kzl">${Object.entries(c.in).map(([k, v]) => `<b>${k}</b> ${v}`).join(' · ')}</p>
+  panel.innerHTML = `<div class="startcard sc kz" data-t="${c.lines[0][2]}"><h2>${c.name}</h2><p class="kzd">${c.desc}</p><p class="kzl">${Object.entries(c.in).map(([k, v]) => `<b>${k}</b> ${v}`).join(' · ')}</p>
     <div class="kzb"><div><div class="kzs">${c.st.map((s, i) => `<div class="kzt"><b class="kzn">${c.st.length > 1 ? `Tahap ${i + 1}: ` : ''}${s.name} <i>(${s.in.map(x => c.in[x] ? x : 'hasil tahap ' + (c.st.findIndex(y => y.id === x) + 1)).join(', ')})</i></b><div class="kzo" role="radiogroup" aria-label="${s.name}">${s.opts.map(o => `<button class="opt" role="radio" aria-checked="false" data-s="${s.id}" data-g="${o}">${o}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="kzf" aria-live="polite"></div></div>
     <div class="kzr">${c.sc.map((r, i) => `<div class="kzrow" data-i="${i}"><span class="kzx">${r[nIn]}</span><span class="kze">harus ${c.out[kzCalc(c, ans, r) ? 0 : 1]}</span><span class="kzv"></span></div>`).join('')}</div></div>
