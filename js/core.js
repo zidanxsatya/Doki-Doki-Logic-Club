@@ -92,7 +92,7 @@ class Character {
 /* Audio: satu musik aktif, fade antar halaman */
 const clamp01 = v => Math.max(0, Math.min(1, +v || 0));   // bukan angka atau NaN jadi 0: volume NaN membuat peramban melempar galat
 const Snd = {
-  m: null, cur: null, mg: 1, MG: { A_Story_of_Everyday_Life: .55, A_Wonderful_Happening: .55 }, mv: .55, sv: .7, muted: false, ac: null, g: null, buf: {}, last: {}, // mv = volume MUSIK, sv = volume EFEK SUARA (diatur di Pengaturan, saling terpisah)
+  m: null, cur: null, mg: 1, MG: { A_Story_of_Everyday_Life: .55, A_Wonderful_Happening: .55 }, mv: .55, sv: .7, muted: false, ac: null, g: null, buf: {}, mbuf: {}, last: {}, // mv = volume MUSIK, sv = volume EFEK SUARA (diatur di Pengaturan, saling terpisah)
   // fade berbasis waktu pada pengali per-lagu a._k (0..1); volume nyata = _k * slider musik * gain lagu -> slider tetap berlaku di tengah transisi
   apply(a) { a.volume = clamp01(a._k * this.mv * a._g) },
   fade(a, k1, cb, ms = 900) { clearInterval(a._iv); const k0 = a._k, t0 = performance.now(); a._iv = setInterval(() => { const t = Math.min(1, (performance.now() - t0) / ms); a._k = k0 + (k1 - k0) * t * t * (3 - 2 * t); this.apply(a); if (t >= 1) { clearInterval(a._iv); cb && cb() } }, 30) },
@@ -146,10 +146,15 @@ const Snd = {
   },
   unsolo() { if (this.out) this.out.gain.value = 1; if (this.m) this.m.muted = this.muted },
   music(n) {
-    if (this.cur === n) return; this.cur = n; const old = this.m, g = this.MG[n] || 1, slow = g < 1 || (old && old._g < 1);   // lagu Mode Cerita: lebih keras di sumbernya (~-10 LUFS vs BGM ~-15.6) -> diturunkan & fade lebih lambat
-    const a = new Audio(`assets/audio/${n}.ogg`); a.loop = true; a._k = 0; a._g = g; a.muted = this.muted; this.apply(a); this.m = a; this.mg = g; a.play().catch(() => { });
-    if (old) { clearTimeout(old._to); this.fade(old, 0, () => { old.pause() }, slow ? 700 : 500) }   // lagu lama keluar dulu, lagu baru masuk setelah lagu lama setengah turun: tanpa celah sunyi, tanpa dua lagu penuh bertumpuk
-    a._to = setTimeout(() => this.fade(a, 1, null, slow ? 1500 : 1000), old ? 300 : 0);
+    if (this.cur === n) return; this.cur = n; const old = this.m, g = this.MG[n] || 1, slow = g < 1 || (old && old._g < 1);
+    let a = this.mbuf[n];
+    if (!a) { a = new Audio(`assets/audio/${n}.ogg`); a.loop = true; this.mbuf[n] = a }
+    clearInterval(a._iv); clearTimeout(a._to);
+    a._k = 0; a._g = g; a.muted = this.muted; this.apply(a); this.m = a; this.mg = g;
+    if (a.paused) { try { a.currentTime = 0 } catch { } }
+    a.play().catch(() => { });
+    if (old && old !== a) { clearTimeout(old._to); this.fade(old, 0, () => { if (this.m !== old) old.pause() }, slow ? 700 : 500) }
+    a._to = setTimeout(() => { if (this.m === a) this.fade(a, 1, null, slow ? 1500 : 1000) }, old ? 300 : 0);
   },
   setMusic(v) { this.mv = clamp01(v); if (this.m) this.apply(this.m) }, // hanya memengaruhi musik latar (lagu yang sedang fade-out ikut lewat apply di tiap langkah fade)
   setSfx(v) { this.sv = clamp01(v) },                                         // hanya memengaruhi efek suara
@@ -160,28 +165,63 @@ const Snd = {
 
 /* Dialogue box (Text_Boxes.png/xml: satu kotak per karakter, label nama sudah menyatu) */
 const BOX = { sayori: 'Doki Dialogue Sayo0000', yuri: 'Doki Dialogue Yuri0000', natsuki: 'Doki Dialogue Natsu0000', monika: 'Doki Dialogue Moni0000' };
+const TEXT_SPEED = { slow: 32, normal: 18, fast: 8, instant: 0 };
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 class Dialogue {
   constructor(el, ch, cast = null) { // cast (Mode Cerita): { sayori, yuri, natsuki, monika } -> beberapa pembicara; baris dialog boleh [teks, ekspresi, siapa]
-    this.el = el; this.ch = ch; this.cast = cast; this.base = ch.key; this.q = []; this.typing = false; el.style.setProperty('--tc', ch.cfg.dk);
-    el.innerHTML = '<canvas class="box"></canvas><div class="tx"><span class="r"></span><span class="h"></span></div><div class="nx">▼</div>';
+    this.el = el; this.ch = ch; this.cast = cast; this.base = ch.key; this.q = []; this.typing = false;
+    this.log = []; this.auto = false; this._autoTo = null;
+    el.style.setProperty('--tc', ch.cfg.dk);
+    el.innerHTML = `<canvas class="box"></canvas><div class="dctrl" role="toolbar" aria-label="Kontrol dialog"><button type="button" class="dbtn" data-act="log" title="Riwayat dialog (L)">RIWAYAT</button><button type="button" class="dbtn" data-act="auto" title="Jalan otomatis (O)" aria-pressed="false">AUTO</button><button type="button" class="dbtn" data-act="skip" title="Lewati dialog">SKIP</button></div><div class="tx"><span class="r"></span><span class="h"></span></div><div class="nx">▼</div>`;
     this.tx = $('.tx', el); this.r = $('.r', el); this.hd = $('.h', el); this.nx = $('.nx', el);
     loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint() });
     this.onLayout = () => this.fit(); addEventListener('layoutchange', this.onLayout);
     el.onclick = () => this.advance(); Dialogue.cur = this;   // v78: dialog yang sedang aktif, dipakai ketuk-di-mana-saja Mode Cerita (story.js)
+    $('.dctrl', el).onclick = e => {
+      const b = e.target.closest('.dbtn'); if (!b) return;
+      e.stopPropagation(); if (b.disabled) return;
+      const act = b.dataset.act;
+      Snd.sfx('select');
+      if (act === 'log') this.openLog();
+      else if (act === 'auto') this.toggleAuto();
+      else if (act === 'skip') this.skipAll();
+    };
+  }
+  recordLog(text) {
+    const name = this.ch.cfg.name, last = this.log[this.log.length - 1];
+    if (last && last.name === name && last.text === text) return;
+    this.log.push({ name, key: this.ch.key, dk: this.ch.cfg.dk, text });
+    if (this.log.length > 60) this.log.shift();
+  }
+  syncSkip() {
+    const sb = $('[data-act=skip]', this.el);
+    if (sb) sb.disabled = !this.q.length && !this.typing;
+  }
+  scheduleAuto(delay) {
+    clearTimeout(this._autoTo);
+    if (!this.auto || this.dead || this.typing || !this.q.length || $('#dlglog')) return;
+    const ms = delay ?? Math.max(1200, Math.min(3400, this.full.length * 36));
+    this._autoTo = setTimeout(() => {
+      if (!this.dead && this.auto && !this.typing && this.q.length && !$('#dlglog')) { Snd.sfx('select'); this.next() }
+    }, ms);
   }
   paint() {   // kotak dialog digambar apa adanya dari atlas
     const f = this.f, c = $('.box', this.el); if (!f || !c) return;
     c.width = f.w; c.height = f.h; c.getContext('2d').drawImage(this.at.img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
   }
-  say(lines, onDone) { this.q = lines.map(l => typeof l === 'string' ? [l] : l); this.onDone = onDone; this.next() }
+  say(lines, onDone) { clearTimeout(this._autoTo); this.q = lines.map(l => typeof l === 'string' ? [l] : l); this.onDone = onDone; const sb = $('[data-act=skip]', this.el); if (sb) sb.disabled = false; this.next() }
   line(t, e) { this.say([[t, e]]) }
   // Teks penuh ditaruh di span tersembunyi sejak awal -> tata letak tetap, kata tidak melompat saat diketik
   next() {
+    clearTimeout(this._autoTo);
     const [t0, e, who] = this.q.shift(), t = t0.replace(/(\w)-(\w)/g, '$1-\u2060$2'); let sw = false;
     if (this.cast && (who || this.base) !== this.ch.key) { this.speaker(who || this.base); sw = true }   // ganti pembicara: kotak dialog, warna, potret/sprite
     if (e) this.ch.setExpression(e); else if (sw || (this.cast && !this.shown)) this.ch.setExpression('neutral'); this.shown = true;
-    this.full = t; this.r.textContent = ''; this.hd.textContent = t; this.fit(); let i = 0; this.typing = true; this.nx.style.visibility = 'hidden'; clearInterval(this.iv);
-    this.iv = setInterval(() => { i++; this.r.textContent = t.slice(0, i); this.hd.textContent = t.slice(i); if (i % 3 === 1 && t[i - 1] !== ' ') Snd.tick(); if (i >= t.length) this.fin() }, 18);
+    this.full = t; this.recordLog(t0); this.r.textContent = ''; this.hd.textContent = t; this.fit(); let i = 0; this.typing = true; this.nx.style.visibility = 'hidden'; this.syncSkip(); clearInterval(this.iv);
+    const spdKey = (typeof Settings !== 'undefined' && Settings.data && Settings.data.textSpeed) || 'normal';
+    const ms = TEXT_SPEED[spdKey] ?? 18;
+    if (ms === 0) { this.fin(); return }
+    this.iv = setInterval(() => { i++; this.r.textContent = t.slice(0, i); this.hd.textContent = t.slice(i); if (i % 3 === 1 && t[i - 1] !== ' ') Snd.tick(); if (i >= t.length) this.fin() }, ms);
   }
   speaker(k) {
     this.ch = this.cast[k]; this.el.style.setProperty('--tc', this.ch.cfg.dk);
@@ -189,9 +229,66 @@ class Dialogue {
     this.onSpeaker && this.onSpeaker(k);
   }
   fit() { let s = parseFloat(getComputedStyle(this.tx).getPropertyValue('--fs')) || 24; this.tx.style.fontSize = s + 'px'; while (this.tx.scrollHeight > this.tx.clientHeight + 1 && s > 12) this.tx.style.fontSize = (--s) + 'px' }
-  fin() { clearInterval(this.iv); this.r.textContent = this.full; this.hd.textContent = ''; this.typing = false; this.nx.style.visibility = this.q.length ? 'visible' : 'hidden' }
-  advance() { if (this.typing) this.fin(); else if (this.q.length) { Snd.sfx('select'); this.next() } else if (this.onDone) { const f = this.onDone; this.onDone = null; f() } }
-  destroy() { this.dead = true; clearInterval(this.iv); removeEventListener('layoutchange', this.onLayout); if (Dialogue.cur === this) Dialogue.cur = null }
+  fin() {
+    clearInterval(this.iv); this.r.textContent = this.full; this.hd.textContent = ''; this.typing = false;
+    this.nx.style.visibility = this.q.length ? 'visible' : 'hidden';
+    this.syncSkip();
+    if (this.auto && this.q.length) this.scheduleAuto();
+  }
+  toggleAuto(force) {
+    this.auto = typeof force === 'boolean' ? force : !this.auto;
+    const ab = $('[data-act=auto]', this.el);
+    if (ab) { ab.classList.toggle('on', this.auto); ab.setAttribute('aria-pressed', String(this.auto)) }
+    clearTimeout(this._autoTo);
+    if (this.auto && !this.typing && this.q.length) this.scheduleAuto(600);
+  }
+  skipAll() {
+    this.toggleAuto(false); clearInterval(this.iv); clearTimeout(this._autoTo);
+    if (this.q.length > 0) {
+      const rest = this.q; this.q = [];
+      for (let idx = 0; idx < rest.length - 1; idx++) {
+        const [t0, , who] = rest[idx];
+        if (this.cast) this.speaker(who || this.base);
+        this.recordLog(t0);
+      }
+      const [t0, e, who] = rest[rest.length - 1];
+      if (this.cast) this.speaker(who || this.base);
+      this.ch.setExpression(e || 'neutral'); this.shown = true;
+      this.full = t0.replace(/(\w)-(\w)/g, '$1-\u2060$2');
+      this.recordLog(t0);
+      this.fit();
+      this.fin();
+    } else if (this.typing) {
+      this.fin();
+    }
+    if (this.onDone) { const f = this.onDone; this.onDone = null; f() }
+  }
+  openLog() {
+    const existing = $('#dlglog');
+    if (existing) {
+      existing.remove();
+      $('#panel')?._pause?.(false);
+      if (this.auto && !this.typing && this.q.length) this.scheduleAuto();
+      return;
+    }
+    clearTimeout(this._autoTo);
+    $('#panel')?._pause?.(true);
+    const st = $('#stage'); if (!st) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-bg'; wrap.id = 'dlglog';
+    wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Riwayat Dialog');
+    const items = this.log.length
+      ? this.log.map(it => `<div class="logitem"><span class="logwho" style="--dk:${it.dk}">${escHtml(it.name)}</span><div>${escHtml(it.text)}</div></div>`).join('')
+      : '<div class="logitem">Belum ada dialog.</div>';
+    wrap.innerHTML = `<div class="modal-card wide"><div class="modal-h"><b>RIWAYAT DIALOG</b><button type="button" class="btn sm" id="logx">✕ TUTUP</button></div><div class="loglist">${items}</div></div>`;
+    st.appendChild(wrap);
+    const list = $('.loglist', wrap); list.scrollTop = list.scrollHeight;
+    const close = () => { Snd.sfx('cancelMenu'); wrap.remove(); $('#panel')?._pause?.(false); if (this.auto && !this.typing && this.q.length) this.scheduleAuto() };
+    $('#logx', wrap).onclick = close;
+    wrap.onclick = e => { if (e.target === wrap) close() };
+  }
+  advance() { clearTimeout(this._autoTo); if (this.typing) this.fin(); else if (this.q.length) { Snd.sfx('select'); this.next() } else if (this.onDone) { const f = this.onDone; this.onDone = null; f() } }
+  destroy() { this.dead = true; clearInterval(this.iv); clearTimeout(this._autoTo); const lg = $('#dlglog'); if (lg) { lg.remove(); $('#panel')?._pause?.(false) } removeEventListener('layoutchange', this.onLayout); if (Dialogue.cur === this) Dialogue.cur = null }
 }
 
 /* Gerbang logika */
@@ -211,7 +308,7 @@ function gateSVG(g, a, b, o, sw, hint) {
   ys.forEach((y, i) => {
     const wire = sw ? wc(vs[i]) : INK;
     s += `<path d="M${sw ? 20 : -14} ${y}H58" stroke="${wire}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    if (sw) s += `<g class="sw" data-i="${i}" role="button" aria-label="Input ${'AB'[i]} = ${vs[i]}">${hint ? `<rect class="swhalo" x="-54" y="${y - 16}" width="85" height="32" rx="16" filter="url(#swg)"/>` : ''}<rect x="-52" y="${y - 18}" width="86" height="36" fill="transparent"/><circle cx="-40" cy="${y}" r="11" fill="${INK}"/><text x="-40" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><rect class="swp" x="-24" y="${y - 13}" width="52" height="26" rx="13" fill="${vs[i] ? 'var(--pink)' : 'var(--lo)'}" stroke="${INK}" stroke-width="2.5"/><circle cx="${vs[i] ? 15 : -11}" cy="${y}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${vs[i] ? 15 : -11}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text></g>`;
+    if (sw) s += `<g class="sw" data-i="${i}" tabindex="0" role="switch" aria-checked="${!!vs[i]}" aria-label="Input ${'AB'[i]} = ${vs[i]}">${hint ? `<rect class="swhalo" x="-54" y="${y - 16}" width="85" height="32" rx="16" filter="url(#swg)"/>` : ''}<rect x="-52" y="${y - 18}" width="86" height="36" fill="transparent"/><circle cx="-40" cy="${y}" r="11" fill="${INK}"/><text x="-40" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><rect class="swp" x="-24" y="${y - 13}" width="52" height="26" rx="13" fill="${vs[i] ? 'var(--pink)' : 'var(--lo)'}" stroke="${INK}" stroke-width="2.5"/><circle cx="${vs[i] ? 15 : -11}" cy="${y}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${vs[i] ? 15 : -11}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text></g>`;
     else if (known) s += `<rect x="-50" y="${y - 12}" width="50" height="24" rx="12" fill="${INK}"/><text x="-38" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${'AB'[i]}</text><circle cx="-14" cy="${y}" r="9" fill="#ffd54a" stroke="${INK}" stroke-width="1.5"/><text x="-14" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${INK}">${vs[i]}</text>`;
     else s += `<text x="-34" y="${y + 6}" font-size="16" font-weight="800" text-anchor="middle" fill="${INK}">${'AB'[i]}</text>`;
   });

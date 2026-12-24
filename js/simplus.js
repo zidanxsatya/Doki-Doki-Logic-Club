@@ -72,9 +72,21 @@ SC.simpick = () => {
   el.innerHTML = `<div class="bg" data-b="DDLCbg" style="background-image:url(assets/img/DDLCbg.webp)"></div><div class="top"><button class="btn sm" id="back">◀ MENU</button><b>SIMULASI</b></div>
   <div class="pick"><button class="pickc" data-go="simulasi"><svg class="pkic" viewBox="0 0 160 80" aria-hidden="true">${gGfx('AND', 14, 40, .9)}</svg><b>SIMULASI DASAR</b><em>BUKA</em></button>
   <button class="pickc" data-go="simplus">${plus}<b>SIMULASI+</b><em>BUKA</em></button></div>`;
-  $$('.pickc', el).forEach(b => b.onclick = () => { Snd.sfx('select'); go(b.dataset.go) });
+  const cards = $$('.pickc', el); let pi = -1;
+  const pickSel = (i, snd = true) => { if (i === pi) return; pi = i; cards.forEach((c, k) => c.classList.toggle('sel', k === i)); if (snd) Snd.sfx('scrollMenu') };
+  cards.forEach((b, i) => { b.onmouseenter = () => pickSel(i, false); b.onclick = () => { Snd.sfx('select'); go(b.dataset.go) } });
   const back = () => { Snd.sfx('cancelMenu'); go('menu') };
-  $('#back').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
+  $('#back').onclick = back;
+  document.onkeydown = e => {
+    if (e.key === 'Escape') back();
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pickSel(pi <= 0 ? 0 : pi - 1) }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pickSel(pi < 0 ? 1 : (pi + 1) % cards.length) }
+    else if ((e.key === 'Enter' || e.key === ' ') && pi >= 0) {
+      const ae = document.activeElement;
+      if (ae && ae.tagName === 'BUTTON' && ae !== cards[pi]) return;
+      e.preventDefault(); cards[pi].click();
+    }
+  };
   el.classList.add('on');
   scene = { cleanup() { el.innerHTML = ''; document.onkeydown = null } };
 };
@@ -86,20 +98,20 @@ const pillG = (v, x0, cy, k) => `<rect x="${x0}" y="${cy - 15}" width="56" heigh
 SC.simplus = () => {
   const el = $('#scene');
   const inCard = v => `<button class="xpi xin" data-g="in${v}" aria-label="Tambah input dengan nilai awal ${v}" title="Seret ke kanvas, atau ketuk untuk menambah"><svg viewBox="0 0 60 34" aria-hidden="true">${pillG(v, 2, 17, '+')}</svg><b>INPUT<span class="xv"> ${v}</span></b></button>`;
-  el.innerHTML = `<div class="bg" data-b="DDLCbg" style="background-image:url(assets/img/DDLCbg.webp)"></div><div class="top"><button class="btn sm" id="back">◀ <span class="lg">PILIH </span>MODE</button><b>SIMULASI+</b><button class="btn sm" id="xch">TANTANGAN</button></div>
+  el.innerHTML = `<div class="bg" data-b="DDLCbg" style="background-image:url(assets/img/DDLCbg.webp)"></div><div class="top"><button class="btn sm" id="back">◀ <span class="lg">PILIH </span>MODE</button><b>SIMULASI+</b><button class="btn sm" id="xch">TANTANGAN</button><button class="btn sm" id="xsave" title="Simpan/muat rangkaian lokal & preset Half Adder">SIMPAN<span class="lg"> / PRESET</span></button><button class="btn sm" id="xpng" title="Unduh gambar rangkaian sebagai PNG">⬇ PNG</button></div>
   <div class="xp">
     <div class="xpal" aria-label="Palet gerbang dan input">${GL.map(g => `<button class="xpi" data-g="${g}" aria-label="Tambah gerbang ${g}" title="Seret ke kanvas, atau ketuk untuk menambah"><svg viewBox="0 0 130 70" aria-hidden="true">${gGfx(g, 10, 36, .8)}</svg><b>${g}</b></button>`).join('')}${inCard(0)}${inCard(1)}</div>
     <div class="xcv"><svg class="xsvg" id="xsvg" role="application" aria-label="Kanvas rangkaian"></svg><p class="xempty">Seret kartu INPUT dan gerbang dari palet ke sini.<br>Lalu tarik kabel dari titik output input atau gerbang ke kaki input gerbang, dan dari output gerbang ke X.</p><div class="xgoal" hidden><span class="xgt"></span><button id="xgn" hidden>LANJUT ▶</button><button id="xhi" aria-expanded="false">HINT</button><button id="xgl">DAFTAR</button><button id="xgx">KELUAR</button></div><div class="xtip" hidden></div><div class="xhint" role="region" aria-label="Petunjuk tantangan" hidden><div class="xhh"><b class="xhk"></b><button id="xhm">LAGI ▶</button><button id="xhx" aria-label="Tutup petunjuk">✕</button></div><p class="xht" aria-live="polite"></p></div><div class="xlist" hidden></div><div class="xundo"><button class="btn sm" id="xun" aria-label="Urungkan (Ctrl+Z)" title="Urungkan (Ctrl+Z)" disabled><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4"/><path d="M3 8h8a5 5 0 010 10H8"/></svg></button><button class="btn sm xre" id="xre" aria-label="Ulangi (Ctrl+Y)" title="Ulangi (Ctrl+Y)" disabled><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4"/><path d="M3 8h8a5 5 0 010 10H8"/></svg></button></div><button class="btn sm xstb" id="xst" hidden>▶ LANGKAH</button><div class="xstp" hidden><p class="xstt" id="xstt" aria-live="polite"></p><div class="xsb"><button class="btn sm" id="xsp">◀</button><button class="btn sm" id="xsx">LANJUT ▶</button><button class="btn sm" id="xse">SELESAI</button></div></div><div class="xtoast" role="status" aria-live="polite"></div></div>
     <div class="xside">
-      <div class="xcard xio"><div class="xlab">INPUT<span class="xcnt" id="xcnt"></span></div><div class="xrow"><span class="xtgs" id="xtgs"></span><span class="xy" id="xy"></span></div></div>
-      <div class="xcard xttc"><div class="xlab">TABEL KEBENARAN X</div><div class="xtw"><table class="tt xtt" id="xtt"></table></div><p class="xmsg" id="xmsg"></p><p class="xex" id="xex" hidden></p></div>
+      <div class="xcard xio"><div class="xlab"><span>INPUT <span class="xcnt" id="xcnt"></span></span><button class="xmini" id="xout2" title="Aktifkan/matikan output kedua Y (Mode Bebas)">+ OUTPUT Y</button></div><div class="xrow"><span class="xtgs" id="xtgs"></span><span class="xy" id="xy"></span></div></div>
+      <div class="xcard xttc"><div class="xlab"><span id="xttl">TABEL KEBENARAN X</span><button class="xmini" id="xauto" title="Uji otomatis semua baris tabel kebenaran">▶ AUTO</button></div><div class="xtw"><table class="tt xtt" id="xtt"></table></div><p class="xmsg" id="xmsg"></p><p class="xex" id="xex" hidden></p></div>
       <div class="xcard xtools"><button class="btn sm" id="xdw" disabled>HAPUS KABEL</button><button class="btn sm" id="xdg" disabled>HAPUS GERBANG</button><button class="btn sm" id="xcl" disabled>KOSONGKAN</button></div>
     </div>
   </div>`;
   const svg = $('#xsvg', el), cv = $('.xcv', el), pal = $('.xpal', el), toast = $('.xtoast', el), stg = $('#stage');
-  const MAXIN = 6, LET = 'ABCDEF';   // input bebas: A..F (maks. 6 -> tabel 64 baris)
-  const G = [], W = [], I = []; let tested = new Set(), req = [], wasB = false, lastNR = -1, hn = 0, stp = -1, nid = 0, wid = 0, iid = 0, sel = null, drag = null, flash = null, cw = 0, ch = 0, K = .8, tT = 0, fT = 0, tblK = '', ioK = '', curR = -1, chi = -1, solved = false; const done = new Set(store.get('tkm_ch', [])), nDone = () => CH.filter(c => done.has(c.id)).length   // tantangan selesai tersimpan (Peta Kemajuan membacanya);
-  const gate = id => G.find(n => n.id === id), inp = id => I.find(n => n.id === id), into = (id, pin) => W.find(w => w.to.t === 'g' && w.to.id === id && w.to.pin === pin), yw = () => W.find(w => w.to.t === 'y');
+  const MAXIN = 6, LET = 'ABCDEF', SLOTS_N = 4;   // input bebas: A..F (maks. 6 -> tabel 64 baris)
+  const G = [], W = [], I = []; let tested = new Set(), req = [], wasB = false, lastNR = -1, hn = 0, stp = -1, nid = 0, wid = 0, iid = 0, sel = null, drag = null, flash = null, cw = 0, ch = 0, K = .8, tT = 0, fT = 0, tblK = '', ioK = '', curR = -1, chi = -1, solved = false, out2 = false, sweepIv = 0, sweepRow = 0, slotModal = null; const done = new Set(store.get('tkm_ch', [])), nDone = () => CH.filter(c => done.has(c.id)).length   // tantangan selesai tersimpan (Peta Kemajuan membacanya);
+  const gate = id => G.find(n => n.id === id), inp = id => I.find(n => n.id === id), into = (id, pin) => W.find(w => w.to.t === 'g' && w.to.id === id && w.to.pin === pin), yw = () => W.find(w => w.to.t === 'y'), y2w = () => W.find(w => w.to.t === 'y2');
   const SI = () => I.slice().sort((a, b) => a.name < b.name ? -1 : 1), curV = () => { const o = {}; I.forEach(n => o[n.id] = n.v); return o };   // urutan kolom tabel = urutan nama (A paling kiri / bit tertinggi)
 
   /* evaluasi: null = belum diketahui (kaki kosong merambat; tidak pernah dianggap 0). vals = {idInput: 0/1} */
@@ -109,20 +121,22 @@ SC.simplus = () => {
     return { v, gv };
   };
   const yVal = vals => { const w = yw(); return w ? evalAt(vals).v(w.from) : null };
+  const y2Val = vals => { const w = y2w(); return w ? evalAt(vals).v(w.from) : null };
 
   /* posisi */
-  const term = () => ({ Y: { x: cw - 78, y: ch / 2 } });
+  const term = () => out2 && chi < 0 ? { Y: { x: cw - 78, y: ch * .34 }, Y2: { x: cw - 78, y: ch * .66 } } : { Y: { x: cw - 78, y: ch / 2 } };
   const gp = n => { const o = gGeo(n.type), w = (o.xo - o.xi) * K, tx = n.x - w / 2; return { o, w, tx, ins: o.ys.map(y => ({ x: tx, y: n.y + (y - 50) * K })), out: { x: tx + w, y: n.y } } };
   const mob = () => document.body.classList.contains('m');
   const clampG = n => { const hw = gp(n).w / 2; n.x = Math.max(112 + hw, Math.min(cw - 104 - hw, n.x)); n.y = Math.max(chi >= 0 ? (mob() ? 88 : 102) : 58, Math.min(ch - 40, n.y)) };
   const clampI = n => { n.x = Math.max(84, Math.min(Math.max(84, cw - 190), n.x)); n.y = Math.max(chi >= 0 ? (mob() ? 58 : 70) : 30, Math.min(ch - 40, n.y)) };
   const pinMap = () => {
     const t = term(), m = { Y: { kind: 'dst', ...t.Y, d: { t: 'y' } } };
+    if (t.Y2) m.Y2 = { kind: 'dst', ...t.Y2, d: { t: 'y2' } };
     I.forEach(n => m[n.name] = { kind: 'src', x: n.x, y: n.y, d: { t: 'in', id: n.id } });
     G.forEach(n => { const p = gp(n); m[`g${n.id}o`] = { kind: 'src', ...p.out, d: { t: 'g', id: n.id } }; p.ins.forEach((q, i) => m[`g${n.id}i${i}`] = { kind: 'dst', ...q, d: { t: 'g', id: n.id, pin: i } }) });
     Object.keys(m).forEach(k => m[k].key = k); return m;
   };
-  const keyOf = d => d.t === 'in' ? inp(d.id).name : d.t === 'y' ? 'Y' : d.pin === undefined ? `g${d.id}o` : `g${d.id}i${d.pin}`;
+  const keyOf = d => d.t === 'in' ? inp(d.id).name : d.t === 'y' ? 'Y' : d.t === 'y2' ? 'Y2' : d.pin === undefined ? `g${d.id}o` : `g${d.id}i${d.pin}`;
   const nearest = (pm, p, r, skip) => { let best = null, bd = r; for (const k in pm) { if (k === skip) continue; const d = Math.hypot(pm[k].x - p.x, pm[k].y - p.y); if (d < bd) { bd = d; best = k } } return best };
   const pt = e => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return { x: q.x, y: q.y } };
 
@@ -156,15 +170,48 @@ SC.simplus = () => {
     say(`Input ${n.name} ditambahkan. Tabel kebenaran sekarang ${1 << I.length} baris.`, 'info'); render();
   };
   const put = (type, x, y) => type[0] === 'i' ? placeIn(+type[2], x + 42, y) : place(type, x, y);   // kartu input: titik jatuh = tengah saklar
+  const stopSweep = (quiet = false) => {
+    if (!sweepIv) return;
+    clearInterval(sweepIv); sweepIv = 0;
+    const ab = $('#xauto', el);
+    if (ab) { ab.textContent = '▶ AUTO'; ab.classList.remove('on'); ab.setAttribute('aria-pressed', 'false') }
+    if (!quiet) say('Uji otomatis dihentikan.', 'info');
+  };
+  const startSweep = () => {
+    if (chi >= 0) return;
+    if (!I.length) { Sfx('bad'); return say('Tambahkan minimal 1 input dulu untuk uji otomatis.', 'bad') }
+    stopSweep(true); sweepRow = 0;
+    const step = () => {
+      const curIn = SI(), cn = curIn.length;
+      if (!cn || chi >= 0) { stopSweep(true); return }
+      const cr = sweepRow % (1 << cn);
+      curIn.forEach((x, i) => { x.v = (cr >> (cn - 1 - i)) & 1 });
+      Sfx('tick'); render();
+      sweepRow = (cr + 1) % (1 << cn);
+    };
+    step(); sweepIv = setInterval(step, 800);
+    const ab = $('#xauto', el);
+    if (ab) { ab.textContent = '■ STOP'; ab.classList.add('on'); ab.setAttribute('aria-pressed', 'true') }
+    say('Uji otomatis berjalan tiap 0,8 detik. Klik STOP atau ubah input untuk berhenti.', 'info');
+  };
+  const setOut2 = on => {
+    if (chi >= 0) return;
+    out2 = !!on;
+    if (!out2) for (let i = W.length - 1; i >= 0; i--) if (W[i].to.t === 'y2') W.splice(i, 1);
+    Sfx('tick');
+    say(out2 ? 'Output kedua (Y) aktif! Cocok untuk rangkaian seperti Half Adder.' : 'Kembali ke 1 output (X).', 'info');
+    render();
+  };
   const delSel = () => {
     if (!sel) return;
+    stopSweep(true);
     if (sel.k === 'i' && inp(sel.id).lock) { Sfx('bad'); return say('Input tantangan tidak bisa dihapus.', 'bad') }
     Sfx(sel.k === 'w' ? 'unplug' : 'del');
     if (sel.k === 'w') W.splice(W.findIndex(w => w.id === sel.id), 1);
     else { const id = sel.id, t = sel.k === 'i' ? 'in' : 'g'; for (let i = W.length - 1; i >= 0; i--) if ((W[i].from.t === t && W[i].from.id === id) || (t === 'g' && W[i].to.t === 'g' && W[i].to.id === id)) W.splice(i, 1); if (t === 'in') I.splice(I.findIndex(n => n.id === id), 1); else G.splice(G.findIndex(n => n.id === id), 1) }   // kabel yang menempel ikut dihapus
     sel = null; render();
   };
-  const toggleIn = id => { const n = inp(id); if (!n) return; hideTip(); n.v ^= 1; Sfx(n.v ? 'on' : 'off'); render() };
+  const toggleIn = id => { stopSweep(true); const n = inp(id); if (!n) return; hideTip(); n.v ^= 1; Sfx(n.v ? 'on' : 'off'); render() };
 
   const allowed = t => chi < 0 || (t[0] !== 'i' && (!CH[chi].ok || CH[chi].ok.includes(t)));
   const deny = t => { Sfx('bad'); say(t[0] === 'i' ? 'Input tantangan sudah disediakan. Pakai A, B, ... yang ada di kanvas.' : `Tantangan ini hanya boleh memakai: ${CH[chi].ok.join(', ')}.`, 'bad') };
@@ -185,6 +232,7 @@ SC.simplus = () => {
     const cur = $('.xli.cur', list) || $('.xli.nxt', list); cur && requestAnimationFrame(() => cur.scrollIntoView({ block: 'nearest' }));
   };
   const startCh = i => {
+    stopSweep(true); out2 = false;
     const had = G.length + I.length > 0, c = CH[i]; chi = i; solved = false; tested.clear(); req = []; wasB = false; resetHint(); G.length = 0; W.length = 0; I.length = 0; iid = 0; sel = null; list.hidden = true; hideTip();
     const top = (mob() ? 58 : 70), yIn = j => c.n >= 4 ? top + j * (ch - 40 - top) / (c.n - 1) : ch * (j + 1) / (c.n + 1);   // 4+ input: rata di seluruh tinggi kanvas
     for (let j = 0; j < c.n; j++) { const n = { id: ++iid, name: LET[j], v: 0, lock: true, x: 84, y: yIn(j) }; clampI(n); I.push(n) }   // tantangan: input A, B, ... disediakan dan terkunci
@@ -208,7 +256,7 @@ SC.simplus = () => {
 
   /* tooltip nilai: kursor di atas kabel/kaki (mouse), atau ketuk (layar sentuh) */
   const tip = $('.xtip', el); let tipT = 0;
-  const nm = d => d.t === 'in' ? `Input ${inp(d.id).name}` : d.t === 'y' ? 'X' : d.pin === undefined ? `Output ${gate(d.id).type}` : `Kaki ${d.pin + 1} ${gate(d.id).type}`;
+  const nm = d => d.t === 'in' ? `Input ${inp(d.id).name}` : d.t === 'y' ? 'X' : d.t === 'y2' ? 'Y' : d.pin === undefined ? `Output ${gate(d.id).type}` : `Kaki ${d.pin + 1} ${gate(d.id).type}`;
   const vw = v => v == null ? 'belum diketahui' : v ? '1 (menyala)' : '0 (mati)';
   const hideTip = () => { clearTimeout(tipT); tip.hidden = true };
   const showTip = (p, txt, hold) => { clearTimeout(tipT); tip.textContent = txt; tip.hidden = false; const half = Math.min(130, cw / 2 - 6); tip.style.left = Math.max(half, Math.min(cw - half, p.x)) + 'px'; tip.style.top = Math.max(4, p.y - 42) + 'px'; if (hold) tipT = setTimeout(hideTip, hold) };
@@ -233,8 +281,8 @@ SC.simplus = () => {
     $('#xstt', el).textContent = t; $('#xsp', el).disabled = stp === 0; $('#xsx', el).disabled = stp >= N;
   };
   /* undo/redo: potret struktur (gerbang, kabel, input) dicatat otomatis setelah perubahan berhenti 0,4 s (satu seretan = satu entri). Nilai saklar tidak dicatat. Mati selama Mode Tantangan. */
-  const snap = () => ({ G: G.map(g => ({ ...g })), W: JSON.parse(JSON.stringify(W)), I: I.map(n => ({ ...n })), nid, wid, iid });
-  const skey = () => JSON.stringify([G.map(g => [g.id, g.type, Math.round(g.x), Math.round(g.y)]), W.map(w => [w.id, w.from, w.to]), I.map(n => [n.id, n.name, Math.round(n.x), Math.round(n.y)])]);
+  const snap = () => ({ G: G.map(g => ({ ...g })), W: JSON.parse(JSON.stringify(W)), I: I.map(n => ({ ...n })), out2, nid, wid, iid });
+  const skey = () => JSON.stringify([G.map(g => [g.id, g.type, Math.round(g.x), Math.round(g.y)]), W.map(w => [w.id, w.from, w.to]), I.map(n => [n.id, n.name, Math.round(n.x), Math.round(n.y)]), out2 ? 1 : 0]);
   const btns = () => { $('.xundo', el).hidden = chi >= 0; $('#xun', el).disabled = !hist.length; $('#xre', el).disabled = !fut.length };
   const hist = [], fut = []; let base = snap(), baseKey = skey(), cT = 0;
   const commit = () => {
@@ -244,19 +292,22 @@ SC.simplus = () => {
     hist.push(base); if (hist.length > 60) hist.shift(); fut.length = 0; base = snap(); baseKey = k; btns();
   };
   const restore = s => {
+    stopSweep(true);
     const cur = new Map(I.map(n => [n.id, n.v]));
     G.length = W.length = I.length = 0; G.push(...s.G.map(g => ({ ...g }))); W.push(...JSON.parse(JSON.stringify(s.W))); I.push(...s.I.map(n => ({ ...n, v: cur.has(n.id) ? cur.get(n.id) : n.v })));
+    out2 = !!s.out2;
     nid = Math.max(nid, s.nid); wid = Math.max(wid, s.wid); iid = Math.max(iid, s.iid); sel = null; stp = -1; hideTip(); base = snap(); baseKey = skey(); render();
   };
-  const undo = () => { clearTimeout(cT); commit(); if (chi >= 0 || !hist.length) return; fut.push(base); Sfx('tick'); restore(hist.pop()) };
-  const redo = () => { clearTimeout(cT); commit(); if (chi >= 0 || !fut.length) return; hist.push(base); Sfx('tick'); restore(fut.pop()) };
+  const undo = () => { stopSweep(true); clearTimeout(cT); commit(); if (chi >= 0 || !hist.length) return; fut.push(base); Sfx('tick'); restore(hist.pop()) };
+  const redo = () => { stopSweep(true); clearTimeout(cT); commit(); if (chi >= 0 || !fut.length) return; hist.push(base); Sfx('tick'); restore(fut.pop()) };
   const render = () => {
     if (!cw) return;
     const pm = pinMap(), vals = curV(), ev = evalAt(vals), t = term(), ord = order(); let h = '';
     if (stp >= 0 && (!ord.length || yVal(vals) == null)) stp = -1;
-    const vis = new Set(ord.slice(0, stp + 1)), cur = stp >= 0 && stp < ord.length ? ord[stp] : -1, wdim = w => stp >= 0 && ((w.from.t === 'g' && !vis.has(w.from.id)) || (w.to.t === 'g' ? !vis.has(w.to.id) : stp < ord.length)), gdim = n => stp >= 0 && !vis.has(n.id);
+    const vis = new Set(ord.slice(0, stp + 1)), cur = stp >= 0 && stp < ord.length ? ord[stp] : -1, wdim = w => stp >= 0 && ((w.from.t === 'g' && !vis.has(w.from.id)) || (w.to.t === 'g' ? !vis.has(w.to.id) : w.to.t === 'y2' || stp < ord.length)), gdim = n => stp >= 0 && !vis.has(n.id);
     W.forEach(w => {
-      const a = pm[keyOf(w.from)], b = pm[keyOf(w.to)], v = ev.v(w.from), d = wpath(a, b), on = sel && sel.k === 'w' && sel.id === w.id;
+      const a = pm[keyOf(w.from)], b = pm[keyOf(w.to)]; if (!a || !b) return;
+      const v = ev.v(w.from), d = wpath(a, b), on = sel && sel.k === 'w' && sel.id === w.id;
       h += `<g class="xw${wdim(w) ? ' xdim' : ''}" data-w="${w.id}">${on ? `<path d="${d}" stroke="var(--pink)" stroke-width="14" fill="none" stroke-linecap="round" opacity=".5"/>` : ''}<path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${v == null ? 'var(--lo4)' : sc(v)}" stroke-width="3.6" fill="none" stroke-linecap="round"${v == null ? ' stroke-dasharray="7 6"' : ''}/><path class="xwh" d="${d}" stroke="transparent" stroke-width="20" fill="none"/></g>`;
     });
     G.forEach(n => {
@@ -272,6 +323,12 @@ SC.simplus = () => {
     if (yv) h += `<circle cx="${lx}" cy="${ly}" r="40" fill="url(#xhalo)"/>`;
     h += `<path d="M${t.Y.x} ${ly}H${lx - 12}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${t.Y.x} ${ly}H${lx - 12}" stroke="${yl ? sc(yv) : 'var(--lo4)'}" stroke-width="3.6" stroke-linecap="round"/>`;
     h += `<circle cx="${lx}" cy="${ly}" r="19" fill="${yv ? 'var(--led2)' : yv === 0 ? 'var(--lo3)' : '#fff'}" stroke="${INK}" stroke-width="3.5"${yv == null ? ' stroke-dasharray="5 4"' : ''}/><text x="${lx}" y="${ly + 6}" font-size="17" font-weight="800" fill="${INK}" text-anchor="middle">X</text><text x="${lx}" y="${ly + 40}" font-size="13" font-weight="800" fill="${yv ? 'var(--lab)' : INK}" text-anchor="middle">${yl ? `X = ${vtxt(yv)}` : 'X kosong'}</text>`;
+    if (t.Y2) {
+      const y2v = y2Val(vals), y2l = y2w(), lx2 = t.Y2.x + 38, ly2 = t.Y2.y;
+      if (y2v) h += `<circle cx="${lx2}" cy="${ly2}" r="40" fill="url(#xhalo)"/>`;
+      h += `<path d="M${t.Y2.x} ${ly2}H${lx2 - 12}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${t.Y2.x} ${ly2}H${lx2 - 12}" stroke="${y2l ? sc(y2v) : 'var(--lo4)'}" stroke-width="3.6" stroke-linecap="round"/>`;
+      h += `<circle cx="${lx2}" cy="${ly2}" r="19" fill="${y2v ? 'var(--led2)' : y2v === 0 ? 'var(--lo3)' : '#fff'}" stroke="${INK}" stroke-width="3.5"${y2v == null ? ' stroke-dasharray="5 4"' : ''}/><text x="${lx2}" y="${ly2 + 6}" font-size="17" font-weight="800" fill="${INK}" text-anchor="middle">Y</text><text x="${lx2}" y="${ly2 + 40}" font-size="13" font-weight="800" fill="${y2v ? 'var(--lab)' : INK}" text-anchor="middle">${y2l ? `Y = ${vtxt(y2v)}` : 'Y kosong'}</text>`;
+    }
     // pin
     const cand = drag && drag.k === 'wire' ? nearest(pm, drag.p, 24, drag.from.key) : null;
     for (const k in pm) {
@@ -297,21 +354,28 @@ SC.simplus = () => {
   const tfade = () => { const w = $('.xtw', el); if (w) w.classList.toggle('more', w.scrollTop + w.clientHeight < w.scrollHeight - 2) };
   $('.xtw', el).addEventListener('scroll', tfade, { passive: true }); new ResizeObserver(tfade).observe($('.xtw', el));
   const sync = yv => {
-    const SIn = SI(), n = SIn.length, rows = 1 << n, bit = (r, i) => (r >> (n - 1 - i)) & 1, C = chi >= 0 ? CH[chi] : null;   // baris r: input pertama (A) = bit tertinggi
+    const SIn = SI(), n = SIn.length, rows = 1 << n, bit = (r, i) => (r >> (n - 1 - i)) & 1, C = chi >= 0 ? CH[chi] : null, has2 = out2 && chi < 0, y2v = has2 ? y2Val(curV()) : null;   // baris r: input pertama (A) = bit tertinggi
     $('.xp', el).classList.toggle('n3', n >= 3);
+    $('#xsave', el).hidden = chi >= 0;
+    const o2b = $('#xout2', el); o2b.hidden = chi >= 0; o2b.classList.toggle('on', has2); o2b.textContent = has2 ? '✓ 2 OUT (X,Y)' : '+ OUTPUT Y';
+    const ab = $('#xauto', el); ab.hidden = chi >= 0; ab.disabled = !n;
+    $('#xttl', el).textContent = has2 ? 'TABEL KEBENARAN X & Y' : 'TABEL KEBENARAN X';
     const ik = SIn.map(x => x.id).join(',');
     if (ioK !== ik) { ioK = ik; $('#xtgs', el).innerHTML = n ? SIn.map(x => `<button class="xtg" data-id="${x.id}" aria-pressed="false"></button>`).join('') : '<span class="xnone">Belum ada input</span>' }
     $$('.xtg', el).forEach(b => { const x = inp(+b.dataset.id); b.textContent = `${x.name} = ${x.v}`; b.setAttribute('aria-pressed', x.v); b.classList.toggle('on', !!x.v) });
     $('#xcnt', el).textContent = `${n} / ${MAXIN}`;
-    const xy = $('#xy', el); xy.textContent = `X = ${vtxt(yv)}`; xy.className = 'xy' + (yv ? ' on' : yv == null ? ' na' : '');
-    const tk = SIn.map(x => x.name).join('') + (C ? '|c' : ''), tt = $('#xtt', el);
+    const xy = $('#xy', el);
+    if (has2) { xy.textContent = `X = ${vtxt(yv)} · Y = ${vtxt(y2v)}`; xy.className = 'xy' + (yv || y2v ? ' on' : yv == null && y2v == null ? ' na' : '') }
+    else { xy.textContent = `X = ${vtxt(yv)}`; xy.className = 'xy' + (yv ? ' on' : yv == null ? ' na' : '') }
+    const tk = SIn.map(x => x.name).join('') + (C ? '|c' : has2 ? '|2' : ''), tt = $('#xtt', el);
     tt.hidden = !n;
-    if (tblK !== tk) { tblK = tk; curR = -1; tt.innerHTML = `<tr>${SIn.map(x => `<th>${x.name}</th>`).join('')}<th>X</th>${C ? '<th class="xth">TARGET</th>' : ''}</tr>` + Array.from({ length: rows }, (_, r) => `<tr data-r="${r}">${SIn.map((_, i) => `<td>${bit(r, i)}</td>`).join('')}<td class="xyc"></td>${C ? '<td class="xtgt"></td>' : ''}</tr>`).join('') }
+    if (tblK !== tk) { tblK = tk; curR = -1; tt.innerHTML = `<tr>${SIn.map(x => `<th>${x.name}</th>`).join('')}<th>X</th>${has2 ? '<th>Y</th>' : ''}${C ? '<th class="xth">TARGET</th>' : ''}</tr>` + Array.from({ length: rows }, (_, r) => `<tr data-r="${r}">${SIn.map((_, i) => `<td>${bit(r, i)}</td>`).join('')}<td class="xyc"></td>${has2 ? '<td class="xy2c"></td>' : ''}${C ? '<td class="xtgt"></td>' : ''}</tr>`).join('') }
     const cur = SIn.reduce((a, x) => a * 2 + x.v, 0); let okN = 0, nul = 0;
     $$('#xtt tr[data-r]', el).forEach(tr => {
       const r = +tr.dataset.r, vals = {}; SIn.forEach((x, i) => { vals[x.id] = bit(r, i) });
       const y = yVal(vals), c = tr.querySelector('.xyc'), tg = C ? +C.y[r] : null;
       c.textContent = y == null ? '–' : y; c.classList.toggle('na', y == null); tr.classList.toggle('hl', r === cur);
+      if (has2) { const y2 = y2Val(vals), c2 = tr.querySelector('.xy2c'); if (c2) { c2.textContent = y2 == null ? '–' : y2; c2.classList.toggle('na', y2 == null) } }
       if (y == null) nul++; else if (C && y === tg) okN++;
       if (C) { tr.querySelector('.xtgt').textContent = tg; c.classList.toggle('ok', y != null && y === tg); c.classList.toggle('bad', y != null && y !== tg) }
     });
@@ -333,12 +397,26 @@ SC.simplus = () => {
     if (now && !solved) { solved = true; closeHint(); done.add(C.id); store.set('tkm_ch', [...done]); Ach.add('nh', ...hn ? [] : [C.id]); Sfx('win'); say(`Benar! Semua baris teruji. Tantangan selesai dengan ${G.length} gerbang.`, 'ok') } else if (!now) solved = false;
     if (built && !solved && nextR >= 0 && lastNR !== nextR) { lastNR = nextR; showRow(nextR) } else if (!built) lastNR = -1;
     const tc = req.length - left.length, nm1 = nextR >= 0 ? SIn.map((x, i) => `${x.name} = ${bit(nextR, i)}`).join(', ') : '';
+    const hasY2 = has2 ? y2w() : null;
     msg.textContent = C && built ? (now ? `✓ Selesai! Rangkaian benar dan ${req.length} baris target sudah kamu uji (${G.length} gerbang).` : `Rangkaian sudah benar. Sekarang uji (${tc} / ${req.length}): atur ${nm1}, lalu pastikan X = ${C.y[nextR]}.`)
       : C && has && !nul ? `Cocok ${okN} dari ${rows} baris. Baris merah belum sesuai target.`
-      : !n ? 'Belum ada input. Seret kartu INPUT 0 atau INPUT 1 dari palet ke kanvas.' : !G.length && !has ? 'Belum ada gerbang. Tambahkan gerbang lalu sambungkan ke X.' : !has ? 'Hasil belum tersedia: X belum tersambung ke output gerbang atau input.' : yv == null ? 'Hasil belum tersedia: rangkaian belum lengkap, masih ada kaki input gerbang yang kosong.' : `Saat ini ${SIn.map(x => `${x.name} = ${x.v}`).join(', ')}, maka X = ${yv}.`;
+      : !n ? 'Belum ada input. Seret kartu INPUT 0 atau INPUT 1 dari palet ke kanvas.' : !G.length && !has && !hasY2 ? 'Belum ada gerbang. Tambahkan gerbang lalu sambungkan ke X.' : !has && hasY2 && y2v != null ? `X belum tersambung, Y = ${y2v}.` : !has ? 'Hasil belum tersedia: X belum tersambung ke output gerbang atau input.' : has2 && hasY2 && yv != null && y2v != null ? `Saat ini ${SIn.map(x => `${x.name} = ${x.v}`).join(', ')}, maka X = ${yv}, Y = ${y2v}.` : yv == null ? 'Hasil belum tersedia: rangkaian belum lengkap, masih ada kaki input gerbang yang kosong.' : `Saat ini ${SIn.map(x => `${x.name} = ${x.v}`).join(', ')}, maka X = ${yv}.`;
     requestAnimationFrame(tfade);
-    const E = has ? expr(has.from) : null, ex = $('#xex', el); ex.hidden = !has; ex.classList.toggle('na', !E);
-    if (has) { if (E) { ex.innerHTML = `X = ${E.h}`; ex.setAttribute('aria-label', `X = ${E.t}`) } else { ex.textContent = 'X = … (rangkaian belum lengkap)'; ex.removeAttribute('aria-label') } }
+    const ex = $('#xex', el);
+    if (!has2) {
+      const E = has ? expr(has.from) : null; ex.hidden = !has; ex.classList.toggle('na', !E);
+      if (has) { if (E) { ex.innerHTML = `X = ${E.h}`; ex.setAttribute('aria-label', `X = ${E.t}`) } else { ex.textContent = 'X = … (rangkaian belum lengkap)'; ex.removeAttribute('aria-label') } }
+    } else {
+      const showEx = !!(has || hasY2); ex.hidden = !showEx;
+      if (showEx) {
+        const E1 = has ? expr(has.from) : null, E2 = hasY2 ? expr(hasY2.from) : null;
+        const lines = [], aria = [];
+        if (has) { lines.push(E1 ? `X = ${E1.h}` : 'X = … (belum lengkap)'); aria.push(E1 ? `X = ${E1.t}` : 'X belum lengkap') }
+        if (hasY2) { lines.push(E2 ? `Y = ${E2.h}` : 'Y = … (belum lengkap)'); aria.push(E2 ? `Y = ${E2.t}` : 'Y belum lengkap') }
+        ex.innerHTML = lines.join('<br>'); ex.setAttribute('aria-label', aria.join(', '));
+        ex.classList.toggle('na', (!!has && !E1) || (!!hasY2 && !E2));
+      }
+    }
     const gl = $('.xgoal', el); gl.hidden = !C; if (C) { $('.xgt', gl).innerHTML = `<b><span class="xgw">TANTANGAN </span>${chi + 1}/${CH.length}</b> ${C.t}${built && !solved ? ` <em class="xtq">UJI ${tc}/${req.length}</em>` : ''}`; gl.title = C.t; $('#xgn', el).hidden = !solved || chi >= CH.length - 1; hiBtn.hidden = solved }
     $$('.xpi', el).forEach(b => b.classList.toggle('dis', !allowed(b.dataset.g)));
     msg.classList.toggle('warn', yv == null && !!(G.length || has));
@@ -347,9 +425,143 @@ SC.simplus = () => {
     $('#xdw', el).disabled = !(sel && sel.k === 'w'); $('#xdg', el).disabled = !(sel && (sel.k === 'g' || (si && !inp(sel.id).lock))); $('#xdg', el).textContent = si ? 'HAPUS INPUT' : 'HAPUS GERBANG'; $('#xcl', el).disabled = !(G.length || W.length || (chi < 0 && I.length));
   };
 
+  /* simpan / muat slot lokal (tkm_sim_slots), preset Half Adder, dan ekspor PNG */
+  const readSlots = () => {
+    const a = store.get('tkm_sim_slots', null, v => Array.isArray(v));
+    return Array.from({ length: SLOTS_N }, (_, i) => (a && a[i] && Array.isArray(a[i].G) && Array.isArray(a[i].W) && Array.isArray(a[i].I)) ? a[i] : null);
+  };
+  const writeSlots = arr => store.set('tkm_sim_slots', arr);
+  const closeSlotModal = () => { if (slotModal) { slotModal.remove(); slotModal = null } };
+  const exportCircuitPng = () => {
+    if (!cw || !ch) return;
+    const cs = getComputedStyle(document.documentElement);
+    const resVars = s => s.replace(/var\((--[a-z0-9-]+)\)/gi, (_, k) => cs.getPropertyValue(k).trim() || '#222');
+    const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}" font-family="Nunito, Trebuchet MS, Segoe UI, sans-serif">${resVars(svg.innerHTML)}</svg>`;
+    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const W2 = Math.max(900, Math.round(cw) + 64), H2 = Math.round(ch) + 150;
+        const c = document.createElement('canvas'); c.width = W2; c.height = H2;
+        const ctx = c.getContext('2d');
+        const col = (k, f) => cs.getPropertyValue(k).trim() || f;
+        const ink = col('--ink', '#163a21'), pink = col('--pink', '#8cd465'), w2 = col('--w2', '#fffafd'), dot = col('--dot', '#cfeeba'), soft = col('--soft', '#e3f5d8');
+        ctx.fillStyle = w2; ctx.fillRect(0, 0, W2, H2);
+        ctx.fillStyle = dot;
+        for (let x = 22; x < W2; x += 22) for (let y = 76; y < H2 - 72; y += 22) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI * 2); ctx.fill() }
+        // header
+        ctx.fillStyle = ink; ctx.fillRect(0, 0, W2, 62);
+        ctx.fillStyle = pink; ctx.fillRect(0, 62, W2, 5);
+        ctx.fillStyle = '#fff'; ctx.font = '800 22px Anton, Impact, sans-serif'; ctx.textBaseline = 'middle';
+        ctx.fillText('SIMULASI+ · DOKI DOKI LOGIC CLUB', 26, 26);
+        const pname = typeof playerName === 'function' ? playerName() : '';
+        const sub = chi >= 0 ? `Tantangan ${chi + 1}: ${CH[chi].t}` : `Mode Bebas${pname ? ' · ' + pname : ''}`;
+        ctx.font = '700 13px Nunito, Segoe UI, sans-serif'; ctx.fillStyle = soft;
+        ctx.fillText(sub.slice(0, 96), 26, 48);
+        // diagram
+        const ox = Math.round((W2 - cw) / 2);
+        ctx.drawImage(img, ox, 74, cw, ch);
+        // footer
+        ctx.fillStyle = soft; ctx.fillRect(0, H2 - 66, W2, 66);
+        ctx.fillStyle = ink; ctx.fillRect(0, H2 - 66, W2, 3);
+        const has1 = yw(), has2w = out2 && chi < 0 ? y2w() : null;
+        const e1 = has1 ? expr(has1.from) : null, e2 = has2w ? expr(has2w.from) : null;
+        const fParts = [];
+        if (has1) fParts.push(e1 ? `X = ${e1.t}` : 'X = …');
+        if (has2w) fParts.push(e2 ? `Y = ${e2.t}` : 'Y = …');
+        const fTxt = fParts.length ? fParts.join('   |   ') : 'Rangkaian belum terhubung ke output';
+        ctx.fillStyle = ink; ctx.font = '800 17px Nunito, Segoe UI, sans-serif'; ctx.textBaseline = 'middle';
+        ctx.fillText(fTxt.slice(0, 88), 26, H2 - 42);
+        const SIn = SI(), inTxt = SIn.length ? `Input: ${SIn.map(x => `${x.name}=${x.v}`).join(', ')}  ·  ${G.length} gerbang` : `${G.length} gerbang`;
+        ctx.font = '700 13px Nunito, Segoe UI, sans-serif';
+        ctx.fillText(inTxt, 26, H2 - 19);
+        const dl = href => { const a = document.createElement('a'); a.href = href; a.download = 'DDLC-Logic-Club-Rangkaian.png'; a.click() };
+        if (c.toBlob) c.toBlob(b => { if (!b) return say('Gagal membuat gambar PNG.', 'bad'); const bu = URL.createObjectURL(b); dl(bu); setTimeout(() => URL.revokeObjectURL(bu), 2000); Sfx('tick'); say('Gambar rangkaian (PNG) berhasil diunduh!', 'ok') }, 'image/png');
+        else { dl(c.toDataURL('image/png')); Sfx('tick'); say('Gambar rangkaian (PNG) berhasil diunduh!', 'ok') }
+      } catch (err) { console.error(err); say('Gagal membuat gambar PNG.', 'bad') }
+      finally { URL.revokeObjectURL(url) }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); say('Gagal membuat gambar PNG.', 'bad') };
+    img.src = url;
+  };
+  const renderSlotModal = () => {
+    if (!slotModal) return;
+    const arr = readSlots();
+    const listEl = $('.xslots', slotModal);
+    if (!listEl) return;
+    listEl.innerHTML = arr.map((s, i) => {
+      const desc = s ? `${s.I.length} input · ${s.G.length} gerbang${s.out2 ? ' · 2 output' : ''} · ${new Date(s.ts || Date.now()).toLocaleDateString('id-ID')}` : 'Kosong';
+      return `<div class="xslot"><div class="xslot-info"><b>Slot ${i + 1}</b><span>${desc}</span></div><div class="xslot-act"><button class="btn sm" data-act="save" data-i="${i}">SIMPAN</button><button class="btn sm" data-act="load" data-i="${i}"${s ? '' : ' disabled'}>MUAT</button><button class="btn sm" data-act="del" data-i="${i}"${s ? '' : ' disabled'}>HAPUS</button></div></div>`;
+    }).join('');
+    $$('[data-act]', listEl).forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, act = b.dataset.act;
+      if (act === 'save') saveSlot(i);
+      else if (act === 'load') loadSlot(i);
+      else if (act === 'del') deleteSlot(i);
+    });
+  };
+  const saveSlot = idx => {
+    if (!G.length && !I.length) { Sfx('bad'); return say('Kanvas masih kosong. Rakit rangkaian dulu sebelum menyimpan.', 'bad') }
+    const arr = readSlots();
+    arr[idx] = { G: G.map(g => ({ ...g })), W: JSON.parse(JSON.stringify(W)), I: I.map(n => ({ ...n, lock: false })), out2: !!out2, nid, wid, iid, ts: Date.now() };
+    writeSlots(arr); Sfx('plug'); say(`Rangkaian disimpan ke Slot ${idx + 1}.`, 'ok'); renderSlotModal();
+  };
+  const loadSlot = idx => {
+    const s = readSlots()[idx]; if (!s) return;
+    stopSweep(true); clearTimeout(cT); commit(); hist.push(base); if (hist.length > 60) hist.shift(); fut.length = 0;
+    G.length = W.length = I.length = 0;
+    G.push(...s.G.map(g => ({ ...g })));
+    W.push(...JSON.parse(JSON.stringify(s.W)));
+    I.push(...s.I.map(n => ({ ...n, lock: false })));
+    out2 = !!s.out2;
+    nid = Math.max(nid, s.nid || 0, ...G.map(g => g.id));
+    wid = Math.max(wid, s.wid || 0, ...W.map(w => w.id));
+    iid = Math.max(iid, s.iid || 0, ...I.map(n => n.id));
+    G.forEach(clampG); I.forEach(clampI);
+    sel = null; stp = -1; hideTip(); base = snap(); baseKey = skey();
+    closeSlotModal(); Sfx('place'); say(`Slot ${idx + 1} dimuat (${I.length} input, ${G.length} gerbang).`, 'ok'); render();
+  };
+  const deleteSlot = idx => {
+    const arr = readSlots(); arr[idx] = null; writeSlots(arr);
+    Sfx('del'); say(`Slot ${idx + 1} dihapus.`, 'info'); renderSlotModal();
+  };
+  const loadHalfAdder = () => {
+    stopSweep(true); clearTimeout(cT); commit(); hist.push(base); if (hist.length > 60) hist.shift(); fut.length = 0;
+    G.length = W.length = I.length = 0; out2 = true;
+    const aId = ++iid, bId = ++iid, xId = ++nid, cId = ++nid;
+    const y1 = Math.max(70, ch * .34), y2 = Math.min(ch - 50, ch * .66), gx = Math.max(240, Math.min(cw - 220, cw * .5));
+    I.push({ id: aId, name: 'A', v: 0, x: 96, y: y1 }, { id: bId, name: 'B', v: 0, x: 96, y: y2 });
+    G.push({ id: xId, type: 'XOR', x: gx, y: y1 }, { id: cId, type: 'AND', x: gx, y: y2 });
+    W.push(
+      { id: ++wid, from: { t: 'in', id: aId }, to: { t: 'g', id: xId, pin: 0 } },
+      { id: ++wid, from: { t: 'in', id: bId }, to: { t: 'g', id: xId, pin: 1 } },
+      { id: ++wid, from: { t: 'g', id: xId }, to: { t: 'y' } },
+      { id: ++wid, from: { t: 'in', id: aId }, to: { t: 'g', id: cId, pin: 0 } },
+      { id: ++wid, from: { t: 'in', id: bId }, to: { t: 'g', id: cId, pin: 1 } },
+      { id: ++wid, from: { t: 'g', id: cId }, to: { t: 'y2' } }
+    );
+    G.forEach(clampG); I.forEach(clampI);
+    sel = null; stp = -1; hideTip(); base = snap(); baseKey = skey();
+    closeSlotModal(); Sfx('place'); say('Preset Half Adder dimuat! X = Sum (A⊕B), Y = Carry (A·B).', 'ok'); render();
+  };
+  const openSlotModal = () => {
+    if (chi >= 0) return;
+    closeSlotModal();
+    const bg = document.createElement('div');
+    bg.id = 'xslotmodal'; bg.className = 'modal-bg';
+    bg.innerHTML = `<div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Simpan, muat, dan preset rangkaian"><div class="modal-h"><b>SIMPAN, MUAT & PRESET</b><button class="btn sm" id="xsclose" aria-label="Tutup">✕</button></div><div class="xsbody"><div class="xspreset"><div class="xspreset-info"><b>Half Adder (2 Output: Sum & Carry)</b><span>X = A⊕B (Sum), Y = A·B (Carry) · otomatis aktifkan 2 output</span></div><button class="btn sm" id="xsha">MUAT PRESET</button></div><div class="xslots"></div></div><div class="modal-f"><button class="btn sm" id="xspng">⬇ UNDUH GAMBAR PNG</button><button class="btn sm" id="xsok">TUTUP</button></div></div>`;
+    el.appendChild(bg); slotModal = bg;
+    bg.onclick = e => { if (e.target === bg) { Sfx('tick'); closeSlotModal() } };
+    $('#xsclose', bg).onclick = $('#xsok', bg).onclick = () => { Sfx('tick'); closeSlotModal() };
+    $('#xsha', bg).onclick = loadHalfAdder;
+    $('#xspng', bg).onclick = exportCircuitPng;
+    renderSlotModal();
+  };
+
   /* pointer: kanvas (pindah gerbang/input, tarik kabel, pilih) */
   svg.addEventListener('pointerdown', e => {
-    if (e.button > 0) return; const p = pt(e), pm = pinMap(), k = nearest(pm, p, 18), tg = e.target.closest('[data-t]'), gg = e.target.closest('[data-g]'), ww = e.target.closest('[data-w]');
+    if (e.button > 0) return; stopSweep(true); const p = pt(e), pm = pinMap(), k = nearest(pm, p, 18), tg = e.target.closest('[data-t]'), gg = e.target.closest('[data-g]'), ww = e.target.closest('[data-w]');
     svg.setPointerCapture(e.pointerId); drag = null; hideTip();
     if (k) { drag = { k: 'wire', from: pm[k], p, id: e.pointerId, moved: false }; sel = null }
     else if (tg) { const n = inp(+tg.dataset.t); drag = { k: 'inp', n, dx: n.x - p.x, dy: n.y - p.y, x0: p.x, y0: p.y, moved: false, id: e.pointerId }; sel = { k: 'i', id: n.id } }
@@ -379,7 +591,7 @@ SC.simplus = () => {
   let pd = null;
   const ghost = type => { const g = document.createElement('div'); g.className = 'xghost' + (type[0] === 'i' ? ' xi' : ''); g.innerHTML = type[0] === 'i' ? `<svg viewBox="0 0 60 34">${pillG(+type[2], 2, 17, '+')}</svg>` : `<svg viewBox="0 0 130 70">${gGfx(type, 10, 36, .8)}</svg>`; stg.appendChild(g); return g };
   const moveGhost = (g, e) => { const q = Layout.pt(e.clientX, e.clientY); g.style.left = q.x + 'px'; g.style.top = q.y + 'px' };
-  pal.addEventListener('pointerdown', e => { const b = e.target.closest('.xpi'); if (!b || e.button > 0) return; if (!allowed(b.dataset.g)) return deny(b.dataset.g); pd = { type: b.dataset.g, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, gh: null }; pal.setPointerCapture(e.pointerId) });
+  pal.addEventListener('pointerdown', e => { const b = e.target.closest('.xpi'); if (!b || e.button > 0) return; stopSweep(true); if (!allowed(b.dataset.g)) return deny(b.dataset.g); pd = { type: b.dataset.g, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, gh: null }; pal.setPointerCapture(e.pointerId) });
   pal.addEventListener('pointermove', e => { if (!pd || e.pointerId !== pd.id) return; if (!pd.moved && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) > 6) { pd.moved = true; pd.gh = ghost(pd.type) } if (pd.gh) moveGhost(pd.gh, e) });
   const palEnd = (e, ok) => {
     if (!pd || e.pointerId !== pd.id) return; const d = pd; pd = null; d.gh && d.gh.remove(); if (!ok) return;
@@ -388,23 +600,34 @@ SC.simplus = () => {
     if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { const q = pt(e); put(d.type, q.x, q.y) } else say('Lepaskan di atas kanvas.', 'info');
   };
   pal.addEventListener('pointerup', e => palEnd(e, true)); pal.addEventListener('pointercancel', e => palEnd(e, false));
-  pal.addEventListener('click', e => { const b = e.target.closest('.xpi'); if (b && e.detail === 0) { const t = b.dataset.g, s = t[0] === 'i' ? inSpot() : freeSpot(); t[0] === 'i' ? placeIn(+t[2], s.x, s.y) : place(t, s.x, s.y) } });   // aktivasi lewat keyboard
+  pal.addEventListener('click', e => { const b = e.target.closest('.xpi'); if (b && e.detail === 0) { stopSweep(true); const t = b.dataset.g, s = t[0] === 'i' ? inSpot() : freeSpot(); t[0] === 'i' ? placeIn(+t[2], s.x, s.y) : place(t, s.x, s.y) } });   // aktivasi lewat keyboard
 
   /* tombol */
   $('#xtgs', el).onclick = e => { const b = e.target.closest('.xtg'); if (b) toggleIn(+b.dataset.id) };
+  $('#xout2', el).onclick = () => setOut2(!out2);
+  $('#xauto', el).onclick = () => { if (sweepIv) stopSweep(false); else startSweep() };
+  $('#xsave', el).onclick = () => { Sfx('tick'); openSlotModal() };
+  $('#xpng', el).onclick = () => exportCircuitPng();
   $('#xdw').onclick = delSel; $('#xdg').onclick = delSel;
   $('#xst').onclick = () => { stp = 0; Sfx('tick'); render() }; $('#xsp').onclick = () => { stp = Math.max(0, stp - 1); Sfx('tick'); render() }; $('#xsx').onclick = () => { stp++; Sfx('tick'); render() }; $('#xse').onclick = () => { stp = -1; Sfx('tick'); render() };
   $('#xun').onclick = undo; $('#xre').onclick = redo;
-  $('#xcl').onclick = () => { G.length = 0; W.length = 0; if (chi < 0) I.length = 0; sel = null; Sfx('del'); say('Rangkaian dikosongkan.', 'info'); render() };
+  $('#xcl').onclick = () => { stopSweep(true); G.length = 0; W.length = 0; if (chi < 0) I.length = 0; sel = null; Sfx('del'); say('Rangkaian dikosongkan.', 'info'); render() };
   $('#xch').onclick = () => { if (list.hidden) openList(); else list.hidden = true };
   $('.xht', hintBox).addEventListener('scroll', hfade, { passive: true }); new ResizeObserver(hfade).observe(hintBox);
   $('#xgl').onclick = openList; hiBtn.onclick = () => { if (chi < 0) return; Sfx('tick'); if (!hintBox.hidden) closeHint(); else showHint(Math.max(hn, 1)) }; $('#xhm').onclick = () => { Sfx('tick'); showHint(hn + 1) }; $('#xhx').onclick = () => { Sfx('tick'); closeHint() }; $('#xgx').onclick = exitCh; $('#xgn').onclick = () => startCh(chi + 1);
   const back = () => { Sfx('tick'); go('simpick') };
   $('#back').onclick = back;
-  document.onkeydown = e => { const z = (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase(); if (z === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() } else if (z === 'y') { e.preventDefault(); redo() } else if (e.key === 'Escape') { if (!list.hidden) list.hidden = true; else back() } else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); delSel() } };
+  document.onkeydown = e => {
+    if (slotModal) { if (e.key === 'Escape') { e.preventDefault(); Sfx('tick'); closeSlotModal() } return }
+    const z = (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase();
+    if (z === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
+    else if (z === 'y') { e.preventDefault(); redo() }
+    else if (e.key === 'Escape') { if (!list.hidden) list.hidden = true; else back() }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); delSel() }
+  };
 
   el.classList.add('on');
   const ro = new ResizeObserver(() => { cw = cv.clientWidth; ch = cv.clientHeight; if (!cw) return; K = mob() ? .66 : .8; svg.setAttribute('viewBox', `0 0 ${cw} ${ch}`); G.forEach(clampG); I.forEach(clampI); render() });
   ro.observe(cv);
-  scene = { cleanup() { ro.disconnect(); clearTimeout(cT); clearTimeout(tT); clearTimeout(fT); clearTimeout(tipT); pd && pd.gh && pd.gh.remove(); el.innerHTML = ''; document.onkeydown = null } };
+  scene = { cleanup() { stopSweep(true); closeSlotModal(); ro.disconnect(); clearTimeout(cT); clearTimeout(tT); clearTimeout(fT); clearTimeout(tipT); pd && pd.gh && pd.gh.remove(); el.innerHTML = ''; document.onkeydown = null } };
 };
