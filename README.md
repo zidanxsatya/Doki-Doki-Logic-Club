@@ -212,3 +212,33 @@ Proyek ini non-komersial dan dibuat untuk keperluan belajar. Karakter, grafis, m
 - Ikon aplikasi memakai gambar karakter buatan pemilik proyek (`assets/icons/`), dengan latar yang diperluas untuk versi maskable Android dan iOS.
 
 Rincian aset per folder ada di [`CREDITS.md`](CREDITS.md). Daftar kredit juga tampil di dalam game, lewat Pengaturan > Credit.
+
+## Pembaruan & Pengembangan Tambahan
+
+Bagian ini merangkum penambahan fitur, peningkatan UX/QoL, dan perbaikan bug yang ditambahkan di atas versi `Update-1` tanpa mengubah materi inti, 24 tantangan Simulasi+, 29 Achievement, maupun alur Mode Cerita yang sudah ada.
+
+### Media Pembelajaran TKM
+- **Nama panggilan opsional**: dapat diisi pada halaman pertama Panduan atau di Pengaturan, lalu ditampilkan pada sapaan karakter dan Kartu Hasil yang diunduh.
+- **Unduh Kartu Hasil (`.png`)**: tombol `⬇ UNDUH KARTU` di layar hasil Evaluasi Akhir dan akhir Mode Cerita menghasilkan kartu ringkasan nilai (960×540) mengikuti tema warna aktif.
+- **Analisis Belajar (Peta Kemajuan)**: melacak gerbang logika yang paling sering salah dari sesi Latihan, Evaluasi, dan Harian (`tkm_stats`), disertai tombol cepat `Ulangi di Simulasi`.
+- **Diagram Ladder PLC Interaktif**: tombol `⚡ LADDER PLC` di bilah atas Materi membuka simulasi kontak NO/NC dan koil PLC standar IEC (`AND`, `OR`, `NOT`, serta `Interlock Press (TKM)`).
+
+### Pengembangan Simulasi+
+- **Simpan / Muat lokal & Preset Half Adder**: tombol `SIMPAN / PRESET` di Mode Bebas menyediakan 4 slot simpan lokal (`tkm_sim_slots`, ikut terhapus saat Hapus progres) serta preset 1-klik **Half Adder** (`X = A⊕B` Sum, `Y = A·B` Carry).
+- **Ekspor diagram rangkaian (`.png`)**: tombol `⬇ PNG` mengunduh gambar rangkaian lengkap dengan judul, kondisi input, dan persamaan Boolean.
+- **Uji otomatis tabel kebenaran (`▶ AUTO`)**: menyapu semua kombinasi input secara otomatis tiap 0,8 detik di Mode Bebas dan berhenti saat tombol `■ STOP` ditekan atau ada interaksi manual.
+- **Multi-Output (`+ OUTPUT Y`)**: mengaktifkan output kedua `Y` di Mode Bebas (otomatis disembunyikan saat Mode Tantangan agar 24 tantangan tetap menggunakan satu output `X`).
+- **Navigasi keyboard pemilih mode Simulasi**: mendukung tombol panah `←`/`→` dan `Enter` untuk memilih antara Simulasi Dasar dan Simulasi+.
+
+### Kontrol Visual Novel, Navigasi Keyboard & QoL
+- **Kontrol dialog VN**: tombol `RIWAYAT` (`L`), `AUTO` (`O`), dan `SKIP` di kotak dialog, ditambah pengaturan **Kecepatan Teks** (`Pelan`, `Normal`, `Cepat`, `Instan`).
+- **Konfirmasi keluar sesi**: mencegah progres kuis Latihan/Evaluasi hilang karena salah klik atau menekan `Esc`, sekaligus menjeda timer saat modal konfirmasi terbuka.
+- **Navigasi keyboard penuh & Daftar Pintasan**: panah 2D (`↑↓←→`) + legenda di Menu Utama, tombol **`?`** dan opsi `Pintasan keyboard` di Pengaturan untuk membuka modal daftar pintasan, pil progres Materi yang bisa diklik, `←`/`→` di Materi & Simulasi Dasar, `A`/`B` untuk saklar Simulasi Dasar, `1`–`4` & `Enter` di kuis, serta pintasan global `M` untuk mute (status mute kini tersimpan di browser).
+- **Caching BGM**: audio musik latar yang sudah di-decode disimpan di memori agar perpindahan layar lebih mulus.
+
+### Pengaturan, Aksesibilitas & Perbaikan Bug
+- **Toggle Efek Kejutan Evaluasi**: pengaturan `Aktif` / `Mati` untuk jumpscare Evaluasi Akhir (juga otomatis nonaktif jika `prefers-reduced-motion` aktif).
+- **Ekspor & Impor Backup Progres (`.json`)**: mencadangkan seluruh kunci `tkm_*` ke file `.json` dan memulihkannya dengan validasi format sebelum menulis ke `localStorage`.
+- **Peningkatan kontras tema Hijau & Ungu**: menambahkan bayangan tinta halus pada teks putih di atas tombol aksen agar lebih mudah dibaca tanpa mengubah warna tema.
+- **Perbaikan minor**: perbaikan garis atas (overbar) rumus di belakang Flash Card, offset sprite Monika desktop agar ujung tangan tidak terpotong, teks petunjuk gerbang NOT di Simulasi Dasar, serta perbaikan redaksi soal Evaluasi di `js/content.js`.
+- **Data tersimpan tambahan**: `tkm_stats` (statistik akurasi per gerbang), `tkm_sim_slots` (4 slot rangkaian Mode Bebas Simulasi+), serta kolom tambahan di `tkm_settings` (`muted`, `textSpeed`, `playerName`, `scare`).
