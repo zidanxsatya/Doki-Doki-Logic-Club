@@ -2,7 +2,88 @@
 const stage = $('#stage'), chars = {}, SC = {};
 let warm = Promise.resolve();
 const charP = {}, loadChar = k => charP[k] ??= Character.load(k).then(c => chars[k] = c);   // sprite tiap karakter dimuat saat dibutuhkan, bukan semuanya di awal
-let scene = null, together = null, busy = false;
+let scene = null, together = null, busy = false, activeQuiz = false;
+const closeModal = () => {
+  const had = $$('.modal-bg', stage).length > 0;
+  $$('.modal-bg', stage).forEach(m => m.remove());
+  if (had) $('#panel')?._pause?.(false);
+};
+function openModal({ title, body, okLabel = 'YA', cancelLabel = 'BATAL', danger = false, onOk }) {
+  closeModal();
+  $('#panel')?._pause?.(true);
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-bg'; wrap.id = 'uimodal';
+  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+  wrap.innerHTML = `<div class="modal-card"><div class="modal-h"><b>${title}</b></div><div class="modal-b">${body}</div><div class="modal-f"><button type="button" class="btn sm" id="mcan">${cancelLabel}</button><button type="button" class="btn sm${danger ? ' danger' : ''}" id="mok">${okLabel}</button></div></div>`;
+  stage.appendChild(wrap);
+  const cancel = () => { Snd.sfx('cancelMenu'); wrap.remove(); $('#panel')?._pause?.(false) };
+  $('#mcan', wrap).onclick = cancel;
+  $('#mok', wrap).onclick = () => { Snd.sfx('select'); wrap.remove(); $('#panel')?._pause?.(false); onOk && onOk() };
+  wrap.onclick = e => { if (e.target === wrap) cancel() };
+  $('#mcan', wrap).focus();
+}
+function requestBack(target = 'menu') {
+  if (activeQuiz) {
+    Snd.sfx('select');
+    openModal({
+      title: 'Keluar dari Sesi?',
+      body: 'Progres soal yang sedang dikerjakan akan hilang jika kamu kembali sekarang.',
+      okLabel: 'YA, KELUAR',
+      cancelLabel: 'LANJUTKAN',
+      danger: true,
+      onOk: () => { activeQuiz = false; go(target) }
+    });
+    return;
+  }
+  Snd.sfx('cancelMenu');
+  go(target);
+}
+function openKeysModal() {
+  closeModal();
+  const grp = (title, items) => `<section class="kgrp"><b>${title}</b><ul>${items.map(([k, d]) => `<li><span>${d}</span><span>${k}</span></li>`).join('')}</ul></section>`;
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-bg'; wrap.id = 'keysmodal';
+  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Daftar Pintasan Keyboard');
+  wrap.innerHTML = `<div class="modal-card wide"><div class="modal-h"><b>PINTASAN KEYBOARD</b><button type="button" class="btn sm" id="kclose" aria-label="Tutup">✕</button></div><div class="kgrid">
+    ${grp('Menu Utama', [['<kbd>↑↓←→</kbd>', 'Pilih menu'], ['<kbd>Enter</kbd> / <kbd>Spasi</kbd>', 'Buka menu'], ['<kbd>M</kbd>', 'Bisukan / aktifkan suara']])}
+    ${grp('Dialog & Cerita', [['<kbd>Spasi</kbd> / <kbd>Enter</kbd>', 'Lanjut dialog'], ['<kbd>L</kbd>', 'Riwayat dialog'], ['<kbd>O</kbd>', 'Mode Auto']])}
+    ${grp('Materi & Flash Card', [['<kbd>←</kbd> / <kbd>→</kbd>', 'Pindah halaman'], ['<kbd>Esc</kbd>', 'Tutup Flash Card / kembali']])}
+    ${grp('Simulasi & Simulasi+', [['<kbd>←</kbd> / <kbd>→</kbd>', 'Ganti gerbang / mode'], ['<kbd>A</kbd> / <kbd>B</kbd>', 'Ubah saklar (Dasar)'], ['<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>', 'Urungkan / ulangi'], ['<kbd>Del</kbd>', 'Hapus terpilih']])}
+    ${grp('Latihan & Evaluasi', [['<kbd>1</kbd>–<kbd>4</kbd>', 'Pilih jawaban'], ['<kbd>Enter</kbd>', 'Cek / Lanjut'], ['<kbd>Esc</kbd>', 'Keluar sesi (konfirmasi)']])}
+  </div><div class="modal-f"><button type="button" class="btn sm" id="kok">TUTUP</button></div></div>`;
+  stage.appendChild(wrap);
+  const close = () => { Snd.sfx('cancelMenu'); closeModal() };
+  wrap.onclick = e => { if (e.target === wrap) close() };
+  $('#kclose', wrap).onclick = close;
+  $('#kok', wrap).onclick = close;
+  $('#kok', wrap).focus();
+}
+function bindSceneKeys(d, getScreenHandler, backTarget = 'menu') {
+  document.onkeydown = e => {
+    if ($('#scare')) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ($('.modal-bg', stage)) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if ($('#dlglog', stage)) { Snd.sfx('cancelMenu'); d.openLog() }
+        else { Snd.sfx('cancelMenu'); closeModal() }
+      } else if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey && !e.altKey && $('#dlglog', stage)) {
+        e.preventDefault(); Snd.sfx('select'); d.openLog();
+      }
+      return;
+    }
+    const h = getScreenHandler && getScreenHandler();
+    if (e.key === 'Escape') {
+      if (h && h(e) === true) return;
+      e.preventDefault(); requestBack(backTarget); return;
+    }
+    if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); Snd.sfx('select'); d.openLog(); return }
+    if ((e.key === 'o' || e.key === 'O') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); Snd.sfx('select'); d.toggleAuto(); return }
+    if (h && h(e) === true) return;
+    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement?.tagName !== 'BUTTON') { e.preventDefault(); d.advance() }
+  };
+}
 const M = {
   materi: { id: 'materi', label: 'MATERI', key: 'sayori', music: 'sayoc', bg: 'DDLCbg' },
   simulasi: { id: 'simulasi', label: 'SIMULASI', key: 'yuri', music: 'yuric', bg: 'DDLCbg' },
@@ -15,6 +96,209 @@ const SM = { n_intro: 'A_Story_of_Everyday_Life', materi: 'A_Wonderful_Happening
 const MODES = [M.materi, M.simulasi, M.latihan, M.evaluasi];
 const Journey = { prev: null, last: null }; // mode terakhir yang dikunjungi, agar karakter bisa bereaksi saat pemain berpindah bagian
 
+
+const playerName = () => (Settings.data.playerName || '').trim();
+const Stats = {
+  get() { return store.get('tkm_stats', {}, isObj) },
+  detect(Q) {
+    if (!Q) return [];
+    const found = new Set();
+    if (Q.g && GL.includes(Q.g)) found.add(Q.g);
+    if (Array.isArray(Q.pairs)) Q.pairs.forEach(g => GL.includes(g) && found.add(g));
+    const txt = `${Q.q || ''} ${Q.e || ''} ${Q.hint || ''} ${(Q.opts && Q.a != null && Q.opts[Q.a]) || ''}`.toUpperCase();
+    for (const g of ['XNOR', 'NAND', 'XOR', 'NOR', 'AND', 'NOT', 'OR']) {
+      if (new RegExp(`\\b${g}\\b`).test(txt)) found.add(g);
+    }
+    return [...found].slice(0, 2);
+  },
+  record(Q, ok) {
+    const gs = this.detect(Q); if (!gs.length) return;
+    const d = this.get();
+    gs.forEach(g => {
+      const c = isObj(d[g]) ? d[g] : { ok: 0, bad: 0 };
+      c.ok = nat(c.ok) ? c.ok : 0; c.bad = nat(c.bad) ? c.bad : 0;
+      if (ok) c.ok++; else c.bad++;
+      d[g] = c;
+    });
+    store.set('tkm_stats', d);
+  },
+  weak(limit = 3) {
+    const d = this.get();
+    return GL.map(g => {
+      const c = d[g]; if (!isObj(c)) return null;
+      const ok = nat(c.ok) ? c.ok : 0, bad = nat(c.bad) ? c.bad : 0, tot = ok + bad;
+      if (!tot || !bad) return null;
+      return { g, ok, bad, tot, acc: Math.round((ok / tot) * 100) };
+    }).filter(Boolean).sort((a, b) => a.acc - b.acc || b.bad - a.bad).slice(0, limit);
+  },
+  total() {
+    const d = this.get();
+    return GL.reduce((s, g) => s + (isObj(d[g]) ? (nat(d[g].ok) ? d[g].ok : 0) + (nat(d[g].bad) ? d[g].bad : 0) : 0), 0);
+  }
+};
+const roundRect = (ctx, x, y, w, h, r) => {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+};
+async function downloadResultCard({ filename = 'DDLC-Logic-Club-Hasil.png', title = 'HASIL BELAJAR', scoreText = '0 / 100', grade = '', stats = [], charKey = 'monika' }) {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (k, f) => cs.getPropertyValue(k).trim() || f;
+  const ink = v('--ink', '#163a21'), pink = v('--pink', '#8cd465'), soft = v('--soft', '#e3f5d8');
+  const g1 = v('--g1', '#d8f2c6'), g2 = v('--g2', '#b4e497'), g3 = v('--g3', '#c4f0df');
+  const c = document.createElement('canvas'); c.width = 960; c.height = 540;
+  const ctx = c.getContext('2d');
+  // Latar gradien + pola polka-dot
+  const bg = ctx.createLinearGradient(0, 0, 960, 540);
+  bg.addColorStop(0, g1); bg.addColorStop(.5, g2); bg.addColorStop(1, g3);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 960, 540);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  for (let y = 21; y < 540; y += 42) for (let x = 21; x < 960; x += 42) { ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill() }
+  // Kartu utama dengan bayangan keras
+  ctx.fillStyle = ink; roundRect(ctx, 56, 48, 860, 452, 28); ctx.fill();
+  ctx.fillStyle = '#ffffff'; roundRect(ctx, 48, 40, 860, 452, 28); ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = ink; ctx.stroke();
+  // Header pita
+  ctx.fillStyle = soft; ctx.save(); roundRect(ctx, 51, 43, 854, 92, 24); ctx.clip(); ctx.fillRect(51, 43, 854, 92); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(51, 135); ctx.lineTo(905, 135); ctx.lineWidth = 4; ctx.strokeStyle = ink; ctx.stroke();
+  // Eyebrow + judul
+  ctx.fillStyle = ink; roundRect(ctx, 84, 62, 340, 28, 14); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 13px Nunito, "Segoe UI", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('TKM · DOKI DOKI LOGIC CLUB', 102, 76);
+  ctx.fillStyle = ink; ctx.font = '900 32px Anton, Impact, "Arial Black", sans-serif';
+  ctx.fillText(title, 84, 114);
+  // Avatar karakter
+  const avImg = await loadImg(`assets/img/credit/${charKey}.png`).catch(() => null);
+  ctx.save(); ctx.beginPath(); ctx.arc(810, 224, 68, 0, Math.PI * 2); ctx.fillStyle = soft; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = ink; ctx.stroke();
+  if (avImg) { ctx.beginPath(); ctx.arc(810, 224, 65, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(avImg, 745, 159, 130, 130) }
+  ctx.restore();
+  // Nama peserta
+  const nm = playerName() ? `Peserta: ${playerName()}` : 'Anggota Doki Doki Logic Club';
+  ctx.fillStyle = ink; ctx.font = '800 22px Nunito, "Segoe UI", sans-serif';
+  ctx.fillText(nm, 84, 184);
+  // Skor besar
+  ctx.fillStyle = ink; ctx.font = '900 78px Anton, Impact, "Arial Black", sans-serif';
+  ctx.fillText(scoreText, 84, 268);
+  // Pill kategori nilai
+  if (grade) {
+    ctx.font = '800 22px Nunito, "Segoe UI", sans-serif';
+    const gw = Math.max(180, ctx.measureText(grade).width + 44);
+    ctx.fillStyle = pink; roundRect(ctx, 84, 326, gw, 44, 22); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+    ctx.fillText(grade, 84 + gw / 2, 349);
+    ctx.textAlign = 'left';
+  }
+  // Chips statistik
+  let sx = 84;
+  ctx.font = '800 17px Nunito, "Segoe UI", sans-serif';
+  stats.slice(0, 4).forEach(st => {
+    const sw = ctx.measureText(st).width + 30;
+    ctx.fillStyle = soft; roundRect(ctx, sx, 396, sw, 38, 19); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.fillStyle = ink; ctx.fillText(st, sx + 15, 416);
+    sx += sw + 12;
+  });
+  // Tanggal footer
+  const dt = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  ctx.fillStyle = '#555555'; ctx.font = '700 15px Nunito, "Segoe UI", sans-serif';
+  ctx.fillText(`Dicetak pada ${dt}`, 84, 462);
+  ctx.textAlign = 'right'; ctx.fillText('Doki Doki Logic Club · Media Belajar TKM', 872, 462);
+  // Unduh
+  const a = document.createElement('a'); a.download = filename; a.href = c.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+  return true;
+}
+function openPlcModal() {
+  closeModal();
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-bg'; wrap.id = 'plcmodal';
+  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Padanan Ladder Diagram PLC');
+  const MODS = {
+    AND: { label: 'AND (Seri)', sw: ['A', 'B'], desc: 'Kontak NO A dan NO B dipasang <b>seri</b>: arus hanya sampai ke koil (Y) jika A = 1 DAN B = 1.' },
+    OR: { label: 'OR (Paralel)', sw: ['A', 'B'], desc: 'Kontak NO A dan NO B dipasang <b>paralel</b>: arus sampai ke koil (Y) jika A = 1 ATAU B = 1.' },
+    NOT: { label: 'NOT (Kontak NC)', sw: ['A'], desc: 'Kontak <b>NC</b> (Normally Closed) tertutup saat A = 0 sehingga koil (Y) menyala, dan terbuka saat A = 1.' },
+    PRESS: { label: 'Interlock Press (TKM)', sw: ['KIRI', 'KANAN', 'E-STOP'], desc: 'Aplikasi mesin press: <b>KIRI</b> (NO) · <b>KANAN</b> (NO) · <b>/E-STOP</b> (NC). Motor hanya ON jika kedua tombol ditekan dan E-STOP tidak aktif.' }
+  };
+  let cur = 'AND'; const st = [0, 0, 0];
+  const wcL = on => on ? '#18b04a' : 'var(--ink)';
+  const drawContact = (x, y, label, nc, closed, active) => {
+    const col = wcL(active);
+    return `<g stroke="${col}" stroke-width="4" stroke-linecap="round" fill="none">
+      <line x1="${x}" y1="${y}" x2="${x + 18}" y2="${y}"/>
+      <line x1="${x + 18}" y1="${y - 16}" x2="${x + 18}" y2="${y + 16}"/>
+      <line x1="${x + 42}" y1="${y - 16}" x2="${x + 42}" y2="${y + 16}"/>
+      ${nc ? `<line x1="${x + 14}" y1="${y + 14}" x2="${x + 46}" y2="${y - 14}" stroke-width="3.5"/>` : ''}
+      ${closed ? `<line x1="${x + 18}" y1="${y}" x2="${x + 42}" y2="${y}" stroke="${col}" stroke-width="3" stroke-dasharray="4 3"/>` : ''}
+      <line x1="${x + 42}" y1="${y}" x2="${x + 60}" y2="${y}"/>
+    </g><text x="${x + 30}" y="${y - 24}" text-anchor="middle" font-size="13" font-weight="800" fill="${closed ? '#18b04a' : 'var(--ink)'}">${nc ? '/' : ''}${label}</text>`;
+  };
+  const drawCoil = (x, y, label, on) => `<g stroke="${on ? '#18b04a' : 'var(--ink)'}" stroke-width="4" fill="none">
+    <path d="M${x + 10} ${y - 18}A22 22 0 0 0 ${x + 10} ${y + 18}"/>
+    <path d="M${x + 46} ${y - 18}A22 22 0 0 1 ${x + 46} ${y + 18}"/>
+  </g><circle cx="${x + 28}" cy="${y}" r="14" fill="${on ? '#6fdc8c' : '#e6dcf5'}" stroke="none"/><text x="${x + 28}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${on ? 'ON' : 'OFF'}</text><text x="${x + 28}" y="${y - 25}" text-anchor="middle" font-size="13" font-weight="800" fill="${on ? '#18b04a' : 'var(--ink)'}">(${label})</text>`;
+  const svgOf = () => {
+    const [a, b, e] = st; let body = '', out = false, outLab = 'Y';
+    if (cur === 'AND') {
+      out = !!(a && b);
+      body = `<line x1="40" y1="75" x2="120" y2="75" stroke="#18b04a" stroke-width="5"/>`
+        + drawContact(120, 75, 'A', false, !!a, true)
+        + `<line x1="180" y1="75" x2="260" y2="75" stroke="${wcL(!!a)}" stroke-width="5"/>`
+        + drawContact(260, 75, 'B', false, !!b, !!a)
+        + `<line x1="320" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
+        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
+    } else if (cur === 'OR') {
+      out = !!(a || b);
+      body = `<line x1="40" y1="75" x2="120" y2="75" stroke="#18b04a" stroke-width="5"/>`
+        + `<path d="M120 45V105" stroke="#18b04a" stroke-width="5" fill="none"/>`
+        + `<line x1="120" y1="45" x2="170" y2="45" stroke="#18b04a" stroke-width="5"/>`
+        + `<line x1="120" y1="105" x2="170" y2="105" stroke="#18b04a" stroke-width="5"/>`
+        + drawContact(170, 45, 'A', false, !!a, true)
+        + drawContact(170, 105, 'B', false, !!b, true)
+        + `<line x1="230" y1="45" x2="310" y2="45" stroke="${wcL(!!a)}" stroke-width="5"/>`
+        + `<line x1="230" y1="105" x2="310" y2="105" stroke="${wcL(!!b)}" stroke-width="5"/>`
+        + `<path d="M310 45V105" stroke="${wcL(out)}" stroke-width="5" fill="none"/>`
+        + `<line x1="310" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
+        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
+    } else if (cur === 'NOT') {
+      out = !a;
+      body = `<line x1="40" y1="75" x2="190" y2="75" stroke="#18b04a" stroke-width="5"/>`
+        + drawContact(190, 75, 'A', true, !a, true)
+        + `<line x1="250" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
+        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
+    } else {
+      outLab = 'MOTOR'; const p1 = !!a, p2 = !!(a && b); out = !!(p2 && !e);
+      body = `<line x1="40" y1="75" x2="88" y2="75" stroke="#18b04a" stroke-width="5"/>`
+        + drawContact(88, 75, 'KIRI', false, !!a, true)
+        + `<line x1="148" y1="75" x2="196" y2="75" stroke="${wcL(p1)}" stroke-width="5"/>`
+        + drawContact(196, 75, 'KANAN', false, !!b, p1)
+        + `<line x1="256" y1="75" x2="304" y2="75" stroke="${wcL(p2)}" stroke-width="5"/>`
+        + drawContact(304, 75, 'E-STOP', true, !e, p2)
+        + `<line x1="364" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
+        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
+    }
+    return `<svg class="plcsvg" viewBox="0 0 560 150" role="img" aria-label="Ladder Diagram ${cur}">
+      <line x1="40" y1="16" x2="40" y2="134" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="520" y1="16" x2="520" y2="134" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+      <text x="40" y="12" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">L+</text>
+      <text x="520" y="12" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">L−</text>
+      ${body}${drawCoil(432, 75, outLab, out)}
+    </svg>`;
+  };
+  const draw = () => {
+    const m = MODS[cur];
+    wrap.innerHTML = `<div class="modal-card wide"><div class="modal-h"><b>LADDER DIAGRAM PLC</b><button type="button" class="btn sm" id="plcx">✕ TUTUP</button></div>
+      <div class="plctabs">${Object.keys(MODS).map(k => `<button type="button" class="btn sm${k === cur ? ' on' : ''}" data-m="${k}">${MODS[k].label}</button>`).join('')}</div>
+      <div class="plcbody">
+        <div class="plccard">${svgOf()}</div>
+        <div class="plcsw">${m.sw.map((s, idx) => `<button type="button" class="btn sm${st[idx] ? ' on' : ''}" data-s="${idx}" aria-pressed="${!!st[idx]}">${s}: ${st[idx] ? '1 (AKTIF)' : '0 (MATI)'}</button>`).join('')}</div>
+        <div class="plcdesc">${m.desc}</div>
+      </div></div>`;
+    $('#plcx', wrap).onclick = () => { Snd.sfx('cancelMenu'); wrap.remove() };
+    $$('.plctabs .btn', wrap).forEach(b => b.onclick = () => { cur = b.dataset.m; Snd.sfx('select'); draw() });
+    $$('.plcsw .btn', wrap).forEach(b => b.onclick = () => { const idx = +b.dataset.s; st[idx] ^= 1; Snd.sfx(st[idx] ? 'metronomeBar' : 'metronomeBeat'); draw() });
+  };
+  wrap.onclick = e => { if (e.target === wrap) { Snd.sfx('cancelMenu'); wrap.remove() } };
+  stage.appendChild(wrap); draw();
+}
 
 /* TANTANGAN HARIAN: satu soal per hari dari tanggal perangkat. tkm_daily = { h: { nomorHari: 1 benar | 0 salah }, best }.
    Hari beruntun dihitung dari riwayat: hari yang dijawab (benar atau salah) berturut-turut sampai hari ini, atau sampai kemarin bila hari ini belum dijawab. */
@@ -48,7 +332,7 @@ const dayDots = w => `<span class="dqd" role="img" aria-label="7 hari terakhir: 
 let pend = null, curId = null;
 async function go(id) {
   if (busy) { if (id !== curId) pend = id; return }   // klik saat transisi: yang terakhir diantre, bukan dibuang
-  busy = true; pend = null; if (!/^k_/.test(id)) Story.replay = false;   // ulang kasus dari Peta hanya berlaku di layar kasus
+  busy = true; pend = null; closeModal(); activeQuiz = false; if (!/^k_/.test(id)) Story.replay = false;   // ulang kasus dari Peta hanya berlaku di layar kasus
   const f = $('#fade'), soft = Story.on && id !== 'menu' && id !== 'settings' && id !== 'peta' && id !== 'ach'; clearTimeout(f._st); f.classList.toggle('soft', soft); f.classList.add('on'); await wait(soft ? 400 : 240);   // v55: di Mode Cerita layar memudar lembut (tanpa iris), bukan menyapu
   let ok = false;
   try {   // v64: galat saat membangun layar dulu membuat busy dan #fade menggantung selamanya (layar hitam, klik hanya diantre)
@@ -84,16 +368,26 @@ function buildMenu() {
   el.innerHTML = `<div class="mbg"></div><div class="mtitle"><h1>DOKI DOKI <br>LOGIC CLUB</h1></div>
   <div class="mlist"><div class="mstory${sp.step > 0 ? ' cont' : ''}"><button class="mbtn" data-i="s" data-k="story"><b>CERITA</b><span class="sub">${Story.menuSub()}</span><span class="steps">${steps}</span><span class="pbtn">${sp.step > 0 ? 'LANJUTKAN' : sp.done ? 'MAIN LAGI' : 'MULAI CERITA'}</span></button>${sp.step > 0 ? '<button class="btn sm mre" id="sre">ULANG</button>' : ''}</div><div class="mgrid">${MODES.map((m, i) => `<button class="mbtn" data-i="${i}" data-k="${m.key}"><img class="av" src="assets/img/credit/${m.key}.png" alt="" width="72" height="72"><b>${m.label}</b><span class="sub">${TAG[m.id]}</span></button>`).join('')}</div></div>
   <div class="mchar"></div>
-  <div class="mtools setbtn"><button class="btn hbtn${dOk ? ' ok' : ''}" id="hrb" aria-label="Tantangan harian, ${dstr} hari beruntun, hari ini ${dOk ? 'sudah' : 'belum'} dikerjakan"><b>HARIAN</b><span class="hdots" aria-hidden="true">${Daily.week(dd.h, dday).map(x => `<i class="${x}"></i>`).join('')}</span></button><button class="btn ibtn" id="setb" title="Pengaturan" aria-label="Pengaturan">${ICO.gear}</button><button class="btn ibtn" id="petab" title="Peta kemajuan" aria-label="Peta kemajuan">${ICO.map}</button><button class="btn ibtn" id="achb" title="Achievement" aria-label="Achievement">${ICO.cup}</button></div>`;
+  <div class="mtools setbtn"><button class="btn hbtn${dOk ? ' ok' : ''}" id="hrb" aria-label="Tantangan harian, ${dstr} hari beruntun, hari ini ${dOk ? 'sudah' : 'belum'} dikerjakan"><b>HARIAN</b><span class="hdots" aria-hidden="true">${Daily.week(dd.h, dday).map(x => `<i class="${x}"></i>`).join('')}</span></button><button class="btn ibtn" id="setb" title="Pengaturan" aria-label="Pengaturan">${ICO.gear}</button><button class="btn ibtn" id="petab" title="Peta kemajuan" aria-label="Peta kemajuan">${ICO.map}</button><button class="btn ibtn" id="achb" title="Achievement" aria-label="Achievement">${ICO.cup}</button></div><div class="mkeys"><kbd>↑↓←→</kbd> pilih menu <kbd>Enter</kbd> buka <kbd>M</kbd> suara <button type="button" class="mkeys-btn" id="mkeysbtn" title="Lihat semua pintasan keyboard" aria-label="Lihat daftar pintasan keyboard">?</button></div>`;
   $('.mchar', el).appendChild(together.canvas); together.start(); together.play('t', { loop: true });
   $('#setb').onclick = () => { Snd.sfx('select'); go('settings') }; $('#petab').onclick = () => { Snd.sfx('select'); go('peta') }; $('#achb').onclick = () => { Snd.sfx('select'); go('ach') }; $('#hrb').onclick = () => { Snd.sfx('select'); Story.on = false; go('harian') };
+  $('#mkeysbtn', el).onclick = () => { Snd.sfx('select'); openKeysModal() };
   const btns = $$('.mbtn', el); let sel = -1;
   const set = (i, snd = true) => { if (i === sel) return; sel = i; btns.forEach((b, k) => b.classList.toggle('sel', k === i)); if (snd) Snd.sfx('scrollMenu') }; // snd=false untuk mouse (suara hover ditangani global)
   btns.forEach((b, i) => { b.onmouseenter = e => { set(i, false); spark(e, 5) }; b.onclick = e => { spark(e, 14); Snd.sfx('select'); if (b.dataset.i === 's') Story.start(false); else { Story.on = false; const mid = MODES[+b.dataset.i].id; go(mid === 'simulasi' ? 'simpick' : mid) } } });
   const re = $('#sre', el); if (re) re.onclick = e => { e.stopPropagation(); Snd.sfx('select'); Story.start(true) };
   document.onkeydown = e => {
     if (!el.classList.contains('on')) return;
-    if (e.key === 'ArrowDown') set((sel + 1) % btns.length); else if (e.key === 'ArrowUp') set((sel + btns.length - 1) % btns.length); else if (e.key === 'Enter' && sel >= 0) btns[sel].click();
+    if ($('.modal-bg', stage)) { if (e.key === 'Escape') { e.preventDefault(); Snd.sfx('cancelMenu'); closeModal() } return }
+    if (e.key === 'ArrowDown') { e.preventDefault(); set(sel < 0 ? 0 : sel === 0 ? 1 : sel === 1 ? 3 : sel === 2 ? 4 : 0) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); set(sel < 0 ? 0 : sel === 0 ? 3 : sel === 1 ? 0 : sel === 2 ? 0 : sel - 2) }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); set(sel <= 0 ? 1 : sel === 1 ? 2 : sel === 3 ? 4 : sel - 1) }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); set(sel <= 0 ? 1 : sel === 2 ? 1 : sel === 4 ? 3 : sel + 1) }
+    else if ((e.key === 'Enter' || e.key === ' ') && sel >= 0) {
+      const ae = document.activeElement;
+      if (ae && ae.tagName === 'BUTTON' && ae !== btns[sel]) return;
+      e.preventDefault(); btns[sel].click();
+    }
   };
   scene = { cleanup() { together.stop(); together.canvas.remove(); document.onkeydown = null } };
   el.classList.add('on');
@@ -115,6 +409,12 @@ function buildPeta() {
     bs = store.get('tkm_latihan_best', 0), bw = store.get('tkm_latihan_best_w', 0), bc = chBest(), ev = evBest(),
     st = (a, b) => `<span class="pst ${a ? 'on' : ''}">${a ? '✓ ' : ''}${b}</span>`, lat = (n, v) => `<span class="pst ${v ? 'on' : ''}">${n}: ${v ? v + ' / ' + N8 : 'belum dicoba'}</span>`, N8 = 8,
     dd = Daily.data(), dday = Daily.day(), dstr = Daily.streak(dd.h, dday), kOpen = sp.done || sp.step >= STEPS.indexOf('k_alarm'), kDone = sp.done ? 3 : sp.kasus || 0,
+    weak = Stats.weak(3), totSt = Stats.total(),
+    weakBody = !totSt
+      ? '<span class="pst">Kerjakan Latihan atau Evaluasi untuk melacak gerbang yang perlu diulang.</span>'
+      : !weak.length
+        ? `<span class="pst on">✓ Belum ada catatan salah dari ${totSt} soal gerbang!</span>`
+        : `<span class="pweaks">${weak.map(w => `<span class="pweak">${w.g} · ${w.acc}% (${w.bad}× salah)</span>`).join('')}</span><span class="pkb"><button class="btn sm" id="pwsim">Ulangi di Simulasi</button></span>`,
     row = (go, name, body) => `<button class="prow" data-go="${go}"><b class="prn">${name}</b><span class="pb">${body}</span><span class="pg">BUKA</span></button>`;
   el.innerHTML = `<div class="mbg"></div><div class="top"><button class="btn sm" id="pback">◀ MENU</button><b id="ptitle">PETA KEMAJUAN</b></div>
   <div class="setcard pcard">
@@ -124,10 +424,12 @@ function buildPeta() {
     ${row('latihan', 'LATIHAN', `<span>${lat('Santai', bs)}${lat('Waktu', bw)}<span class="pst ${bc ? 'on' : ''}">Berantai: ${bc ? bc.n + ' benar · Level ' + bc.lv : 'belum dicoba'}</span></span>`)}
     <div class="prow pkz"><b class="prn">KASUS NYATA</b><span class="pb"><span>${st(kDone >= 3, kOpen ? `${kDone} / 3 selesai` : 'Terbuka setelah Cerita sampai Kasus Nyata')}</span><span class="pkb">${Object.keys(KASUS).map(id => `<button class="btn sm" data-k="${id}"${kOpen ? '' : ' disabled'}>${KASUS[id].no <= kDone ? '✓ ' : ''}${KASUS[id].no}. ${{ k_alarm: 'Alarm', k_tangga: 'Lampu tangga', k_brankas: 'Brankas' }[id]}</button>`).join('')}</span></span></div>
     ${row('harian', 'HARIAN', `<span>${st(dd.h[dday] != null, dd.h[dday] != null ? 'Hari ini selesai' : 'Hari ini belum')}<span class="pst ${dstr ? 'on' : ''}">${dstr} hari beruntun${dd.best > dstr ? ' · terbaik ' + dd.best : ''}</span></span>${dayDots(Daily.week(dd.h, dday))}`)}
+    <div class="prow pan"><b class="prn">ANALISIS BELAJAR</b><span class="pb">${weakBody}</span></div>
     ${row('evaluasi', 'EVALUASI', ev == null ? st(0, 'Belum dicoba') : st(1, `Terbaik ${ev * 10} · ${GRADES.find(g => ev >= g.min).t}`))}
   </div>`;
   $('#pback').onclick = () => { Snd.sfx('select'); go('menu') };
-  $$('.pkb .btn', el).forEach(b => b.onclick = () => { Snd.sfx('select'); Story.on = true; Story.replay = true; go(b.dataset.k) });   // ulang kasus tanpa mengulang Cerita; tombol akhir kembali ke Peta
+  const pws = $('#pwsim', el); if (pws) pws.onclick = () => { Snd.sfx('select'); Story.on = false; go('simulasi') };
+  $$('.pkb .btn[data-k]', el).forEach(b => b.onclick = () => { Snd.sfx('select'); Story.on = true; Story.replay = true; go(b.dataset.k) });   // ulang kasus tanpa mengulang Cerita; tombol akhir kembali ke Peta
   $$('.prow[data-go]', el).forEach(b => b.onclick = () => { Snd.sfx('select'); const g = b.dataset.go; if (g === 'story') Story.start(false); else { Story.on = false; go(g) } });
   document.onkeydown = e => { if (el.classList.contains('on') && e.key === 'Escape') $('#pback').click() };
   scene = { cleanup() { document.onkeydown = null; el.innerHTML = '' } };
@@ -228,13 +530,23 @@ SC.tutor = () => {
   store.set('tkm_intro', 1);
   const S = scaffold('tutor'); let p = 0; const last = TOUR.length - 1;
   const show = () => {
-    const t = TOUR[p];
-    S.panel.innerHTML = `<div class="startcard sc tour" data-k="${S.ch.key}"><h2>${t.t}</h2><div class="scb tb" aria-live="polite">${typeof t.b === 'string' ? t.b : `<dl class="tl">${t.b.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl>`}</div><div class="tpg">${p + 1} / ${TOUR.length}</div><div class="goes"><button class="btn big" id="tprev">${p ? '◀ KEMBALI' : 'LEWATI'}</button><button class="btn big" id="tnext">${p < last ? 'LANJUT ▶' : 'KE MENU ▶'}</button></div></div>`;
+    const t = TOUR[p], nm = playerName();
+    const extraName = p === 0 ? `<div class="tname"><label for="tname">Nama panggilanmu (opsional):</label><input type="text" id="tname" class="tinput" maxlength="24" placeholder="Boleh dikosongkan" autocomplete="off" value="${escHtml(nm)}"></div>` : '';
+    S.panel.innerHTML = `<div class="startcard sc tour" data-k="${S.ch.key}"><h2>${t.t}</h2><div class="scb tb" aria-live="polite">${typeof t.b === 'string' ? t.b : `<dl class="tl">${t.b.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl>`}${extraName}</div><div class="tpg">${p + 1} / ${TOUR.length}</div><div class="goes"><button class="btn big" id="tprev">${p ? '◀ KEMBALI' : 'LEWATI'}</button><button class="btn big" id="tnext">${p < last ? 'LANJUT ▶' : 'KE MENU ▶'}</button></div></div>`;
+    const inp = $('#tname', S.panel);
+    if (inp) {
+      inp.oninput = () => Settings.set('playerName', inp.value.trim().slice(0, 24));
+      inp.onblur = () => Settings.save();
+    }
     $('#tprev').onclick = () => { Snd.sfx('select'); p ? (p--, show()) : go('menu') };
     $('#tnext').onclick = () => { Snd.sfx('select'); p < last ? (p++, show()) : go('menu') };
-    S.d.say(t.say);
+    const sayLines = p === last && nm ? [[`Itu saja, ${nm}. Aku tunggu di Materi!`, 'cheer']] : t.say;
+    S.d.say(sayLines);
   };
-  const esc = document.onkeydown; document.onkeydown = e => { if (e.key === 'ArrowRight' && p < last) $('#tnext').click(); else if (e.key === 'ArrowLeft' && p) $('#tprev').click(); else esc(e) };
+  S.onKey(e => {
+    if (e.key === 'ArrowRight' && p < last) { e.preventDefault(); $('#tnext').click(); return true }
+    if (e.key === 'ArrowLeft' && p) { e.preventDefault(); $('#tprev').click(); return true }
+  });
   show();
 };
 
@@ -248,11 +560,14 @@ function buildSettings() {
   <div class="setcard">
     <div class="srow"><label>Volume Musik <b id="mvv"></b></label><input type="range" id="mv" min="0" max="100" step="1" aria-label="Volume Musik"></div>
     <div class="srow"><label>Volume Efek Suara <b id="svv"></b></label><input type="range" id="sv" min="0" max="100" step="1" aria-label="Volume Efek Suara"></div>
+    <div class="srow"><label>Kecepatan Teks</label><div class="seg" id="stxt"><button class="btn sm" data-v="slow">Pelan</button><button class="btn sm" data-v="normal">Normal</button><button class="btn sm" data-v="fast">Cepat</button><button class="btn sm" data-v="instant">Instan</button></div></div>
+    <div class="srow"><label for="sname">Nama Panggilan (Opsional)</label><input type="text" id="sname" class="tinput" maxlength="24" placeholder="Misal: Budi" autocomplete="off"><small>Ditampilkan di sapaan karakter dan Kartu Hasil yang diunduh.</small></div>
     <div class="srow"><label>Mode Tampilan</label><div class="seg" id="sdisp"><button class="btn sm" data-v="window">Jendela</button><button class="btn sm" data-v="full">Fullscreen</button></div><small id="fsn"></small></div>
     <div class="srow"><label>Tema Warna</label><div class="seg" id="sthem"><button class="btn sm" data-v="pink">Pink</button><button class="btn sm" data-v="blue">Biru Muda</button><button class="btn sm" data-v="green">Hijau</button><button class="btn sm" data-v="purple">Ungu</button></div></div>
+    <div class="srow"><label>Efek Kejutan Evaluasi</label><div class="seg" id="sscare"><button class="btn sm" data-v="1">Aktif</button><button class="btn sm" data-v="0">Mati</button></div><small>Menampilkan efek kejutan singkat saat nyawa habis di Evaluasi Akhir (otomatis mati jika reduced-motion aktif).</small></div>
     <div class="srow"><label>Tata Letak</label><div class="seg" id="slay"><button class="btn sm" data-v="auto">Otomatis</button><button class="btn sm" data-v="desktop">Desktop</button><button class="btn sm" data-v="mobile">Mobile / Android</button></div><small>Otomatis menyesuaikan ukuran layar. Pilih Mobile / Android untuk tampilan ponsel.</small></div>
-    <div class="srow"><label>Panduan dan Aplikasi</label><div class="seg"><button class="btn sm" id="stour">Lihat panduan</button><button class="btn sm" id="sinst" hidden>Pasang di perangkat</button></div><small id="insn"></small></div>
-    <div class="srow"><label>Data Permainan</label><div class="seg"><button class="btn sm" id="sreset">Hapus progres</button><button class="btn sm" id="sno" hidden>Batal</button></div><small id="rsn" aria-live="polite"></small></div>
+    <div class="srow"><label>Panduan dan Aplikasi</label><div class="seg"><button class="btn sm" id="stour">Lihat panduan</button><button class="btn sm" id="skeys">Pintasan keyboard</button><button class="btn sm" id="sinst" hidden>Pasang di perangkat</button></div><small id="insn"></small></div>
+    <div class="srow"><label>Data Permainan</label><div class="seg"><button class="btn sm" id="sexp">Ekspor backup</button><button class="btn sm" id="simp">Impor backup</button><input type="file" id="simpfile" accept=".json,application/json" hidden><button class="btn sm" id="sreset">Hapus progres</button><button class="btn sm" id="sno" hidden>Batal</button></div><small id="rsn" aria-live="polite"></small></div>
   </div>
   <div class="setcard credcard" hidden>
     <p class="cnote">${CREDIT.note}</p>
@@ -273,27 +588,73 @@ function buildSettings() {
   });
   sv.onchange = () => Snd.sfx('select');                                                                  // contoh suara efek
   $('#stour').onclick = () => { Snd.sfx('select'); go('tutor') };
+  $('#skeys').onclick = () => { Snd.sfx('select'); openKeysModal() };
   const rs = $('#sreset'), rn = $('#sno'), rt = $('#rsn'); let rT = 0;   // v64: hapus progres lewat dua langkah (ketuk, lalu konfirmasi)
   const arm = on => { rT = performance.now(); if (on) rt.closest('.setcard').scrollTop = 1e6; rn.hidden = !on; rs.classList.toggle('danger', on); rt.classList.toggle('warn', on); rs.textContent = on ? 'Ya, hapus semua' : 'Hapus progres'; rt.textContent = on ? 'Yakin? Cerita, skor, tantangan, Harian, dan Achievement di perangkat ini akan hilang dan tidak bisa dikembalikan.' : 'Menghapus kemajuan di perangkat ini: Cerita, skor, tantangan, Harian, dan Achievement. Pengaturan tetap; Panduan tampil lagi.' };
   rs.onclick = () => { if (rn.hidden) { Snd.sfx('select'); arm(true) } else if (performance.now() - rT > 600) { store.wipe(); location.reload() } };   // dua ketukan beruntun tidak langsung menghapus
   rn.onclick = () => { Snd.sfx('cancelMenu'); arm(false) }; arm(false);
+  $('#sexp').onclick = () => {
+    const data = {};
+    try {
+      Object.keys(localStorage).filter(k => k.startsWith('tkm_')).sort().forEach(k => {
+        try { data[k] = JSON.parse(localStorage.getItem(k)) } catch { }
+      });
+    } catch { }
+    const payload = { app: 'Doki Doki Logic Club', version: 1, exportedAt: new Date().toISOString(), data };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = 'DDLC-Logic-Club-Backup.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 2000);
+    Snd.sfx('select'); rt.classList.remove('warn');
+    rt.textContent = `Backup berhasil diunduh (${Object.keys(data).length} data tersimpan).`;
+  };
+  const impFile = $('#simpfile');
+  $('#simp').onclick = () => { Snd.sfx('select'); impFile.value = ''; impFile.click() };
+  impFile.onchange = async () => {
+    const f = impFile.files && impFile.files[0]; if (!f) return;
+    let parsed = null;
+    try { parsed = JSON.parse(await f.text()) } catch { }
+    const src = isObj(parsed) && isObj(parsed.data) ? parsed.data : isObj(parsed) ? parsed : null;
+    const validKeys = src ? Object.keys(src).filter(k => /^tkm_[a-z0-9_]{1,32}$/i.test(k) && !['__proto__', 'constructor', 'prototype'].includes(k)) : [];
+    if (!validKeys.length) {
+      Snd.sfx('cancelMenu'); rt.classList.add('warn');
+      rt.textContent = 'File backup tidak valid atau tidak berisi data Doki Doki Logic Club.';
+      return;
+    }
+    validKeys.forEach(k => store.set(k, src[k]));
+    Snd.sfx('confirmMenu'); rt.classList.remove('warn');
+    rt.textContent = `Backup dipulihkan (${validKeys.length} data). Memuat ulang…`;
+    setTimeout(() => location.reload(), 650);
+  };
   const inst = $('#sinst'), insn = $('#insn'), paintInst = () => {
     inst.hidden = !installEv;
     insn.textContent = matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Game ini sudah berjalan sebagai aplikasi.' : installEv ? 'Dipasang ke layar utama, dibuka tanpa bilah alamat browser.' : 'standalone' in navigator ? 'Di iPhone atau iPad: ketuk Bagikan, lalu Tambah ke Layar Utama.' : 'Jika browser mendukung, pilih Pasang aplikasi atau Install dari menu browser.'
   };
   inst.onclick = async () => { if (!installEv) return; Snd.sfx('select'); installEv.prompt(); await installEv.userChoice.catch(() => { }); installEv = null; paintInst() };
   const mark = () => {
+    $$('#stxt .btn').forEach(b => b.classList.toggle('on', b.dataset.v === (Settings.data.textSpeed || 'normal')));
+    $$('#sscare .btn').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === (Settings.data.scare !== false)));
     $$('#sdisp .btn').forEach(b => { b.classList.toggle('on', b.dataset.v === (Full.on ? 'full' : 'window')); if (b.dataset.v === 'full') b.disabled = !Full.ok });
     $$('#slay .btn').forEach(b => b.classList.toggle('on', b.dataset.v === Settings.data.layout));
     $$('#sthem .btn').forEach(b => b.classList.toggle('on', b.dataset.v === Settings.data.theme));
     $('#fsn').textContent = Full.ok ? '' : 'Browser ini tidak mendukung layar penuh (misalnya iPhone/iPad). Di Android, gunakan Chrome.';
   };
+  $('#stxt').onclick = e => { const b = e.target.closest('.btn'); if (!b) return; Snd.sfx('select'); Settings.set('textSpeed', b.dataset.v); Settings.save(); mark() };
+  $('#sscare').onclick = e => { const b = e.target.closest('.btn'); if (!b) return; Snd.sfx('select'); Settings.set('scare', b.dataset.v === '1'); Settings.save(); mark() };
+  const sname = $('#sname'); sname.value = playerName();
+  sname.oninput = () => Settings.set('playerName', sname.value.trim().slice(0, 24));
+  sname.onblur = () => Settings.save();
   $('#sdisp').onclick = async e => { const b = e.target.closest('.btn'); if (!b || b.disabled) return; Snd.sfx('select'); await Full.set(b.dataset.v === 'full'); Settings.set('display', Full.on ? 'full' : 'window'); mark() };
   $('#slay').onclick = e => { const b = e.target.closest('.btn'); if (!b) return; Snd.sfx('select'); Settings.set('layout', b.dataset.v); Layout.apply(); mark() };
   $('#sthem').onclick = e => { const b = e.target.closest('.btn'); if (!b) return; Snd.sfx('select'); Settings.set('theme', b.dataset.v); Settings.save(); Theme.apply(); mark() };
   addEventListener('settingschange', mark);
   const back = () => { Snd.sfx('cancelMenu'); cred.hidden ? go('menu') : showCred(false) };
-  $('#sback').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
+  $('#sback').onclick = back;
+  document.onkeydown = e => {
+    if (e.key !== 'Escape') return;
+    if ($('.modal-bg', stage)) { e.preventDefault(); Snd.sfx('cancelMenu'); closeModal(); return }
+    back();
+  };
   scene = { cleanup() { removeEventListener('settingschange', mark); document.onkeydown = null; el.innerHTML = '' } };
   mark(); paintInst(); el.classList.add('on');
 }
@@ -320,11 +681,13 @@ function scaffold(id) {
     Snd.sfx('select');
     if (pk >= 3 && D[m.key].poke) { const [t, e] = pick(D[m.key].poke); d.line(t, e); Ach.add('pk', m.key) } else talk();
   };
-  const back = () => { Snd.sfx('cancelMenu'); go(id === 'simulasi' ? 'simpick' : 'menu') };   // Simulasi Dasar mandiri kembali ke pemilih mode
-  $('#back').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
+  const backTarget = id === 'simulasi' ? 'simpick' : 'menu';   // Simulasi Dasar mandiri kembali ke pemilih mode
+  let keyHandler = null;
+  $('#back').onclick = () => requestBack(backTarget);
+  bindSceneKeys(d, () => keyHandler, backTarget);
   el.classList.add('on');
   scene = { cleanup() { clearInterval(idle); removeEventListener('pointerdown', act, true); removeEventListener('keydown', act, true); cur.unmount(); d.destroy(); el.innerHTML = ''; document.onkeydown = null } };
-  return { ch, d, panel: $('#panel'), chat };
+  return { ch, d, panel: $('#panel'), chat, onKey: fn => { keyHandler = fn } };
 }
 const IC = { out: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg>', gate: '<svg viewBox="0 0 16 16"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>', tab: '<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 8h11M8 2.5v11"/></svg>', wire: '<svg viewBox="0 0 16 16"><path d="M2 5h6v6h4"/><circle cx="13" cy="11" r="1.4" fill="currentColor"/></svg>', clock: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8l2.3 1.4"/></svg>', best: '<svg viewBox="0 0 16 16"><path d="M8 1.8l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="#ffd54a" stroke="none"/></svg>' };
 IC.chain = '<svg viewBox="0 0 16 16"><path d="M6.6 9.4l2.8-2.8M5.2 8L4 9.2a2.5 2.5 0 003.5 3.5L8.7 11.5M10.8 8L12 6.8A2.5 2.5 0 008.5 3.3L7.3 4.5"/></svg>';
@@ -348,12 +711,22 @@ const entryExtra = key => {
 
 /* MATERI (Sayori) */
 SC.materi = () => {
-  const S = scaffold('materi'); let p = 0, lastFlip = 0; const seen = new Set(), ms = new Set();
+  const S = scaffold('materi'); let p = 0, lastFlip = 0, inFlash = false; const seen = new Set(), ms = new Set();
+  const topBar = $('.top', $('#scene'));
+  if (topBar && !$('#plcbtn', topBar)) {
+    const pb = document.createElement('button');
+    pb.type = 'button'; pb.className = 'btn sm plcbtn'; pb.id = 'plcbtn';
+    pb.title = 'Lihat padanan gerbang logika ke Ladder Diagram PLC';
+    pb.textContent = '⚡ LADDER PLC';
+    pb.onclick = () => { Snd.sfx('select'); openPlcModal() };
+    topBar.appendChild(pb);
+  }
   const flipLine = () => { const now = performance.now(), fast = now - lastFlip < 2500; lastFlip = now; return fast && Math.random() < .6 ? [[pick(D.sayori.flipFast), 'happy']] : [] }; // pemain membalik halaman terlalu cepat
   // Flash Card: kartu diacak, panah berpindah kartu, ketuk kartu untuk membalik. Tidak ada penilaian dan tidak disimpan.
   const flash = () => {
+    inFlash = true;
     const deck = shuffle(FLASH.map((_, k) => k)), total = deck.length, tri = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M7 3l14 9-14 9z' : 'M17 3L3 12l14 9z'}"/></svg>`; let k = 0;
-    const quit = () => { Snd.sfx('cancelMenu'); S.panel.onkeydown = null; show() };
+    const quit = () => { inFlash = false; Snd.sfx('cancelMenu'); S.panel.onkeydown = null; show() };
     const card = () => {
       const C = FLASH[deck[k]];
       S.panel.innerHTML = `<div class="fcw"><div class="fch"><button class="btn sm" id="fcx">◀ MATERI</button></div>
@@ -371,9 +744,10 @@ SC.materi = () => {
   const show = (intro = []) => {
     const P = MATERI[p];
     S.panel.innerHTML = `<div class="board"><div class="bt">${p + 1}. ${P.t}</div><div class="bb">${P.html}</div></div>
-    <div class="nav"><button class="btn" id="pv">◀ SEBELUMNYA</button><span>${p + 1} / ${MATERI.length}</span><button class="btn" id="nx">SELANJUTNYA ▶</button><div class="qs" aria-hidden="true">${MATERI.map((_, k) => `<i class="${k < p ? 'done' : k === p ? 'cur' : ''}"></i>`).join('')}</div></div>`;
+    <div class="nav"><button class="btn" id="pv">◀ SEBELUMNYA</button><span>${p + 1} / ${MATERI.length}</span><button class="btn" id="nx">SELANJUTNYA ▶</button><div class="qs mqs" role="navigation" aria-label="Halaman materi">${MATERI.map((m, k) => `<button type="button" class="mpill ${k === p ? 'cur' : seen.has(k) ? 'done' : ''}" data-p="${k}" title="${k + 1}. ${m.t}" aria-label="Halaman ${k + 1}: ${m.t}"></button>`).join('')}</div></div>`;
     const pv = $('#pv'), nx = $('#nx'); pv.disabled = !p; nx.disabled = p === MATERI.length - 1;
     pv.onclick = () => { p--; Snd.sfx('flip_page'); show(flipLine()) }; nx.onclick = () => { p++; Snd.sfx('flip_page'); show(flipLine()) };
+    $$('.mpill', S.panel).forEach(b => b.onclick = () => { const k = +b.dataset.p; if (k !== p) { p = k; Snd.sfx('flip_page'); show(flipLine()) } });
     if (Story.on && p === MATERI.length - 1) { nx.disabled = false; nx.textContent = NEXT_LABEL.materi; nx.classList.add('contstory'); nx.onclick = () => { Snd.sfx('select'); Story.advance() } }   // lanjut cerita hanya setelah halaman terakhir
     if (p === MATERI.length - 1) { const c = $('.nav span', S.panel); c.outerHTML = '<button class="btn fcgo" id="fc">FLASH CARD</button>'; $('#fc').onclick = () => { Snd.sfx('select'); flash() } }   // Halaman terakhir: penghitung halaman diganti tombol Flash Card.
     const ex = Math.random() < .3 ? S.chat() : [pick(D.sayori.ex[p]), pick(['happy', 'talk', 'cheer'])];
@@ -382,6 +756,14 @@ SC.materi = () => {
     if (p === MATERI.length - 1 && !ms.has('e')) { ms.add('e'); extra.push([pick(D.sayori.end), 'happy'], [FLASH_SAY.go, 'cheer']) }
     S.d.say([...intro, ...(seen.has(p) ? [[pick(D.sayori.again), 'happy'], [P.say[0], P.e]] : [[P.say[0], P.e], ex, [P.say[1], P.e]]), ...extra, ...SL.materiPage(p, !seen.has(p)), ...(p === MATERI.length - 1 ? SL.materiEnd() : [])]); seen.add(p); Ach.add('mp', p);
   };
+  S.onKey(e => {
+    if (inFlash) {
+      if (e.key === 'Escape') { e.preventDefault(); $('#fcx')?.click(); return true }
+      return false;
+    }
+    if (e.key === 'ArrowLeft') { const b = $('#pv'); if (b && !b.disabled) { e.preventDefault(); b.click(); return true } }
+    if (e.key === 'ArrowRight') { const b = $('#nx'); if (b && !b.disabled) { e.preventDefault(); b.click(); return true } }
+  });
   show([...entryExtra('sayori'), ...pick(D.sayori.intro), ...SL.enter('materi')]);
 };
 
@@ -396,27 +778,47 @@ SC.simulasi = () => {
     const o = F[g](v[0], v[1]), hl = g === 'NOT' ? v[0] : v[0] * 2 + v[1];
     const nw = Story.on && open > 1 && !visited.has(GL[open - 1]) ? GL[open - 1] : '';   // gerbang yang baru terbuka dan belum diklik: tabnya bersinar
     S.panel.innerHTML = `<div class="tabs">${GL.map((x, k) => k < open ? `<button class="tab${x === g ? ' on' : ''}${x === nw ? ' hint' : ''}" data-g="${x}">${x}</button>` : `<button class="tab lock" data-g="${x}" disabled aria-label="${x}, terkunci. Ubah input ${GL[k - 1]} dulu">${x}</button>`).join('')}</div>
-    <div class="sim"><div class="card big">${gateSVG(g, v[0], g === 'NOT' ? null : v[1], o, true, Story.on && !touched.has(g))}<div class="schips"><span class="${v[0] ? 'on' : ''}">A = ${v[0]}</span>${g === 'NOT' ? '' : `<span class="${v[1] ? 'on' : ''}">B = ${v[1]}</span>`}<em>→</em><span class="y ${o ? 'on' : ''}">Y = ${o}</span></div><p class="tip">Klik saklar A / B untuk mengubah input · LED menunjukkan output Y</p></div><div class="card">${tt(g, hl)}<p class="fm">${FORM[g]}</p></div></div>${Story.on && met() ? `<div class="sbar"><button class="btn big contstory" id="sgo">${NEXT_LABEL.simulasi}</button></div>` : ''}`;
+    <div class="sim"><div class="card big">${gateSVG(g, v[0], g === 'NOT' ? null : v[1], o, true, Story.on && !touched.has(g))}<div class="schips"><span class="${v[0] ? 'on' : ''}">A = ${v[0]}</span>${g === 'NOT' ? '' : `<span class="${v[1] ? 'on' : ''}">B = ${v[1]}</span>`}<em>→</em><span class="y ${o ? 'on' : ''}">Y = ${o}</span></div><p class="tip">${g === 'NOT' ? 'Klik saklar A' : 'Klik saklar A / B'} untuk mengubah input · LED menunjukkan output Y</p></div><div class="card">${tt(g, hl)}<p class="fm">${FORM[g]}</p></div></div>${Story.on && met() ? `<div class="sbar"><button class="btn big contstory" id="sgo">${NEXT_LABEL.simulasi}</button></div>` : ''}`;
     const sg = $('#sgo', S.panel); if (sg) sg.onclick = () => { Snd.sfx('select'); Story.advance() };
+  };
+  const toggleInput = i => { // ubah input: 1 = metronomeBar (aksen), 0 = metronomeBeat
+    if (g === 'NOT' && i === 1) return;
+    v[i] ^= 1; togg++; touched.add(g);
+    const opened = Story.on && open < GL.length && GL[open - 1] === g; if (opened) open++;
+    draw(); Snd.sfx(v[i] ? 'metronomeBar' : 'metronomeBeat');
+    const o = F[g](v[0], v[1]), key = g === 'NOT' ? '' + v[0] : '' + v[0] + v[1], set = combos[g] ??= new Set(); set.add(key);
+    let line, isFull = false;
+    if (set.size === (g === 'NOT' ? 2 : 4) && !full.has(g)) { full.add(g); Ach.add('gt', g); isFull = true; line = full.size === GL.length ? DY.all : pick(DY.explored).replace('{g}', g) }
+    else line = Math.random() < .5 ? pick(DY.insight[g].slice(o ? 1 : 0, o ? 2 : 1)) : pick(o ? DY.on : DY.off).replace('{s}', st()).replace('{y}', o);
+    if (opened) S.d.say(met() ? ST.sim.ok : ST.sim.unlock[GL[open - 1]])
+    else if (togg === 8) S.d.line(DY.milestone.toggles, 'happy');
+    else if (!isFull && Math.random() < .12) { const [t, e] = S.chat(); S.d.line(t, e) } else S.d.line(line, o ? 'happy' : 'explain');
   };
   S.panel.onclick = e => {
     const t = e.target.closest('.tab:not(:disabled)'), w = e.target.closest('.sw');
     if (t) { // ganti gerbang
       g = t.dataset.g; const first = !visited.has(g); visited.add(g); draw(); Snd.sfx('select');
       S.d.say([[pick(DY.tab).replace('{g}', g), 'talk'], [SIM_SAY[g], 'explain'], ...(first ? [[DY.deep[g], 'happy']] : []), ...(first && new Set([...visited, 'AND']).size === 4 ? [[DY.milestone.gates, 'explain']] : []), ...SL.gate(g, first)]);
-    } else if (w) { // ubah input: 1 = metronomeBar (aksen), 0 = metronomeBeat
-      const i = +w.dataset.i; v[i] ^= 1; togg++; touched.add(g);
-      const opened = Story.on && open < GL.length && GL[open - 1] === g; if (opened) open++;
-      draw(); Snd.sfx(v[i] ? 'metronomeBar' : 'metronomeBeat');
-      const o = F[g](v[0], v[1]), key = g === 'NOT' ? '' + v[0] : '' + v[0] + v[1], set = combos[g] ??= new Set(); set.add(key);
-      let line, isFull = false;
-      if (set.size === (g === 'NOT' ? 2 : 4) && !full.has(g)) { full.add(g); Ach.add('gt', g); isFull = true; line = full.size === GL.length ? DY.all : pick(DY.explored).replace('{g}', g) }
-      else line = Math.random() < .5 ? pick(DY.insight[g].slice(o ? 1 : 0, o ? 2 : 1)) : pick(o ? DY.on : DY.off).replace('{s}', st()).replace('{y}', o);
-      if (opened) S.d.say(met() ? ST.sim.ok : ST.sim.unlock[GL[open - 1]])
-      else if (togg === 8) S.d.line(DY.milestone.toggles, 'happy');
-      else if (!isFull && Math.random() < .12) { const [t, e] = S.chat(); S.d.line(t, e) } else S.d.line(line, o ? 'happy' : 'explain');
-    }
+    } else if (w) toggleInput(+w.dataset.i);
   };
+  S.panel.onkeydown = e => {
+    const w = e.target.closest && e.target.closest('.sw');
+    if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); toggleInput(+w.dataset.i) }
+  };
+  S.onKey(e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const avail = GL.slice(0, open);
+      if (avail.length > 1) {
+        const nextG = avail[(avail.indexOf(g) + (e.key === 'ArrowRight' ? 1 : avail.length - 1)) % avail.length];
+        const tb = $(`.tab[data-g="${nextG}"]`, S.panel);
+        if (tb && !tb.disabled) { e.preventDefault(); tb.click(); return true }
+      }
+    }
+    if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.key === 'a' || e.key === 'A') { e.preventDefault(); toggleInput(0); return true }
+      if ((e.key === 'b' || e.key === 'B') && g !== 'NOT') { e.preventDefault(); toggleInput(1); return true }
+    }
+  });
   draw(); S.d.say([...entryExtra('yuri'), ...pick(DY.intro), [SIM_SAY.AND, 'explain'], ...SL.enter('sim')]);
 };
 
@@ -479,6 +881,11 @@ function renderQ(panel, Q, i, n, { reveal, onAns, next, onPick, timer, onTime, l
     const tm = $('.tmr', panel), bar = $('.tbar', panel); let t0 = performance.now(), hid = 0, lastS = 99;
     panel._vc = () => {   // layar mati / pindah tab: waktu berhenti, bar ikut berhenti
       const now = performance.now(); if (document.hidden) { hid = now; bar.classList.add('stop') } else if (hid) { t0 += now - hid; hid = 0; if (!locked) bar.classList.remove('stop') }
+    };
+    panel._pause = on => {   // jeda timer saat modal riwayat/konfirmasi keluar terbuka
+      const now = performance.now();
+      if (on) { if (!hid) { hid = now; bar.classList.add('stop') } }
+      else if (hid && !document.hidden) { t0 += now - hid; hid = 0; if (!locked) bar.classList.remove('stop') }
     };
     document.addEventListener('visibilitychange', panel._vc);
     const timeUp = () => {
@@ -554,7 +961,7 @@ const starSnd = n => { for (let k = 0; k < n; k++) setTimeout(() => Snd.cue('sta
 SC.latihan = () => {
   const S = scaffold('latihan'), DN = D.natsuki, N = 8, W = () => mode === 'waktu', C = () => mode === 'berantai', lv = () => Math.floor(i / 4) + 1, bk = () => W() ? 'tkm_latihan_best_w' : 'tkm_latihan_best', best = () => store.get(bk(), 0);
   let qs, i, sc, good, bad, wasBad, mx, mode = 'santai', late = false, tout = 0, tq = 0, tsum = 0, tn = 0, marks = [], hb = 0, cb = false, gap = 9, log = [], pk = -1;   // log: tiap soal yang dijawab (untuk PEMBAHASAN); pk: pilihan terakhir pada soal berjalan; marks: hasil tiap soal (titik progres); hb/cb: lencana Bangkit; gap: jarak sejak tamu terakhir
-  const begin = m => { mode = m || mode; qs = C() ? [] : makeSet(N); i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; Ach.hold = W() || C(); q() };
+  const begin = m => { activeQuiz = true; mode = m || mode; qs = C() ? [] : makeSet(N); i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; Ach.hold = W() || C(); q() };
   const POOL = [[0, 1, 3, 11, 8], [2, 4, 13, 14, 12, 0, 1, 11], [5, 6, 10, 7, 9, 15, 2, 4], [5, 6, 7, 9, 10, 15, 12, 14]];   // Berantai: indeks QGEN per tingkat level
   const gen = () => { const p = POOL[Math.min(lv(), 4) - 1]; let x; for (let t = 0; t < 6; t++) if ((x = QGEN[pick(p)]()).kind !== qs[i - 1]?.kind) break; return x };
   const cmb = pop => {   // lencana COMBO di kepala soal; hanya selama sesi, tidak disimpan
@@ -574,7 +981,7 @@ SC.latihan = () => {
     queueMicrotask(() => cmb(false)); tq = performance.now();
     renderQ(S.panel, qs[i], i, N, { reveal: true, marks, chain: C() && { lv: lv() }, last: () => C() ? bad > 0 : i + 1 >= N, timer: C() || W() ? LAT_TIME : 0, onTime: () => { late = true; tout++ }, next: () => (C() ? (++i, !bad) : ++i < N) ? q() : end(),
       onPick: (k, prev) => { pk = k; if (prev >= 0 && k !== prev && Math.random() < .7) S.d.line(pick(DN.change), pick(['hmph', 'smug'])) }, onAns: ok => {
-      const tu = late; late = false; log.push({ Q: qs[i], ok, k: pk, tu }); tsum += performance.now() - tq; tn++; const had = good; sc += ok ? 1 : 0; ok ? (good++, bad = 0, mx = Math.max(mx, good)) : (bad++, good = 0, hb = Math.max(hb, bad)); const wb = wasBad; wasBad = !ok; ok ? cmb(true) : had >= 2 && lose();
+      const tu = late; late = false; Stats.record(qs[i], ok); log.push({ Q: qs[i], ok, k: pk, tu }); tsum += performance.now() - tq; tn++; const had = good; sc += ok ? 1 : 0; ok ? (good++, bad = 0, mx = Math.max(mx, good)) : (bad++, good = 0, hb = Math.max(hb, bad)); const wb = wasBad; wasBad = !ok; ok ? cmb(true) : had >= 2 && lose();
       if (ok && good >= 3 && hb >= 2) cb = true;
       marks[i] = ok ? 'ok' : 'bad'; $$('.qs i', S.panel)[i]?.classList.add(ok ? 'ok' : 'bad'); if (!tu) Snd.cue(ok ? 'ok' : 'bad');
       const g = ok ? (good === 3 || (C() ? good % 5 === 0 : good === 5) ? 'streak' : '') : tu && gap >= 2 && Math.random() < .7 ? 'time' : '', guest = g ? cameo('natsuki', g, good) : []; gap = guest.length ? 0 : gap + 1;   // tamu: momen penting saja, tidak berturut-turut
@@ -600,6 +1007,7 @@ SC.latihan = () => {
     S.d.line(pick(DN.review), 'talk');
   };
   const endC = () => {
+    activeQuiz = false;
     const L = Math.floor((Math.max(tn, 1) - 1) / 4) + 1, pn = chBest()?.n || 0, rec = pn > 0 && sc > pn; if (sc > pn) store.set('tkm_chain_best', { n: sc, lv: L }); Ach.hold = false; Ach.check();
     const bn = Math.max(sc, pn), avg = tn ? tsum / tn / 1000 : 0, bd = [rec && ['Rekor baru', 'Lebih jauh dari rekor sebelumnya']].filter(Boolean);
     const show = fx => {
@@ -613,6 +1021,7 @@ SC.latihan = () => {
   };
   const end = () => {
     if (C()) return endC();
+    activeQuiz = false;
     const prev = best(), rec = prev > 0 && sc > prev; if (sc > prev) store.set(bk(), sc);
     const avg = tn ? tsum / tn / 1000 : 99, stars = sc >= 7 && avg <= 22 ? 3 : sc >= 5 ? 2 : 1,   // bintang: 3 = skor 7+ dan rata-rata <= 22 dtk, 2 = skor 5+, 1 = selesai
       bd = [sc === N && ['Skor penuh', 'Semua soal benar'], sc === N || mx < 5 ? 0 : ['Beruntun ×' + mx, mx + ' jawaban benar berturut-turut'], sc >= 6 && avg <= 12 && ['Kilat', 'Rata-rata di bawah 12 detik per soal'], W() && !tout && ['Tepat waktu', 'Tidak ada soal yang kehabisan waktu'], cb && ['Bangkit', 'Benar 3 kali berturut-turut setelah 2 kali salah'], rec && ['Rekor baru', 'Mengalahkan skor terbaik sebelumnya']].filter(Boolean),
@@ -631,6 +1040,17 @@ SC.latihan = () => {
     const tier = sc === N ? 'perfect' : sc >= 6 ? 'good' : sc >= 4 ? 'mid' : 'low', e = { perfect: 'happy', good: 'happy', mid: 'smug', low: 'angry' }[tier];
     S.d.say([[pick(DN.res[tier]), e], ...(rec ? [[pick(DN.record), 'smug']] : []), ...SL.lat('end', sc)]);
   };
+  S.onKey(e => {
+    if (!activeQuiz || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-4]$/.test(e.key)) {
+      const opt = $$('.opt', S.panel)[+e.key - 1];
+      if (opt && !opt.disabled) { e.preventDefault(); opt.click(); return true }
+    }
+    if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') {
+      const act = $('#ck, #chk, #dchk, #lchk, #qn', S.panel);
+      if (act && !act.disabled) { e.preventDefault(); act.click(); return true }
+    }
+  });
   startCard(S, 'LATIHAN', `<p class="bestp">${IC.best}Skor terbaik: <b>${best()}/${N}</b>${Story.on || !store.get('tkm_latihan_best_w', 0) ? '' : ` · Waktu: <b>${store.get('tkm_latihan_best_w', 0)}/${N}</b>`}${Story.on || !chBest() ? '' : ` · Berantai: <b>${chBest().n}</b>`}</p>`, () => begin('santai'), Story.on ? null : [['MODE WAKTU', '', () => begin('waktu')], ['BERANTAI', '', () => begin('berantai'), IC.chain]]);
   S.d.say([...entryExtra('natsuki'), ...pick(DN.intro), ...SL.enter('lat')]);
 };
@@ -649,7 +1069,7 @@ const scare = () => new Promise(done => {
 SC.evaluasi = () => {
   const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late, lives, lost;
   const bestTxt = () => best() == null ? 'Belum ada' : `${best() * 10} (${best()}/${N} benar)`;
-  const begin = () => { qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; lives = 3; lost = late = false; Ach.hold = true; q() };
+  const begin = () => { activeQuiz = true; qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; lives = 3; lost = late = false; Ach.hold = true; q() };
   const heartLoss = () => { const l = $('.lives', S.panel); l.children[lives]?.classList.add('brk'); l.classList.remove('hit'); void l.offsetWidth; l.classList.add('hit') };   // nyawa yang baru hilang bergetar di kepala soal berikutnya
   const q = () => {
     lastK = -1;
@@ -662,17 +1082,30 @@ SC.evaluasi = () => {
     if (ls) S.d.say([[pick(tl ? DM.life.timeUp : lives === 1 ? DM.life.last : DM.life.lost).replace('{n}', lives), 'talk'], ...(lives === 1 ? cameo('monika', 'last') : tl && Math.random() < .6 ? cameo('monika', 'time') : [])]);
     else if (tl) S.d.say([[DM.life.late, 'talk'], ...(Math.random() < .6 ? cameo('monika', 'time') : [])]);
     let swaps = 0; // berapa kali pemain mengganti jawaban pada soal ini
-    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { if (ok) right++; else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
+    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { Stats.record(qs[i], ok); if (ok) right++; else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
       onPick: (k, prev) => { lastK = k; if (prev >= 0 && k !== prev) swaps++; if (swaps >= 3 && prev >= 0 && k !== prev) S.d.line(pick(DM.waver), 'wink'); else if (Story.on && swaps === 2 && prev >= 0 && k !== prev) S.d.say(ST.eval.swap); else if (k !== prev && Math.random() < (prev < 0 ? .4 : .85)) S.d.line(pick(prev < 0 ? DM.noted : DM.change), prev < 0 ? 'talk' : pick(['wink', 'talk'])) } });
     if (ls) heartLoss();
   };
   const end = async () => {
-    if (lives <= 0 && !Story.on && Math.random() < SCARE_CHANCE) await scare();
+    activeQuiz = false;
+    if (Settings.data.scare !== false && !still() && lives <= 0 && !Story.on && Math.random() < SCARE_CHANCE) await scare();
     const out = lives <= 0 && i < N, asked = log.length, wrong = asked - right, gr = GRADES.find(g => right >= g.min), prev = best(), rec = prev != null && right > prev; if (prev == null || right > prev) store.set('tkm_eval_best', right); Ach.hold = false; if (!out && lives === 1) Ach.add('bd', 'tipis'); else Ach.check();   // soal yang belum dikerjakan tidak dihitung benar
     const stN = right >= 9 ? 3 : right >= 7 ? 2 : right >= 5 ? 1 : 0, show = fx => {
-      S.panel.innerHTML = `<div class="startcard sc res" data-t="monika"><h2>${out ? 'NYAWA HABIS' : 'HASIL EVALUASI'}</h2><div class="rg"><div class="rb ok"><span>Benar</span><b>${right}</b></div><div class="rb bad"><span>Salah</span><b>${wrong}</b></div></div>${starRow(stN, 3)}<p class="grade">${gr.t}</p>${out ? `<p class="bestp">Berhenti di soal ${asked} dari ${N}</p>` : ''}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p><div class="rbtn"><button class="btn big" id="go">ULANGI ↻</button><button class="btn" id="rv">PEMBAHASAN</button></div></div>`;
+      S.panel.innerHTML = `<div class="startcard sc res" data-t="monika"><h2>${out ? 'NYAWA HABIS' : 'HASIL EVALUASI'}</h2><div class="rg"><div class="rb ok"><span>Benar</span><b>${right}</b></div><div class="rb bad"><span>Salah</span><b>${wrong}</b></div></div>${starRow(stN, 3)}<p class="grade">${gr.t}</p>${out ? `<p class="bestp">Berhenti di soal ${asked} dari ${N}</p>` : ''}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p><div class="rbtn"><button class="btn big" id="go">ULANGI ↻</button><button class="btn" id="rv">PEMBAHASAN</button><button class="btn sm" id="dlcard">⬇ UNDUH KARTU</button></div></div>`;
       $('#go').onclick = () => { Snd.sfx('select'); begin() };
       $('#rv').onclick = () => { Snd.sfx('select'); review() };
+      $('#dlcard').onclick = async e => {
+        const b = e.currentTarget; Snd.sfx('select');
+        await downloadResultCard({
+          filename: 'DDLC-Logic-Club-Evaluasi.png',
+          title: out ? 'HASIL EVALUASI (NYAWA HABIS)' : 'HASIL EVALUASI AKHIR',
+          scoreText: `${right * 10} / 100`,
+          grade: gr.t,
+          stats: [`Benar: ${right}/${N}`, `Salah: ${wrong}`, `Nilai terbaik: ${best() * 10}`],
+          charKey: 'monika'
+        });
+        b.textContent = '✓ TERSIMPAN'; setTimeout(() => { if (b.isConnected) b.textContent = '⬇ UNDUH KARTU' }, 1800);
+      };
       if (fx) { starSnd(stN); if (out) Snd.cue('over'); countUp($('.rb.ok b', S.panel), right); countUp($('.rb.bad b', S.panel), wrong); if (right >= 7) confetti($('.startcard', S.panel), right >= 9 ? 30 : 16); if (right >= 7) hop(right >= 9 ? 2 : 1) }
       if (Story.on) $('.startcard', S.panel).appendChild(Story.contBtn('evaluasi'));
     };
@@ -684,8 +1117,20 @@ SC.evaluasi = () => {
     };
     if (Story.on) Story.record('ev', right);
     show(true);
-    S.d.say([...(out ? [[pick(DM.life.out).replace('{a}', asked).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t), 'talk'], ...cameo('monika', 'out')] : [[pick(DM.res).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t), gr.e], [pick(gr.s), gr.e]]), ...(rec ? [[pick(DM.record), 'happy']] : []), ...(Math.random() < .6 ? [[pick(DM.after[right >= 7 ? 'high' : right >= 5 ? 'mid' : 'low']), 'wink']] : []), ...SL.eval('end', right)]);
+    const resLine = (!out && playerName() ? `${playerName()}, ` : '') + pick(DM.res).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t);
+    S.d.say([...(out ? [[pick(DM.life.out).replace('{a}', asked).replace('{r}', right).replace('{N}', N).replace('{t}', gr.t), 'talk'], ...cameo('monika', 'out')] : [[resLine, gr.e], [pick(gr.s), gr.e]]), ...(rec ? [[pick(DM.record), 'happy']] : []), ...(Math.random() < .6 ? [[pick(DM.after[right >= 7 ? 'high' : right >= 5 ? 'mid' : 'low']), 'wink']] : []), ...SL.eval('end', right)]);
   };
+  S.onKey(e => {
+    if (!activeQuiz || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-4]$/.test(e.key)) {
+      const opt = $$('.opt', S.panel)[+e.key - 1];
+      if (opt && !opt.disabled) { e.preventDefault(); opt.click(); return true }
+    }
+    if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') {
+      const act = $('#qn', S.panel);
+      if (act && !act.disabled) { e.preventDefault(); act.click(); return true }
+    }
+  });
   startCard(S, 'EVALUASI AKHIR', `${chipRow([['out', `${N} soal`], ['clock', `${EVAL_TIME} detik / soal`], ['heart', '3 nyawa']])}<p class="bestp">${IC.best}Nilai terbaik: <b>${bestTxt()}</b></p>`, begin);
   S.d.say([...entryExtra('monika'), ...pick(DM.intro), ...SL.enter('eval')]);
 };
@@ -705,6 +1150,7 @@ SC.harian = () => {
     renderQ(S.panel, Q, 0, 1, {
       reveal: true,
       onAns: ok => {
+        Stats.record(Q, ok);
         const d = Daily.save(Daily.data().h, day, ok), st = Daily.streak(d.h, day), mile = DQ_MILE.includes(st); Ach.check();
         Snd.cue(ok ? 'ok' : 'bad'); if (mile) setTimeout(() => Snd.cue('badge'), 300);
         S.d.say([[ok ? pick(['Tepat. Satu hari lagi masuk ke hari beruntunmu.', 'Benar. Soal ini sama untuk semua orang hari ini, jadi boleh kamu bahas dengan teman.', 'Betul. Cocokkan alasanmu dengan penjelasannya.']) : pick(['Belum tepat. Hari beruntunmu tetap bertambah, karena menjawab saja sudah dihitung.', 'Salah di soal harian tidak mengurangi apa-apa. Baca penjelasannya, besok jenis soalnya berbeda.']), ok ? 'happy' : 'talk'],
@@ -739,8 +1185,21 @@ document.addEventListener('pointermove', e => {
   Layout.init();
   document.addEventListener('pointerdown', e => spark(e, 5));
   const ico = off => `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${off ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>'}</svg>`;
-  $('#mute').innerHTML = ico(false);
-  $('#mute').onclick = e => { e.currentTarget.innerHTML = ico(Snd.mute()) };
+  const syncMute = () => {
+    const b = $('#mute');
+    b.innerHTML = ico(Snd.muted);
+    b.setAttribute('aria-pressed', String(Snd.muted));
+    b.title = Snd.muted ? 'Suara mati (klik atau tekan M untuk aktifkan)' : 'Suara aktif (klik atau tekan M untuk bisukan)';
+  };
+  syncMute();
+  $('#mute').onclick = () => { Snd.mute(); Settings.set('muted', Snd.muted); Settings.save(); syncMute() };
+  document.addEventListener('keydown', e => {
+    if ($('#scare') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ($('.modal-bg', stage)) return;
+    if (e.key === 'm' || e.key === 'M') $('#mute').click();
+  });
   const btn = $('#startBtn'), msg = $('#loadmsg');
   try {
     together = new Actor(await loadAtlas('assets/img/dokitogether'), { t: { name: 'Doki together club monika', fps: 12, loop: true } });

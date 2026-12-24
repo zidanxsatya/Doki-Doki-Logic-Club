@@ -139,11 +139,12 @@ Story.scaffold = id => {
   addEventListener('pointerdown', act, true); addEventListener('keydown', act, true);
   const idle = setInterval(() => { if (performance.now() - last > 25000 && !d.typing && !d.q.length) { last = performance.now(); talk() } }, 2000);
   $('.pt', el).onclick = () => { if (d.typing || d.q.length) { d.advance(); return } Snd.sfx('select'); talk() };
-  const back = () => { Snd.sfx('cancelMenu'); go('menu') };
-  $('#back').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
+  let keyHandler = null;
+  $('#back').onclick = () => requestBack('menu');
+  bindSceneKeys(d, () => keyHandler, 'menu');
   el.classList.add('on');
   scene = { cleanup() { clearInterval(idle); removeEventListener('pointerdown', act, true); removeEventListener('keydown', act, true); d.destroy(); el.classList.remove('story'); el.innerHTML = ''; document.onkeydown = null } };
-  return { ch: cast[m.key], d, panel: $('#panel'), chat };
+  return { ch: cast[m.key], d, panel: $('#panel'), chat, onKey: fn => { keyHandler = fn } };
 };
 
 /* adegan cerita: sprite diam + dialog multi-karakter */
@@ -195,8 +196,12 @@ function narrScene(id) {
   const after = () => { if (phase === 0) { phase = 1; askUI() } else if (phase === 2) done() };
   const watch = setInterval(() => { if (!d.typing && !d.q.length && d.shown && phase !== 1) { after(); if (phase === 2) clearInterval(watch) } }, 200);
   d.say(first, after);
-  const back = () => { Snd.sfx('cancelMenu'); go('menu') };
-  $('#back').onclick = back; document.onkeydown = e => { if (e.key === 'Escape') back() };
+  $('#back').onclick = () => requestBack('menu');
+  bindSceneKeys(d, () => e => {
+    if ((e.key === 'Enter' || e.key === ' ') && !goBtn.hidden && phase === 2 && document.activeElement?.tagName !== 'BUTTON') {
+      e.preventDefault(); goBtn.click(); return true;
+    }
+  }, 'menu');
   $$('.ns', el).forEach(n => n.classList.toggle('on', n.dataset.k === lines[0][2]));
   el.classList.add('on');
   scene = { cleanup() { clearInterval(watch); askEnd(); d.destroy(); el.classList.remove('narr', 'kz'); el.innerHTML = ''; document.onkeydown = null } };
@@ -330,8 +335,20 @@ const ST = {
     },
     card: panel => {
       const p = Story.prog(), r = p.ev ?? 0, g = GRADES.find(x => r >= x.min);
-      panel.innerHTML = `<div class="startcard res" data-t="monika"><h2>HASIL CERITA</h2><div class="rg"><div><b>${p.lat ?? '-'}</b>Latihan /8</div><div><b>${r * 10}</b>Evaluasi</div><div><b>${r / EVAL_N * 100}%</b>Benar</div></div><p class="grade">${g.t}</p><div class="rfoot"><button class="btn" id="again">↻ MAIN CERITA LAGI</button></div></div>`;
+      panel.innerHTML = `<div class="startcard res" data-t="monika"><h2>HASIL CERITA</h2><div class="rg"><div><b>${p.lat ?? '-'}</b>Latihan /8</div><div><b>${r * 10}</b>Evaluasi</div><div><b>${r / EVAL_N * 100}%</b>Benar</div></div><p class="grade">${g.t}</p><div class="rfoot"><button class="btn" id="again">↻ MAIN CERITA LAGI</button><button class="btn sm" id="dlstory">⬇ UNDUH KARTU</button></div></div>`;
       $('#again', panel).onclick = () => { Snd.sfx('select'); Story.start(true) };
+      $('#dlstory', panel).onclick = async e => {
+        const b = e.currentTarget; Snd.sfx('select');
+        await downloadResultCard({
+          filename: 'DDLC-Logic-Club-Cerita.png',
+          title: 'TAMAT MODE CERITA',
+          scoreText: `${r * 10} / 100`,
+          grade: g.t,
+          stats: [`Latihan: ${p.lat ?? '-'}/8`, `Evaluasi: ${r}/${EVAL_N}`, `Akurasi: ${Math.round(r / EVAL_N * 100)}%`],
+          charKey: 'monika'
+        });
+        b.textContent = '✓ TERSIMPAN'; setTimeout(() => { if (b.isConnected) b.textContent = '⬇ UNDUH KARTU' }, 1800);
+      };
     }
   },
 
@@ -504,6 +521,6 @@ SC.n_end = () => { const p = Story.prog(); p.step = 0; p.done = true; Story.save
 /* v78: di Mode Cerita, mengetuk di mana saja memajukan dialog, sama seperti mengetuk kotak dialognya. Pengecekan dilakukan di fase capture, sebelum handler lain mengubah isi layar. Yang dilewati: tombol, tab, saklar, pilihan, kartu bab, kotak dialog dan potret (semuanya berkursor tangan atau berupa kontrol), karena masing-masing sudah punya handler sendiri. Target yang sudah lepas dari halaman dan layar penutup peralihan (#fade) juga dilewati, supaya ketukan saat berpindah layar tidak mengenai dialog yang akan dibuang. */
 document.addEventListener('click', e => {
   const d = Dialogue.cur, t = e.target;
-  if (!Story.on || !d || d.dead || !d.el.isConnected || !t.isConnected || t.id === 'fade' || t.closest('button,a,input,select,textarea,label,summary,[role=button],[tabindex]') || getComputedStyle(t).cursor === 'pointer') return;
+  if (!Story.on || !d || d.dead || !d.el.isConnected || !t.isConnected || t.id === 'fade' || t.closest('.modal-bg,button,a,input,select,textarea,label,summary,[role=button],[tabindex]') || getComputedStyle(t).cursor === 'pointer') return;
   d.advance();
 }, true);
