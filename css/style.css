@@ -1575,3 +1575,6 @@ body:not(.m) .xside{gap:8px}
 body:not(.m) .xcard{padding:7px 12px}
 body:not(.m) .xex{line-height:1.45;padding:3px 8px;margin-top:5px}
 body:not(.m) .xmsg{margin-top:5px}
+
+/* v91: titik-titik latar layar awal dan menu utama bergeser diagonal ke bawah. 42px = satu ubin pola, jadi putarannya tanpa loncatan. Lingkaran putih di belakang karakter (.mchar::before) tidak ikut bergerak. */
+#start::before,#menu .mbg::before{inset:-42px;animation:pan 3s linear infinite}
