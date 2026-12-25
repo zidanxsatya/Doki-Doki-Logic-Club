@@ -129,8 +129,8 @@ function makeCast(ptEl) {
 }
 
 /* kerangka diskusi edukasi mode cerita (pengganti scaffold biasa, API sama) */
-Story.scaffold = id => {
-  const m = M[id], el = $('#scene'), n = STEPS.indexOf(id), tot = 4, no = CHAPI.indexOf(n) + 1;
+Story.scaffold = (id, m = M[id]) => {
+  const el = $('#scene'), n = STEPS.indexOf(id), tot = 4, no = CHAPI.indexOf(n) + 1;
   el.classList.add('story'); el.dataset.sec = id;
   el.innerHTML = `<div class="bg" data-b="${m.bg}" style="background-image:url(assets/img/${m.bg}.webp)"></div><div class="top"><button class="btn sm" id="back">◀ MENU</button><b>${m.label}</b><i class="hintc">Cerita ${no}/${tot}</i></div><div id="panel" class="panel"></div><div class="pt"><span class="pn"></span><img alt=""></div><div class="dlg"></div>`;
   const cast = makeCast($('.pt', el)), d = new Dialogue($('.dlg', el), cast[m.key], cast), bags = {}, chatOf = k => (bags[k] ??= bag(D[k].chat))();
@@ -279,15 +279,15 @@ const ST = {
   n_3: {
     bg: 'Music_Room', title: 'Latihan selesai', go: 'KE KASUS NYATA ▶',
     ask: { at: 4, q: 'Menurutmu, gerbang logika paling sering muncul di mana?', opts: [
-      { t: 'Alarm dan sensor', lines: [L('m', 'Tepat. Itu kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu. Nyebutnya gampang, milih gerbangnya harus teliti.', 'smug')] },
-      { t: 'Lampu dan saklar', lines: [L('s', 'Lampu tangga di rumahku begitu! Nanti kita bahas.', 'cheer'), L('y', 'Itu kasus kedua. Satu lampu, dua saklar.', 'happy')] },
+      { t: 'Alarm dan sensor', lines: [L('m', 'Tepat. Itu kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu. Sekarang buktikan sendiri.', 'smug')] },
+      { t: 'Lampu dan saklar', lines: [L('s', 'Lampu tangga di rumahku begitu! Nanti kita bahas.', 'cheer'), L('y', 'Itu kasus kedua. Satu lampu, dua tombol.', 'happy')] },
       { t: 'Belum kepikiran', lines: [L('y', 'Wajar. Justru itu yang mau kita lihat sekarang.', 'calm'), L('s', 'Aku juga belum kepikiran. Kita lihat bareng aja.', 'happy')] }
     ] },
     lines: [
       L('m', 'Latihan selesai. Sebelum Evaluasi, ada satu hal yang mau kami tunjukkan.', 'calm'),
       L('s', 'Kasus nyata! Ternyata gerbang yang kamu pelajari dipakai di sekitar kita.', 'cheer'),
-      L('n', 'Bukan teori doang. Kamu yang milih gerbangnya, kami yang nguji.', 'smug'),
-      L('y', 'Ada tiga kasus: alarm, lampu tangga, dan brankas. Tiap kasus cukup pilih satu gerbang.', 'explain'),
+      L('n', 'Bukan teori doang. Kamu tinggal coba alatnya, lalu lihat sendiri hasilnya.', 'smug'),
+      L('y', 'Ada tiga kasus: alarm, lampu tangga, dan brankas. Tiap kasus satu alat dan satu gerbang.', 'explain'),
       L('m', 'Sebelum mulai, tebak dulu: menurutmu gerbang logika paling sering muncul di mana?', 'talk'),
       L('y', 'Sebenarnya hampir di mana-mana: alarm, lampu, pintu otomatis, mesin cuci. Semuanya memutuskan sesuatu dari beberapa sinyal.', 'explain'),
       L('s', 'Ayo mulai dari alarm!', 'cheer')
@@ -405,78 +405,59 @@ const ST = {
   }
 };
 
-/* KASUS NYATA (v33): pemain memilih gerbang untuk tiap tahap, rangkaiannya diuji dengan skenario.
-   in = sinyal masuk (urutan = urutan nilai di sc); st = tahap [{id, in, opts, ans, name, hint}], tahap terakhir = keluaran; sc = [...nilai input, teks skenario]. 'KABEL' = sinyal diteruskan tanpa gerbang. */
+/* KASUS NYATA (v94): pemain mencoba sebuah alat, tanpa soal dan tanpa jawaban salah. Tiap saklar yang ditekan mengisi satu baris tabel; setelah semua baris terisi, papan menampilkan kesimpulan gerbangnya.
+   k = satu-satunya karakter di kotak kiri; g = gerbang; sw = saklar [nama, teks saat 0, teks saat 1]; out = [nama alat, teks saat 0, teks saat 1]; init = posisi awal saklar. */
 const KASUS = {
   k_alarm: {
-    no: 1, bg: 'DDLCbg', title: 'Kasus 1 dari 3: Alarm toko', go: 'KASUS BERIKUTNYA ▶', name: 'ALARM TOKO KUE',
-    desc: 'Alarm harus bunyi kalau pintu <b>atau</b> jendela dibuka.',
-    in: { P: 'Pintu', J: 'Jendela' }, val: ['Tertutup', 'Dibuka'], out: ['BUNYI', 'DIAM'],
-    st: [{ id: 'Y', in: ['P', 'J'], opts: ['AND', 'OR', 'XOR'], ans: 'OR', name: 'Alarm', hint: L('y', 'Satu saja yang dibuka, alarm sudah harus bunyi. Dua-duanya dibuka juga tetap bunyi.', 'explain') }],
-    sc: [[0, 0], [1, 0], [0, 1], [1, 1]],
-    lines: [
-      L('n', 'Kasus pertama punyaku. Aku mau buka toko kue kecil, jadi butuh alarm.', 'happy'),
-      L('s', 'Aku yang jadi pencuri percobaan!', 'playful'),
-      L('n', 'Diam, Sayori. Aturannya gampang: pintu atau jendela dibuka, alarm bunyi. Pilih satu gerbang yang cocok.', 'hmph')
-    ],
-    win: [L('y', 'Benar, OR. Salah satu dibuka sudah cukup untuk membunyikan alarm.', 'explain'), L('n', 'Alarmku jalan. ...Lumayan. Eh, bagus!', 'happy'), L('s', 'Pencuri percobaannya tertangkap!', 'cheer')]
+    no: 1, k: 'natsuki', title: 'Kasus 1 dari 3: Alarm toko', go: 'KASUS BERIKUTNYA ▶', name: 'ALARM TOKO KUE', g: 'NOT',
+    task: 'Tekan tombol pintu, lalu lihat alarmnya.',
+    sw: [['Pintu', 'Dibuka', 'Tertutup']], out: ['Alarm', 'DIAM', 'BUNYI'], init: [1],
+    end: 'Pintu <b>TIDAK</b> tertutup, alarm bunyi. Ini gerbang <b>NOT</b> (kebalikan).',
+    lines: [L('n', 'Ini alarm toko kueku. Coba buka dan tutup pintunya, terus perhatikan alarmnya.', 'happy')],
+    win: [L('n', 'Lihat? Tertutup, alarm diam. Tidak tertutup, alarm bunyi. NOT itu selalu membalik.', 'smug')]
   },
   k_tangga: {
-    no: 2, bg: 'Music_Room', title: 'Kasus 2 dari 3: Lampu tangga', go: 'KASUS BERIKUTNYA ▶', name: 'LAMPU TANGGA',
-    desc: 'Lampu nyala kalau <b>hanya satu</b> saklar yang ditekan.',
-    in: { A: 'Saklar bawah', B: 'Saklar atas' }, val: ['Biasa', 'Ditekan'], out: ['NYALA', 'MATI'],
-    st: [{ id: 'Y', in: ['A', 'B'], opts: ['AND', 'OR', 'XOR'], ans: 'XOR', name: 'Lampu', hint: L('y', 'Kalau dua saklar sama, lampunya mati. Kalau beda, lampunya nyala. Gerbang mana yang mencari "beda"?', 'explain') }],
-    sc: [[0, 0], [1, 0], [0, 1], [1, 1]],
-    lines: [
-      L('s', 'Kasus kedua dari rumahku! Di tangga ada dua saklar, satu di bawah dan satu di atas.', 'talk'),
-      L('y', 'Tekan salah satu, lampu nyala. Tekan dua-duanya, lampu mati lagi. Pilih satu gerbang yang cocok.', 'explain')
-    ],
-    win: [L('y', 'Benar, XOR. Hasilnya 1 kalau kedua input berbeda, 0 kalau sama.', 'explain'), L('s', 'Jadi itu gunanya XOR! Kukira dia cuma ada di soal ujian.', 'shock'), L('n', 'Sekarang kamu tahu. Jangan tertukar sama OR lagi.', 'smug')]
+    no: 2, k: 'sayori', title: 'Kasus 2 dari 3: Lampu tangga', go: 'KASUS BERIKUTNYA ▶', name: 'LAMPU TANGGA', g: 'OR',
+    task: 'Coba semua posisi tombol, lalu lihat lampunya.',
+    sw: [['Tombol bawah', 'Lepas', 'Ditekan'], ['Tombol atas', 'Lepas', 'Ditekan']], out: ['Lampu', 'MATI', 'NYALA'],
+    end: 'Tombol bawah <b>ATAU</b> atas, lampu nyala. Ini gerbang <b>OR</b>.',
+    lines: [L('s', 'Ini lampu tangga di rumahku! Ada tombol di bawah dan di atas. Coba semuanya, ya.', 'cheer')],
+    win: [L('s', 'Satu tombol aja udah cukup buat nyalain lampunya. Itu OR!', 'happy')]
   },
   k_brankas: {
-    no: 3, bg: 'DDLCbg', title: 'Kasus 3 dari 3: Brankas klub', go: 'KE PENUTUP KASUS ▶', name: 'BRANKAS KLUB',
-    desc: 'Brankas terbuka hanya kalau kunci ketua <b>dan</b> kunci wakil diputar.',
-    in: { K: 'Kunci ketua', W: 'Kunci wakil' }, val: ['Diam', 'Diputar'], out: ['TERBUKA', 'TERKUNCI'],
-    st: [{ id: 'Y', in: ['K', 'W'], opts: ['AND', 'OR', 'XOR'], ans: 'AND', name: 'Brankas', hint: L('m', 'Satu kunci saja tidak cukup. Dua-duanya harus diputar.', 'talk') }],
-    sc: [[0, 0], [1, 0], [0, 1], [1, 1]],
-    lines: [
-      L('m', 'Kasus terakhir punyaku. Klub kita punya brankas kecil untuk uang kas.', 'calm'),
-      L('m', 'Ada dua kunci, dipegang ketua dan wakil. Brankas baru terbuka kalau dua-duanya diputar. Pilih gerbangnya.', 'talk')
-    ],
-    win: [L('y', 'Benar, AND. Dua syarat, dan keduanya wajib.', 'explain'), L('m', 'Panel kontrol di mesin bekerja begini juga: sinyal masuk, gerbang menentukan keluarannya.', 'happy'), L('n', 'Tiga kasus selesai. Tinggal sekali lagi: Evaluasi.', 'smug')]
+    no: 3, k: 'monika', title: 'Kasus 3 dari 3: Brankas klub', go: 'KE PENUTUP KASUS ▶', name: 'BRANKAS KLUB', g: 'AND',
+    task: 'Coba semua posisi kunci, lalu lihat brankasnya.',
+    sw: [['Kunci ketua', 'Diam', 'Diputar'], ['Kunci wakil', 'Diam', 'Diputar']], out: ['Brankas', 'TERKUNCI', 'TERBUKA'],
+    end: 'Kunci ketua <b>DAN</b> wakil, brankas terbuka. Ini gerbang <b>AND</b>.',
+    lines: [L('m', 'Ini brankas uang kas kita. Ada dua kunci. Coba semua posisinya, lalu perhatikan kapan terbuka.', 'calm')],
+    win: [L('m', 'Satu kunci saja tidak cukup, harus dua-duanya. Itu AND.', 'wink')]
   }
 };
-const kzCalc = (c, pick, v) => {   // keluaran rangkaian untuk nilai masukan v; null bila ada tahap belum dipilih
-  const sig = {}; Object.keys(c.in).forEach((k, i) => sig[k] = v[i]);
-  for (const s of c.st) { const g = pick[s.id]; if (!g) return null; const a = sig[s.in[0]]; sig[s.id] = s.in.length === 1 ? (g === 'NOT' ? F.NOT(a) : a) : F[g](a, sig[s.in[1]]) }
-  return sig[c.st[c.st.length - 1].id];
-};
-function kasusCard(id, panel, d) {
-  const c = KASUS[id], g = c.st[0], pick = {}, n = c.sc.length, keys = Object.keys(c.in), ans = { [g.id]: g.ans }; let solved = false;
-  const go = $('.ngo'); go.hidden = true;   // tombol lanjut tampil setelah semua skenario lolos
-  panel.innerHTML = `<div class="board kz"><div class="bt">${c.name}</div><div class="bb"><p class="kzd">${c.desc}</p>
-    <table class="kztb"><thead><tr>${keys.map(k => `<th>${c.in[k]}</th>`).join('')}<th>Harus</th><th>Gerbangmu</th></tr></thead><tbody>${c.sc.map(r => `<tr>${keys.map((k, i) => `<td>${c.val[r[i]]}</td>`).join('')}<td><b>${c.out[kzCalc(c, ans, r) ? 0 : 1]}</b></td><td class="kzv"></td></tr>`).join('')}</tbody></table>
-    <div class="kzo" role="radiogroup" aria-label="Pilih gerbang"><span>Pilih gerbang:</span>${g.opts.map(o => `<button class="opt" role="radio" aria-checked="false" data-g="${o}">${o}</button>`).join('')}</div>
-    <div class="kzm" aria-live="polite"><span class="kzp"></span><button class="btn sm" id="khint">PETUNJUK</button></div><div class="rfoot"></div></div></div>`;
-  const cells = $$('.kzv', panel), msg = $('.kzp', panel);
+function kasusScene(id) {
+  const c = KASUS[id], S = Story.scaffold('materi', { label: 'KASUS', key: c.k, bg: 'DDLCbg' }), v = c.init ? [...c.init] : c.sw.map(() => 0), seen = new Set(), n = 1 << v.length; let solved = false;
+  const combos = Array.from({ length: n }, (_, i) => c.sw.map((_, k) => (i >> k) & 1));
+  const res = x => c.g === 'NOT' ? F.NOT(x[0]) : F[c.g](x[0], x[1]);
+  $('.hintc').textContent = c.title;
+  S.panel.innerHTML = `<div class="board kz"><div class="bt">${c.name}</div><div class="bb"><p class="kzd"></p>
+    <div class="kzc">${c.sw.map((s, k) => `<button class="kzsw" data-k="${k}"></button>`).join('')}<span aria-hidden="true">➜</span><div class="kzout" role="status"></div></div>
+    <table class="kztb"><thead><tr>${c.sw.map(s => `<th>${s[0]}</th>`).join('')}<th>${c.out[0]}</th></tr></thead><tbody>${combos.map(() => '<tr></tr>').join('')}</tbody></table></div></div>
+    <div class="nav kzn"><span class="kzp"></span><button class="btn big ngo" hidden>${Story.replay ? 'KEMBALI KE PETA ▶' : c.go}</button></div>`;
+  const P = S.panel, rows = $$('tbody tr', P), go = $('.ngo', P);
   const draw = () => {
-    let ok = 0; c.sc.forEach((r, i) => { const o = kzCalc(c, pick, r), pass = o === kzCalc(c, ans, r), v = cells[i];
-      v.className = 'kzv' + (o == null ? '' : pass ? ' ok' : ' bad'); v.textContent = o == null ? '...' : `${c.out[o ? 0 : 1]} ${pass ? '✓' : '✗'}`; if (pass) ok++ });
-    $$('.opt', panel).forEach(b => { const on = pick[g.id] === b.dataset.g; b.classList.toggle('picked', on); b.setAttribute('aria-checked', on) });
-    msg.textContent = !pick[g.id] ? 'Cocokkan kolom Gerbangmu dengan kolom Harus.' : ok === n ? 'Semua cocok!' : `${ok} dari ${n} sudah cocok. Coba gerbang lain.`;
-    if (ok === n && !solved) { solved = true; Snd.cue('star'); Story.record('kasus', Math.max(Story.prog().kasus || 0, c.no)); $$('.opt', panel).forEach(b => b.disabled = true); go.hidden = false; $('#khint', panel).hidden = true; d.say(c.win) }
+    const now = v.reduce((a, b, k) => a + (b << k), 0), o = res(v); seen.add(now);
+    $$('.kzsw', P).forEach((b, k) => { b.innerHTML = `<small>${c.sw[k][0]}</small>${c.sw[k][1 + v[k]]}`; b.classList.toggle('on', !!v[k]); b.setAttribute('aria-pressed', !!v[k]) });
+    const out = $('.kzout', P); out.innerHTML = `<small>${c.out[0]}</small>${c.out[1 + o]}`; out.classList.toggle('on', !!o);
+    rows.forEach((tr, i) => { const x = combos[i], has = seen.has(i); tr.className = i === now ? 'now' : ''; tr.innerHTML = x.map((b, k) => `<td>${has ? c.sw[k][1 + b] : '?'}</td>`).join('') + `<td>${has ? c.out[1 + res(x)] : '?'}</td>` });
+    const all = seen.size === n;
+    $('.kzp', P).textContent = all ? 'Semua sudah dicoba!' : `Sudah dicoba ${seen.size} dari ${n}`;
+    $('.kzd', P).innerHTML = all ? c.end : c.task;
+    if (all && !solved) { solved = true; go.hidden = false; Snd.cue('star'); Story.record('kasus', Math.max(Story.prog().kasus || 0, c.no)); S.d.say(c.win) }
   };
-  panel.onclick = e => { const b = e.target.closest('.opt'); if (!b || solved) return; Snd.sfx('select'); pick[g.id] = b.dataset.g; draw() };
-  $('#khint', panel).onclick = () => { if (solved) return; Snd.sfx('select'); d.say([g.hint]) };
-  draw();
-  const fit = () => {   // panel kasus tidak boleh melewati kotak dialog, berapa pun tinggi dialog di layar itu
-    const dl = $('.dlg');
-    if (!dl || !panel.offsetHeight) return; panel.style.maxHeight = Math.max(120, Layout.box(dl).t - Layout.box(panel).t - 6) + 'px'; panel.style.overflowY = 'auto'; const kc = $('.kz', panel); kc.style.minHeight = panel.style.maxHeight; kc.classList.remove('tight'); if (panel.scrollHeight > panel.clientHeight + 2) kc.classList.add('tight'); upd();   // masih meluap: rapatkan dulu sebelum menggulir
-  }, upd = () => panel.classList.toggle('scr', panel.scrollTop + panel.clientHeight < panel.scrollHeight - 4);   // bayangan di tepi bawah bila masih ada isi di bawah
-  panel.addEventListener('scroll', upd);
-  fit(); removeEventListener('resize', Story.kzFit); Story.kzFit = fit; addEventListener('resize', fit); setTimeout(fit, 400);
+  P.onclick = e => { const b = e.target.closest('.kzsw'); if (!b) return; v[+b.dataset.k] ^= 1; Snd.sfx(v[+b.dataset.k] ? 'metronomeBar' : 'metronomeBeat'); draw() };
+  go.onclick = () => { Snd.sfx('select'); Story.replay ? Story.leave() : Story.advance() };
+  draw(); S.d.say(c.lines);
 }
-Object.keys(KASUS).forEach(id => { const c = KASUS[id]; ST[id] = { bg: c.bg, title: c.title, go: c.go, kz: true, lines: c.lines, win: c.win, hints: c.st.map(s => s.hint), card: (panel, d) => kasusCard(id, panel, d) }; SC[id] = () => narrScene(id) });
+Object.keys(KASUS).forEach(id => SC[id] = () => kasusScene(id));
 
 /* pengait ke scene (dipanggil dari app.js; semuanya [] / no-op bila Mode Cerita mati) */
 const SL = {
