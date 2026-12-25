@@ -207,99 +207,6 @@ async function downloadResultCard({ filename = 'DDLC-Logic-Club-Hasil.png', titl
   document.body.appendChild(a); a.click(); a.remove();
   return true;
 }
-function openPlcModal() {
-  closeModal();
-  const wrap = document.createElement('div');
-  wrap.className = 'modal-bg'; wrap.id = 'plcmodal';
-  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Padanan Ladder Diagram PLC');
-  const MODS = {
-    AND: { label: 'AND (Seri)', sw: ['A', 'B'], desc: 'Kontak NO A dan NO B dipasang <b>seri</b>: arus hanya sampai ke koil (Y) jika A = 1 DAN B = 1.' },
-    OR: { label: 'OR (Paralel)', sw: ['A', 'B'], desc: 'Kontak NO A dan NO B dipasang <b>paralel</b>: arus sampai ke koil (Y) jika A = 1 ATAU B = 1.' },
-    NOT: { label: 'NOT (Kontak NC)', sw: ['A'], desc: 'Kontak <b>NC</b> (Normally Closed) tertutup saat A = 0 sehingga koil (Y) menyala, dan terbuka saat A = 1.' },
-    PRESS: { label: 'Interlock Press (TKM)', sw: ['KIRI', 'KANAN', 'E-STOP'], desc: 'Aplikasi mesin press: <b>KIRI</b> (NO) · <b>KANAN</b> (NO) · <b>/E-STOP</b> (NC). Motor hanya ON jika kedua tombol ditekan dan E-STOP tidak aktif.' }
-  };
-  let cur = 'AND'; const st = [0, 0, 0];
-  const wcL = on => on ? '#18b04a' : 'var(--ink)';
-  const drawContact = (x, y, label, nc, closed, active) => {
-    const col = wcL(active);
-    return `<g stroke="${col}" stroke-width="4" stroke-linecap="round" fill="none">
-      <line x1="${x}" y1="${y}" x2="${x + 18}" y2="${y}"/>
-      <line x1="${x + 18}" y1="${y - 16}" x2="${x + 18}" y2="${y + 16}"/>
-      <line x1="${x + 42}" y1="${y - 16}" x2="${x + 42}" y2="${y + 16}"/>
-      ${nc ? `<line x1="${x + 14}" y1="${y + 14}" x2="${x + 46}" y2="${y - 14}" stroke-width="3.5"/>` : ''}
-      ${closed ? `<line x1="${x + 18}" y1="${y}" x2="${x + 42}" y2="${y}" stroke="${col}" stroke-width="3" stroke-dasharray="4 3"/>` : ''}
-      <line x1="${x + 42}" y1="${y}" x2="${x + 60}" y2="${y}"/>
-    </g><text x="${x + 30}" y="${y - 24}" text-anchor="middle" font-size="13" font-weight="800" fill="${closed ? '#18b04a' : 'var(--ink)'}">${nc ? '/' : ''}${label}</text>`;
-  };
-  const drawCoil = (x, y, label, on) => `<g stroke="${on ? '#18b04a' : 'var(--ink)'}" stroke-width="4" fill="none">
-    <path d="M${x + 10} ${y - 18}A22 22 0 0 0 ${x + 10} ${y + 18}"/>
-    <path d="M${x + 46} ${y - 18}A22 22 0 0 1 ${x + 46} ${y + 18}"/>
-  </g><circle cx="${x + 28}" cy="${y}" r="14" fill="${on ? '#6fdc8c' : '#e6dcf5'}" stroke="none"/><text x="${x + 28}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${on ? 'ON' : 'OFF'}</text><text x="${x + 28}" y="${y - 25}" text-anchor="middle" font-size="13" font-weight="800" fill="${on ? '#18b04a' : 'var(--ink)'}">(${label})</text>`;
-  const svgOf = () => {
-    const [a, b, e] = st; let body = '', out = false, outLab = 'Y';
-    if (cur === 'AND') {
-      out = !!(a && b);
-      body = `<line x1="40" y1="75" x2="120" y2="75" stroke="#18b04a" stroke-width="5"/>`
-        + drawContact(120, 75, 'A', false, !!a, true)
-        + `<line x1="180" y1="75" x2="260" y2="75" stroke="${wcL(!!a)}" stroke-width="5"/>`
-        + drawContact(260, 75, 'B', false, !!b, !!a)
-        + `<line x1="320" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
-        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
-    } else if (cur === 'OR') {
-      out = !!(a || b);
-      body = `<line x1="40" y1="75" x2="120" y2="75" stroke="#18b04a" stroke-width="5"/>`
-        + `<path d="M120 45V105" stroke="#18b04a" stroke-width="5" fill="none"/>`
-        + `<line x1="120" y1="45" x2="170" y2="45" stroke="#18b04a" stroke-width="5"/>`
-        + `<line x1="120" y1="105" x2="170" y2="105" stroke="#18b04a" stroke-width="5"/>`
-        + drawContact(170, 45, 'A', false, !!a, true)
-        + drawContact(170, 105, 'B', false, !!b, true)
-        + `<line x1="230" y1="45" x2="310" y2="45" stroke="${wcL(!!a)}" stroke-width="5"/>`
-        + `<line x1="230" y1="105" x2="310" y2="105" stroke="${wcL(!!b)}" stroke-width="5"/>`
-        + `<path d="M310 45V105" stroke="${wcL(out)}" stroke-width="5" fill="none"/>`
-        + `<line x1="310" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
-        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
-    } else if (cur === 'NOT') {
-      out = !a;
-      body = `<line x1="40" y1="75" x2="190" y2="75" stroke="#18b04a" stroke-width="5"/>`
-        + drawContact(190, 75, 'A', true, !a, true)
-        + `<line x1="250" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
-        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
-    } else {
-      outLab = 'MOTOR'; const p1 = !!a, p2 = !!(a && b); out = !!(p2 && !e);
-      body = `<line x1="40" y1="75" x2="88" y2="75" stroke="#18b04a" stroke-width="5"/>`
-        + drawContact(88, 75, 'KIRI', false, !!a, true)
-        + `<line x1="148" y1="75" x2="196" y2="75" stroke="${wcL(p1)}" stroke-width="5"/>`
-        + drawContact(196, 75, 'KANAN', false, !!b, p1)
-        + `<line x1="256" y1="75" x2="304" y2="75" stroke="${wcL(p2)}" stroke-width="5"/>`
-        + drawContact(304, 75, 'E-STOP', true, !e, p2)
-        + `<line x1="364" y1="75" x2="432" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`
-        + `<line x1="488" y1="75" x2="520" y2="75" stroke="${wcL(out)}" stroke-width="5"/>`;
-    }
-    return `<svg class="plcsvg" viewBox="0 0 560 150" role="img" aria-label="Ladder Diagram ${cur}">
-      <line x1="40" y1="16" x2="40" y2="134" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
-      <line x1="520" y1="16" x2="520" y2="134" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
-      <text x="40" y="12" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">L+</text>
-      <text x="520" y="12" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">L−</text>
-      ${body}${drawCoil(432, 75, outLab, out)}
-    </svg>`;
-  };
-  const draw = () => {
-    const m = MODS[cur];
-    wrap.innerHTML = `<div class="modal-card wide"><div class="modal-h"><b>LADDER DIAGRAM PLC</b><button type="button" class="btn sm" id="plcx">✕ TUTUP</button></div>
-      <div class="plctabs">${Object.keys(MODS).map(k => `<button type="button" class="btn sm${k === cur ? ' on' : ''}" data-m="${k}">${MODS[k].label}</button>`).join('')}</div>
-      <div class="plcbody">
-        <div class="plccard">${svgOf()}</div>
-        <div class="plcsw">${m.sw.map((s, idx) => `<button type="button" class="btn sm${st[idx] ? ' on' : ''}" data-s="${idx}" aria-pressed="${!!st[idx]}">${s}: ${st[idx] ? '1 (AKTIF)' : '0 (MATI)'}</button>`).join('')}</div>
-        <div class="plcdesc">${m.desc}</div>
-      </div></div>`;
-    $('#plcx', wrap).onclick = () => { Snd.sfx('cancelMenu'); wrap.remove() };
-    $$('.plctabs .btn', wrap).forEach(b => b.onclick = () => { cur = b.dataset.m; Snd.sfx('select'); draw() });
-    $$('.plcsw .btn', wrap).forEach(b => b.onclick = () => { const idx = +b.dataset.s; st[idx] ^= 1; Snd.sfx(st[idx] ? 'metronomeBar' : 'metronomeBeat'); draw() });
-  };
-  wrap.onclick = e => { if (e.target === wrap) { Snd.sfx('cancelMenu'); wrap.remove() } };
-  stage.appendChild(wrap); draw();
-}
-
 /* TANTANGAN HARIAN: satu soal per hari dari tanggal perangkat. tkm_daily = { h: { nomorHari: 1 benar | 0 salah }, best }.
    Hari beruntun dihitung dari riwayat: hari yang dijawab (benar atau salah) berturut-turut sampai hari ini, atau sampai kemarin bila hari ini belum dijawab. */
 const Daily = {
@@ -712,15 +619,6 @@ const entryExtra = key => {
 /* MATERI (Sayori) */
 SC.materi = () => {
   const S = scaffold('materi'); let p = 0, lastFlip = 0, inFlash = false; const seen = new Set(), ms = new Set();
-  const topBar = $('.top', $('#scene'));
-  if (topBar && !$('#plcbtn', topBar)) {
-    const pb = document.createElement('button');
-    pb.type = 'button'; pb.className = 'btn sm plcbtn'; pb.id = 'plcbtn';
-    pb.title = 'Lihat padanan gerbang logika ke Ladder Diagram PLC';
-    pb.textContent = '⚡ LADDER PLC';
-    pb.onclick = () => { Snd.sfx('select'); openPlcModal() };
-    topBar.appendChild(pb);
-  }
   const flipLine = () => { const now = performance.now(), fast = now - lastFlip < 2500; lastFlip = now; return fast && Math.random() < .6 ? [[pick(D.sayori.flipFast), 'happy']] : [] }; // pemain membalik halaman terlalu cepat
   // Flash Card: kartu diacak, panah berpindah kartu, ketuk kartu untuk membalik. Tidak ada penilaian dan tidak disimpan.
   const flash = () => {

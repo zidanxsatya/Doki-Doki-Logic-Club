@@ -77,7 +77,7 @@ Di semua mode ada combo untuk jawaban benar beruntun, dan karakter lain sesekali
 
 ### Mode Cerita
 
-Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Pemain memilih gerbang untuk tiap tahap rangkaian (misalnya OR lalu AND pada alarm), dan rangkaian langsung diuji dengan lima skenario. Setiap skenario menampilkan hasil yang diharapkan dan hasil rangkaian pemain. Tombol petunjuk menjelaskan tahap pertama yang masih salah, dan tombol lanjut baru muncul setelah semua skenario lolos.
+Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Tiap kasus tampil di papan tulis: pemain memilih satu gerbang (OR untuk alarm, XOR untuk lampu tangga, AND untuk brankas), lalu mencocokkan hasilnya dengan empat keadaan di tabel.
 
 Di bab Simulasi, hanya gerbang AND yang terbuka saat bab dimulai. Tab gerbang lain berwarna gelap dan terbuka berurutan (OR, NOT, NAND, NOR, XOR, XNOR): setiap kali pemain mengubah input gerbang yang terbuka paling akhir, gerbang berikutnya terbuka. Kotak input A dan B yang belum pernah ditekan bersinar redup sebagai penanda, dan tab yang baru terbuka juga bersinar sampai diklik. Kemajuan buka gerbang tidak disimpan kalau pemain keluar di tengah bab. Simulasi Dasar yang dibuka dari menu tidak dikunci.
 
@@ -221,7 +221,6 @@ Bagian ini merangkum penambahan fitur, peningkatan UX/QoL, dan perbaikan bug yan
 - **Nama panggilan opsional**: dapat diisi pada halaman pertama Panduan atau di Pengaturan, lalu ditampilkan pada sapaan karakter dan Kartu Hasil yang diunduh.
 - **Unduh Kartu Hasil (`.png`)**: tombol `⬇ UNDUH KARTU` di layar hasil Evaluasi Akhir dan akhir Mode Cerita menghasilkan kartu ringkasan nilai (960×540) mengikuti tema warna aktif.
 - **Analisis Belajar (Peta Kemajuan)**: melacak gerbang logika yang paling sering salah dari sesi Latihan, Evaluasi, dan Harian (`tkm_stats`), disertai tombol cepat `Ulangi di Simulasi`.
-- **Diagram Ladder PLC Interaktif**: tombol `⚡ LADDER PLC` di bilah atas Materi membuka simulasi kontak NO/NC dan koil PLC standar IEC (`AND`, `OR`, `NOT`, serta `Interlock Press (TKM)`).
 
 ### Pengembangan Simulasi+
 - **Simpan / Muat lokal & Preset Half Adder**: tombol `SIMPAN / PRESET` di Mode Bebas menyediakan 4 slot simpan lokal (`tkm_sim_slots`, ikut terhapus saat Hapus progres) serta preset 1-klik **Half Adder** (`X = A⊕B` Sum, `Y = A·B` Carry).

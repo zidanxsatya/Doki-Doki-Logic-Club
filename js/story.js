@@ -279,15 +279,15 @@ const ST = {
   n_3: {
     bg: 'Music_Room', title: 'Latihan selesai', go: 'KE KASUS NYATA ▶',
     ask: { at: 4, q: 'Menurutmu, gerbang logika paling sering muncul di mana?', opts: [
-      { t: 'Alarm dan sensor', lines: [L('m', 'Tepat. Itu kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu. Nyebutnya gampang, nyusunnya yang susah.', 'smug')] },
+      { t: 'Alarm dan sensor', lines: [L('m', 'Tepat. Itu kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu. Nyebutnya gampang, milih gerbangnya harus teliti.', 'smug')] },
       { t: 'Lampu dan saklar', lines: [L('s', 'Lampu tangga di rumahku begitu! Nanti kita bahas.', 'cheer'), L('y', 'Itu kasus kedua. Satu lampu, dua saklar.', 'happy')] },
       { t: 'Belum kepikiran', lines: [L('y', 'Wajar. Justru itu yang mau kita lihat sekarang.', 'calm'), L('s', 'Aku juga belum kepikiran. Kita lihat bareng aja.', 'happy')] }
     ] },
     lines: [
       L('m', 'Latihan selesai. Sebelum Evaluasi, ada satu hal yang mau kami tunjukkan.', 'calm'),
       L('s', 'Kasus nyata! Ternyata gerbang yang kamu pelajari dipakai di sekitar kita.', 'cheer'),
-      L('n', 'Bukan teori doang. Kamu yang nyusun rangkaiannya, kami yang nguji.', 'smug'),
-      L('y', 'Ada tiga kasus: alarm, lampu tangga, dan brankas. Masing-masing memakai gerbang yang sudah kamu kenal.', 'explain'),
+      L('n', 'Bukan teori doang. Kamu yang milih gerbangnya, kami yang nguji.', 'smug'),
+      L('y', 'Ada tiga kasus: alarm, lampu tangga, dan brankas. Tiap kasus cukup pilih satu gerbang.', 'explain'),
       L('m', 'Sebelum mulai, tebak dulu: menurutmu gerbang logika paling sering muncul di mana?', 'talk'),
       L('y', 'Sebenarnya hampir di mana-mana: alarm, lampu, pintu otomatis, mesin cuci. Semuanya memutuskan sesuatu dari beberapa sinyal.', 'explain'),
       L('s', 'Ayo mulai dari alarm!', 'cheer')
@@ -410,56 +410,40 @@ const ST = {
 const KASUS = {
   k_alarm: {
     no: 1, bg: 'DDLCbg', title: 'Kasus 1 dari 3: Alarm toko', go: 'KASUS BERIKUTNYA ▶', name: 'ALARM TOKO KUE',
-    desc: 'Alarm bunyi kalau sistem menyala dan ada gangguan di pintu atau jendela.',
-    in: { P: 'pintu', J: 'jendela', S: 'sistem' }, out: ['BUNYI', 'DIAM'],
-    st: [
-      { id: 'g1', in: ['P', 'J'], opts: ['AND', 'OR', 'XOR'], ans: 'OR', name: 'Sensor', hint: L('y', 'Gangguan itu pintu atau jendela. Satu yang terbuka saja sudah cukup, dua-duanya terbuka pun tetap gangguan.', 'explain') },
-      { id: 'Y', in: ['g1', 'S'], opts: ['AND', 'OR', 'NAND'], ans: 'AND', name: 'Alarm', hint: L('y', 'Alarm hanya boleh bunyi kalau ada gangguan dan sistem menyala. Dua syarat itu wajib terpenuhi bersamaan.', 'explain') }
-    ],
-    sc: [[1, 0, 1, 'Pintu terbuka, sistem menyala'], [0, 1, 1, 'Jendela terbuka, sistem menyala'], [1, 1, 1, 'Pintu dan jendela terbuka, sistem menyala'], [0, 0, 1, 'Semua tertutup, sistem menyala'], [1, 0, 0, 'Pintu terbuka, sistem mati']],
+    desc: 'Alarm harus bunyi kalau pintu <b>atau</b> jendela dibuka.',
+    in: { P: 'Pintu', J: 'Jendela' }, val: ['Tertutup', 'Dibuka'], out: ['BUNYI', 'DIAM'],
+    st: [{ id: 'Y', in: ['P', 'J'], opts: ['AND', 'OR', 'XOR'], ans: 'OR', name: 'Alarm', hint: L('y', 'Satu saja yang dibuka, alarm sudah harus bunyi. Dua-duanya dibuka juga tetap bunyi.', 'explain') }],
+    sc: [[0, 0], [1, 0], [0, 1], [1, 1]],
     lines: [
-      L('n', 'Kasus pertama punyaku. Aku mau buka toko kue kecil di sekolah, jadi butuh alarm.', 'happy'),
-      L('n', 'Ada tiga sinyal: sensor pintu, sensor jendela, dan saklar sistem yang dipegang penjaga.', 'talk'),
+      L('n', 'Kasus pertama punyaku. Aku mau buka toko kue kecil, jadi butuh alarm.', 'happy'),
       L('s', 'Aku yang jadi pencuri percobaan!', 'playful'),
-      L('n', 'Diam, Sayori. Aturannya: alarm bunyi kalau sistem menyala dan ada yang mengganggu, lewat pintu atau jendela.', 'hmph'),
-      L('y', 'Jadi ada dua tahap. Tahap pertama menggabungkan pintu dan jendela. Tahap kedua menggabungkan hasilnya dengan saklar sistem.', 'explain'),
-      L('n', 'Pilih gerbang di tiap tahap. Aku uji dengan lima skenario, dan semuanya harus benar.', 'smug')
+      L('n', 'Diam, Sayori. Aturannya gampang: pintu atau jendela dibuka, alarm bunyi. Pilih satu gerbang yang cocok.', 'hmph')
     ],
-    win: [L('y', 'Tahap pertama OR: pintu atau jendela, satu saja cukup. Tahap kedua AND: ada gangguan dan sistem menyala, dua-duanya wajib.', 'explain'), L('n', 'Alarmku jadi bunyi di saat yang tepat. ...Lumayan. Eh, bagus!', 'happy'), L('s', 'Pencuri percobaannya tertangkap!', 'cheer')]
+    win: [L('y', 'Benar, OR. Salah satu dibuka sudah cukup untuk membunyikan alarm.', 'explain'), L('n', 'Alarmku jalan. ...Lumayan. Eh, bagus!', 'happy'), L('s', 'Pencuri percobaannya tertangkap!', 'cheer')]
   },
   k_tangga: {
     no: 2, bg: 'Music_Room', title: 'Kasus 2 dari 3: Lampu tangga', go: 'KASUS BERIKUTNYA ▶', name: 'LAMPU TANGGA',
-    desc: 'Satu saklar di bawah, satu di atas. Menekan salah satunya membalik keadaan lampu.',
-    in: { A: 'saklar bawah ditekan', B: 'saklar atas ditekan' }, out: ['NYALA', 'MATI'],
-    st: [{ id: 'Y', in: ['A', 'B'], opts: ['AND', 'OR', 'XOR', 'XNOR'], ans: 'XOR', name: 'Lampu', hint: L('y', 'Kalau kedua saklar sama posisinya, lampu mati. Kalau berbeda, lampu nyala. Gerbang mana yang menilai "beda atau sama"?', 'explain') }],
-    sc: [[0, 0, 'Belum ada saklar yang ditekan'], [1, 0, 'Naik tangga, saklar bawah ditekan'], [1, 1, 'Sampai atas, saklar atas ikut ditekan'], [0, 1, 'Hanya saklar atas yang ditekan']],
+    desc: 'Lampu nyala kalau <b>hanya satu</b> saklar yang ditekan.',
+    in: { A: 'Saklar bawah', B: 'Saklar atas' }, val: ['Biasa', 'Ditekan'], out: ['NYALA', 'MATI'],
+    st: [{ id: 'Y', in: ['A', 'B'], opts: ['AND', 'OR', 'XOR'], ans: 'XOR', name: 'Lampu', hint: L('y', 'Kalau dua saklar sama, lampunya mati. Kalau beda, lampunya nyala. Gerbang mana yang mencari "beda"?', 'explain') }],
+    sc: [[0, 0], [1, 0], [0, 1], [1, 1]],
     lines: [
-      L('s', 'Kasus kedua dari rumahku! Tangga di rumahku gelap banget kalau malam.', 'worry'),
-      L('s', 'Di bawah ada saklar, di atas juga ada. Mau pencet yang mana saja, lampunya harus ikut berubah.', 'talk'),
-      L('y', 'Awalnya kedua saklar di posisi biasa dan lampu mati. Menekan satu saklar menyalakan lampu. Menekan saklar yang satunya lagi mematikannya.', 'explain'),
-      L('m', 'Jadi lampu nyala saat kedua saklar berbeda posisi. Satu gerbang saja cukup. Pilih yang tepat.', 'wink')
+      L('s', 'Kasus kedua dari rumahku! Di tangga ada dua saklar, satu di bawah dan satu di atas.', 'talk'),
+      L('y', 'Tekan salah satu, lampu nyala. Tekan dua-duanya, lampu mati lagi. Pilih satu gerbang yang cocok.', 'explain')
     ],
-    win: [L('y', 'XOR: output 1 kalau kedua input berbeda, 0 kalau sama. Cocok untuk dua saklar di dua tempat.', 'explain'), L('s', 'Jadi itu gunanya XOR! Kukira dia cuma ada di soal ujian.', 'shock'), L('n', 'Sekarang kamu tahu gunanya. Jangan tertukar dengan OR lagi.', 'smug')]
+    win: [L('y', 'Benar, XOR. Hasilnya 1 kalau kedua input berbeda, 0 kalau sama.', 'explain'), L('s', 'Jadi itu gunanya XOR! Kukira dia cuma ada di soal ujian.', 'shock'), L('n', 'Sekarang kamu tahu. Jangan tertukar sama OR lagi.', 'smug')]
   },
   k_brankas: {
     no: 3, bg: 'DDLCbg', title: 'Kasus 3 dari 3: Brankas klub', go: 'KE PENUTUP KASUS ▶', name: 'BRANKAS KLUB',
-    desc: 'Brankas terbuka kalau kedua kunci diputar dan tombol darurat tidak aktif.',
-    in: { K: 'kunci ketua', W: 'kunci wakil', D: 'tombol darurat' }, out: ['TERBUKA', 'TERKUNCI'],
-    st: [
-      { id: 'n1', in: ['D'], opts: ['NOT', 'KABEL'], ans: 'NOT', name: 'Tombol darurat', hint: L('y', 'Tombol darurat yang aktif harus menahan brankas. Sinyalnya perlu dibalik supaya "aktif" berubah jadi 0.', 'explain') },
-      { id: 'g1', in: ['K', 'W'], opts: ['AND', 'OR', 'XOR'], ans: 'AND', name: 'Dua kunci', hint: L('m', 'Kedua kunci harus diputar bersamaan. Kalau cuma satu, brankas tidak boleh terbuka.', 'talk') },
-      { id: 'Y', in: ['g1', 'n1'], opts: ['AND', 'OR', 'NOR'], ans: 'AND', name: 'Brankas', hint: L('y', 'Brankas terbuka kalau dua kunci sudah diputar dan tombol darurat tidak aktif. Dua syarat, keduanya wajib.', 'explain') }
-    ],
-    sc: [[1, 1, 0, 'Dua kunci diputar, darurat tidak aktif'], [1, 1, 1, 'Dua kunci diputar, darurat aktif'], [1, 0, 0, 'Hanya kunci ketua diputar'], [0, 1, 0, 'Hanya kunci wakil diputar'], [0, 0, 0, 'Tidak ada kunci diputar']],
+    desc: 'Brankas terbuka hanya kalau kunci ketua <b>dan</b> kunci wakil diputar.',
+    in: { K: 'Kunci ketua', W: 'Kunci wakil' }, val: ['Diam', 'Diputar'], out: ['TERBUKA', 'TERKUNCI'],
+    st: [{ id: 'Y', in: ['K', 'W'], opts: ['AND', 'OR', 'XOR'], ans: 'AND', name: 'Brankas', hint: L('m', 'Satu kunci saja tidak cukup. Dua-duanya harus diputar.', 'talk') }],
+    sc: [[0, 0], [1, 0], [0, 1], [1, 1]],
     lines: [
-      L('m', 'Kasus terakhir punyaku. Klub kita punya brankas kecil untuk menyimpan uang kas.', 'calm'),
-      L('m', 'Brankas terbuka kalau dua kunci diputar bersamaan: kunci ketua dan kunci wakil. Tapi ada satu syarat lagi.', 'talk'),
-      L('y', 'Tombol darurat. Kalau tombol itu aktif, brankas tetap terkunci walau kedua kuncinya diputar.', 'explain'),
-      L('n', 'Tiga sinyal, tiga tahap. Ini yang paling panjang, jadi jangan buru-buru.', 'smug'),
-      L('s', 'Wah, ada tiga gerbang! Aku bantu pegang kuncinya!', 'cheer'),
-      L('m', 'Tahap pertama untuk tombol darurat, kedua untuk dua kunci, ketiga menggabungkan keduanya.', 'calm')
+      L('m', 'Kasus terakhir punyaku. Klub kita punya brankas kecil untuk uang kas.', 'calm'),
+      L('m', 'Ada dua kunci, dipegang ketua dan wakil. Brankas baru terbuka kalau dua-duanya diputar. Pilih gerbangnya.', 'talk')
     ],
-    win: [L('y', 'NOT membalik tombol darurat: aktif jadi 0, dan 0 menahan AND terakhir. Dua kunci digabung AND, lalu digabung lagi dengan hasil NOT.', 'explain'), L('m', 'Panel kontrol di mesin bekerja begini juga: beberapa sinyal masuk, gerbang menentukan keluarannya.', 'happy'), L('n', 'Tiga kasus selesai. Tinggal sekali lagi: Evaluasi.', 'smug')]
+    win: [L('y', 'Benar, AND. Dua syarat, dan keduanya wajib.', 'explain'), L('m', 'Panel kontrol di mesin bekerja begini juga: sinyal masuk, gerbang menentukan keluarannya.', 'happy'), L('n', 'Tiga kasus selesai. Tinggal sekali lagi: Evaluasi.', 'smug')]
   }
 };
 const kzCalc = (c, pick, v) => {   // keluaran rangkaian untuk nilai masukan v; null bila ada tahap belum dipilih
@@ -467,33 +451,27 @@ const kzCalc = (c, pick, v) => {   // keluaran rangkaian untuk nilai masukan v; 
   for (const s of c.st) { const g = pick[s.id]; if (!g) return null; const a = sig[s.in[0]]; sig[s.id] = s.in.length === 1 ? (g === 'NOT' ? F.NOT(a) : a) : F[g](a, sig[s.in[1]]) }
   return sig[c.st[c.st.length - 1].id];
 };
-const kzExpr = (c, pick) => {   // teks rumus dari pilihan pemain
-  const sg = id => { const s = c.st.find(x => x.id === id); if (!s) return id; const g = pick[id], a = sg(s.in[0]); if (s.in.length === 1) return g ? (g === 'NOT' ? nb(a) : a) : '?'; return `(${a} ${g || '?'} ${sg(s.in[1])})` };
-  return 'Y = ' + sg('Y').replace(/^\((.*)\)$/, '$1');
-};
 function kasusCard(id, panel, d) {
-  const c = KASUS[id], pick = {}, n = c.sc.length, nIn = Object.keys(c.in).length, ans = Object.fromEntries(c.st.map(s => [s.id, s.ans])); let solved = false;
+  const c = KASUS[id], g = c.st[0], pick = {}, n = c.sc.length, keys = Object.keys(c.in), ans = { [g.id]: g.ans }; let solved = false;
   const go = $('.ngo'); go.hidden = true;   // tombol lanjut tampil setelah semua skenario lolos
-  panel.innerHTML = `<div class="startcard sc kz" data-t="${c.lines[0][2]}"><h2>${c.name}</h2><p class="kzd">${c.desc}</p><p class="kzl">${Object.entries(c.in).map(([k, v]) => `<b>${k}</b> ${v}`).join(' · ')}</p>
-    <div class="kzb"><div><div class="kzs">${c.st.map((s, i) => `<div class="kzt"><b class="kzn">${c.st.length > 1 ? `Tahap ${i + 1}: ` : ''}${s.name} <i>(${s.in.map(x => c.in[x] ? x : 'hasil tahap ' + (c.st.findIndex(y => y.id === x) + 1)).join(', ')})</i></b><div class="kzo" role="radiogroup" aria-label="${s.name}">${s.opts.map(o => `<button class="opt" role="radio" aria-checked="false" data-s="${s.id}" data-g="${o}">${o}</button>`).join('')}</div></div>`).join('')}</div>
-    <div class="kzf" aria-live="polite"></div></div>
-    <div class="kzr">${c.sc.map((r, i) => `<div class="kzrow" data-i="${i}"><span class="kzx">${r[nIn]}</span><span class="kze">harus ${c.out[kzCalc(c, ans, r) ? 0 : 1]}</span><span class="kzv"></span></div>`).join('')}</div></div>
-    <div class="kzm"><span class="kzp"></span><button class="btn sm" id="khint">PETUNJUK</button></div><div class="rfoot"></div></div>`;
-  const rows = $$('.kzrow', panel), msg = $('.kzp', panel), fm = $('.kzf', panel);
+  panel.innerHTML = `<div class="board kz"><div class="bt">${c.name}</div><div class="bb"><p class="kzd">${c.desc}</p>
+    <table class="kztb"><thead><tr>${keys.map(k => `<th>${c.in[k]}</th>`).join('')}<th>Harus</th><th>Gerbangmu</th></tr></thead><tbody>${c.sc.map(r => `<tr>${keys.map((k, i) => `<td>${c.val[r[i]]}</td>`).join('')}<td><b>${c.out[kzCalc(c, ans, r) ? 0 : 1]}</b></td><td class="kzv"></td></tr>`).join('')}</tbody></table>
+    <div class="kzo" role="radiogroup" aria-label="Pilih gerbang"><span>Pilih gerbang:</span>${g.opts.map(o => `<button class="opt" role="radio" aria-checked="false" data-g="${o}">${o}</button>`).join('')}</div>
+    <div class="kzm" aria-live="polite"><span class="kzp"></span><button class="btn sm" id="khint">PETUNJUK</button></div><div class="rfoot"></div></div></div>`;
+  const cells = $$('.kzv', panel), msg = $('.kzp', panel);
   const draw = () => {
-    let ok = 0; c.sc.forEach((r, i) => { const o = kzCalc(c, pick, r), want = kzCalc(c, ans, r), el = rows[i], v = $('.kzv', el); const pass = o === want;
-      el.className = 'kzrow' + (o == null ? '' : pass ? ' ok' : ' bad'); v.textContent = o == null ? '...' : `${c.out[o ? 0 : 1]} ${pass ? '✓' : '✗'}`; if (pass) ok++ });
-    fm.innerHTML = kzExpr(c, pick);
-    $$('.opt', panel).forEach(b => { const on = pick[b.dataset.s] === b.dataset.g; b.classList.toggle('picked', on); b.setAttribute('aria-checked', on) });
-    msg.textContent = Object.keys(pick).length < c.st.length ? 'Pilih gerbang di tiap tahap.' : ok === n ? 'Semua skenario lolos!' : `${ok} dari ${n} skenario lolos.`;
-    if (ok === n && Object.keys(pick).length === c.st.length && !solved) { solved = true; Snd.cue('star'); Story.record('kasus', Math.max(Story.prog().kasus || 0, c.no)); $$('.opt', panel).forEach(b => b.disabled = true); $('#khint', panel).disabled = true; go.hidden = false; $('#khint', panel).hidden = true; d.say(c.win) }
+    let ok = 0; c.sc.forEach((r, i) => { const o = kzCalc(c, pick, r), pass = o === kzCalc(c, ans, r), v = cells[i];
+      v.className = 'kzv' + (o == null ? '' : pass ? ' ok' : ' bad'); v.textContent = o == null ? '...' : `${c.out[o ? 0 : 1]} ${pass ? '✓' : '✗'}`; if (pass) ok++ });
+    $$('.opt', panel).forEach(b => { const on = pick[g.id] === b.dataset.g; b.classList.toggle('picked', on); b.setAttribute('aria-checked', on) });
+    msg.textContent = !pick[g.id] ? 'Cocokkan kolom Gerbangmu dengan kolom Harus.' : ok === n ? 'Semua cocok!' : `${ok} dari ${n} sudah cocok. Coba gerbang lain.`;
+    if (ok === n && !solved) { solved = true; Snd.cue('star'); Story.record('kasus', Math.max(Story.prog().kasus || 0, c.no)); $$('.opt', panel).forEach(b => b.disabled = true); go.hidden = false; $('#khint', panel).hidden = true; d.say(c.win) }
   };
-  panel.onclick = e => { const b = e.target.closest('.opt'); if (!b || solved) return; Snd.sfx('select'); pick[b.dataset.s] = b.dataset.g; draw() };
-  $('#khint', panel).onclick = () => { if (solved) return; Snd.sfx('select'); const s = c.st.find(x => pick[x.id] !== x.ans); s && d.say([s.hint]) };
+  panel.onclick = e => { const b = e.target.closest('.opt'); if (!b || solved) return; Snd.sfx('select'); pick[g.id] = b.dataset.g; draw() };
+  $('#khint', panel).onclick = () => { if (solved) return; Snd.sfx('select'); d.say([g.hint]) };
   draw();
   const fit = () => {   // panel kasus tidak boleh melewati kotak dialog, berapa pun tinggi dialog di layar itu
     const dl = $('.dlg');
-    if (!dl || !panel.offsetHeight) return; panel.style.maxHeight = Math.max(120, Layout.box(dl).t - Layout.box(panel).t - 6) + 'px'; panel.style.overflowY = 'auto'; const kc = $('.kz', panel); kc.classList.remove('tight'); if (panel.scrollHeight > panel.clientHeight + 2) kc.classList.add('tight'); upd();   // masih meluap: rapatkan dulu sebelum menggulir
+    if (!dl || !panel.offsetHeight) return; panel.style.maxHeight = Math.max(120, Layout.box(dl).t - Layout.box(panel).t - 6) + 'px'; panel.style.overflowY = 'auto'; const kc = $('.kz', panel); kc.style.minHeight = panel.style.maxHeight; kc.classList.remove('tight'); if (panel.scrollHeight > panel.clientHeight + 2) kc.classList.add('tight'); upd();   // masih meluap: rapatkan dulu sebelum menggulir
   }, upd = () => panel.classList.toggle('scr', panel.scrollTop + panel.clientHeight < panel.scrollHeight - 4);   // bayangan di tepi bawah bila masih ada isi di bawah
   panel.addEventListener('scroll', upd);
   fit(); removeEventListener('resize', Story.kzFit); Story.kzFit = fit; addEventListener('resize', fit); setTimeout(fit, 400);
