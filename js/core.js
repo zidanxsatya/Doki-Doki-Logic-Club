@@ -97,7 +97,7 @@ const Snd = {
   apply(a) { a.volume = clamp01(a._k * this.mv * a._g) },
   fade(a, k1, cb, ms = 900) { clearInterval(a._iv); const k0 = a._k, t0 = performance.now(); a._iv = setInterval(() => { const t = Math.min(1, (performance.now() - t0) / ms); a._k = k0 + (k1 - k0) * t * t * (3 - 2 * t); this.apply(a); if (t >= 1) { clearInterval(a._iv); cb && cb() } }, 30) },
   // ---- SFX latensi rendah: semua file didecode SEKALI di awal (preload) lalu diputar lewat Web Audio (tanpa membuat objek Audio per bunyi) ----
-  async preload(names = ['scrollMenu', 'select', 'cancelMenu', 'openOS', 'metronomeBar', 'metronomeBeat', 'flip_page', 'confirmMenu', 'jumpscare.mp3']) {
+  async preload(names = ['scrollMenu', 'select', 'cancelMenu', 'openOS', 'metronomeBar', 'metronomeBeat', 'flip_page', 'confirmMenu', 'jumpscare.mp3', 'benar.mp3', 'salah.mp3']) {
     const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return;   // decode tanpa AudioContext -> tidak butuh gestur pengguna
     const oc = new OC(2, 1, 44100);
     await Promise.all(names.map(async n => {
@@ -117,7 +117,7 @@ const Snd = {
     const t = performance.now(); if (t - (this.last[n] || -1e9) < 35) return; this.last[n] = t;      // cegah bunyi ganda hampir bersamaan
     const b = this.buf[n], c = this.ac;
     if (b && c && c.state === 'running') { const s = c.createBufferSource(); s.buffer = b; this.g.gain.value = clamp01(this.sv); s.connect(this.g); s.start(0); return }   // volume SFX dari Pengaturan
-    const a = new Audio(`assets/audio/${n}.ogg`); a.volume = clamp01(this.sv); a.play().catch(() => { });   // cadangan (perilaku lama) bila Web Audio belum siap
+    const a = new Audio(`assets/audio/${n.includes('.') ? n : n + '.ogg'}`); a.volume = clamp01(this.sv); a.play().catch(() => { });   // cadangan (perilaku lama) bila Web Audio belum siap
   },
   tick() { // tick ketikan dialog: bip sintetis ~35 ms (tanpa file), volume mengikuti slider SFX, diam saat mute / AudioContext belum aktif
     const c = this.ac; if (this.muted || this.sv <= 0 || !c || c.state !== 'running') return;
@@ -133,6 +133,7 @@ const Snd = {
   },
   cue(n, k = 0) {   // ok/bad = jawaban, time = waktu habis, up = naik level (combo), star = bintang ke-k, badge = lencana, over = nyawa habis
     const t = performance.now(); if (t - (this.last['c' + n] || -1e9) < 60) return; this.last['c' + n] = t;
+    if ((n === 'ok' || n === 'bad') && Story.on) return this.sfx(n === 'ok' ? 'benar.mp3' : 'salah.mp3');   // Mode Cerita: jawaban memakai rekaman, bukan nada sintetis
     const q = { ok: [[[659, 0, .14], [880, .07, .22]], 'sine', .11], bad: [[[233, 0, .2], [175, .09, .3]], 'triangle', .1], time: [[[440, 0, .15], [349, .13, .15], [262, .26, .3]], 'sine', .09],
       up: [[[523, 0, .12], [659, .08, .12], [784, .16, .12], [1047, .24, .32]], 'triangle', .09], star: [[[784 * 1.12246 ** k, 0, .3], [1568 * 1.12246 ** k, .05, .16]], 'sine', .08], badge: [[[988, 0, .1], [1319, .07, .24]], 'sine', .08], over: [[[262, 0, .3], [196, .15, .45]], 'triangle', .08] }[n];
     q && this.tone(...q);

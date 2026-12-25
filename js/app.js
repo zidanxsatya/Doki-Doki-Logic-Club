@@ -978,7 +978,7 @@ SC.evaluasi = () => {
     if (ls) S.d.say([[pick(tl ? DM.life.timeUp : lives === 1 ? DM.life.last : DM.life.lost).replace('{n}', lives), 'talk'], ...(lives === 1 ? cameo('monika', 'last') : tl && Math.random() < .6 ? cameo('monika', 'time') : [])]);
     else if (tl) S.d.say([[DM.life.late, 'talk'], ...(Math.random() < .6 ? cameo('monika', 'time') : [])]);
     let swaps = 0; // berapa kali pemain mengganti jawaban pada soal ini
-    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { Stats.record(qs[i], ok); if (ok) right++; else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
+    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { Stats.record(qs[i], ok); if (ok) { right++; if (Story.on) Snd.cue('ok') } else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
       onPick: (k, prev) => { lastK = k; if (prev >= 0 && k !== prev) swaps++; if (swaps >= 3 && prev >= 0 && k !== prev) S.d.line(pick(DM.waver), 'wink'); else if (Story.on && swaps === 2 && prev >= 0 && k !== prev) S.d.say(ST.eval.swap); else if (k !== prev && Math.random() < (prev < 0 ? .4 : .85)) S.d.line(pick(prev < 0 ? DM.noted : DM.change), prev < 0 ? 'talk' : pick(['wink', 'talk'])) } });
     if (ls) heartLoss();
   };
