@@ -800,7 +800,6 @@ body.m{--cs:.6}
 .qhd{flex-wrap:wrap}
 /* detektif gerbang */
 .qo.detq,.qo.matchq,.qo.ledq{flex-direction:column;align-items:center;gap:8px}
-.tt.det tr.hid td:last-child{background:var(--soft);color:var(--ink);font-weight:800}.tt.det tr.hid td:not(:last-child){opacity:1}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,480px)}.dgrid .opt{flex:none;font-size:20px;padding:8px 6px}
 .dact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.dact .btn{margin:0;min-height:44px}
 /* cocokkan simbol */

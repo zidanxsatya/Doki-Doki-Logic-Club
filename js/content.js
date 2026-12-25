@@ -121,8 +121,8 @@ const QGEN = [
     let g1, g2, on, off; do { [g1, g2] = [pick(G2), pick(['AND', 'OR', 'XOR', 'NAND', 'NOR'])]; const all = [...Array(8).keys()].map(i => [i >> 2, (i >> 1) & 1, i & 1]); on = all.filter(([a, b, c]) => F[g2](F[g1](a, b), c)); off = all.filter(v => !on.includes(v)) } while (!on.length || off.length < 3);
     const t = ([a, b, c]) => `A = ${a}, B = ${b}, C = ${c}`, good = pick(on), opts = shuffle([good, ...shuffle(off).slice(0, 3)]);
     return { kind: 'mc', q: 'Kombinasi input mana yang membuat output X = 1?', vis: `<div class="card sm">${circ(g1, g2, { names: true, out: 'X' })}</div>`, opts: opts.map(t), a: opts.indexOf(good), hint: `Hitung ${g1}(A,B) dulu, lalu masukkan hasilnya ke ${g2} bersama C. ${HINT[g1]}` } },
-  () => { // detektif gerbang: baris tabel dibuka bertahap, pemain menebak gerbangnya
-    const g = pick(G2); return { kind: 'det', g, order: shuffle([0, 1, 2, 3]), q: 'Detektif gerbang: tebak gerbangnya dari baris tabel yang terbuka. Buka baris lagi kalau belum yakin.', hint: `Gerbangnya ${g}. ${HINT[g]}` } },
+  () => { // detektif gerbang: tabel kebenaran penuh, pemain menebak gerbangnya
+    const g = pick(G2); return { kind: 'det', g, q: 'Gerbang apa yang menghasilkan tabel ini?', hint: `Gerbangnya ${g}. ${HINT[g]}` } },
   () => ({ kind: 'match', pairs: shuffle(GL).slice(0, 4), q: 'Cocokkan simbol gerbang dengan namanya. Ketuk satu simbol, lalu satu nama.', hint: 'Gelembung kecil di ujung keluaran = NOT di belakangnya. Lengkung ganda di depan = XOR/XNOR. Badan melengkung lancip = OR/NOR, badan rata di depan = AND/NAND.' }),
   () => { // nyalakan LED: atur saklar sesuai target (kadang dengan syarat tepat satu saklar ON)
     const g = pick(GL), two = g !== 'NOT', all = two ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0], [1]], f = s => g === 'NOT' ? F.NOT(s[0]) : F[g](s[0], s[1]), t = rnd();

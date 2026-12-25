@@ -723,15 +723,13 @@ SC.simulasi = () => {
 // Jenis soal interaktif Latihan. Semuanya memanggil done(ok), yang mengunci soal dan memunculkan LANJUT.
 const hearts = n => [0, 1, 2].map(k => `<svg class="heart${k < n ? '' : ' off'}" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.6 9.7 1.6 5.5A3.5 3.5 0 0 1 8 3.8a3.5 3.5 0 0 1 6.4 1.7C14.4 9.7 8 14 8 14Z"/></svg>`).join('');
 const kindDet = (o, Q, done) => {
-  let shown = 2, sel = '', fin = false; o.classList.add('detq');
+  let sel = '', fin = false; o.classList.add('detq');
   const draw = () => {
-    const open = Q.order.slice(0, fin ? 4 : shown);
-    o.innerHTML = `<table class="tt det"><tr><th>A</th><th>B</th><th>Y</th></tr>${[0, 1, 2, 3].map(r => `<tr class="${open.includes(r) ? '' : 'hid'}"><td>${r >> 1}</td><td>${r & 1}</td><td>${open.includes(r) ? F[Q.g](r >> 1, r & 1) : '?'}</td></tr>`).join('')}</table>
+    o.innerHTML = `<table class="tt det"><tr><th>A</th><th>B</th><th>Y</th></tr>${[0, 1, 2, 3].map(r => `<tr><td>${r >> 1}</td><td>${r & 1}</td><td>${F[Q.g](r >> 1, r & 1)}</td></tr>`).join('')}</table>
     <div class="dgrid" role="group" aria-label="Pilih gerbang">${G2.map(g => `<button class="opt${sel === g ? ' picked' : ''}${fin && g === Q.g ? ' ok' : ''}${fin && sel === g && g !== Q.g ? ' bad' : ''}" data-g="${g}"${fin ? ' disabled' : ''}>${g}</button>`).join('')}</div>
-    ${fin ? '' : `<div class="dact"><button class="btn sm" id="dmore"${shown >= 4 ? ' disabled' : ''}>BUKA 1 BARIS LAGI</button><button class="btn" id="dchk"${sel ? '' : ' disabled'}>CEK JAWABAN</button></div>`}`;
+    ${fin ? '' : `<div class="dact"><button class="btn" id="dchk"${sel ? '' : ' disabled'}>CEK JAWABAN</button></div>`}`;
     if (fin) return;
     $$('.opt', o).forEach(b => b.onclick = () => { Snd.sfx('openOS'); sel = b.dataset.g; draw(); $(`.opt[data-g="${sel}"]`, o).focus() });
-    $('#dmore').onclick = () => { Snd.sfx('openOS'); shown++; draw(); $('#dmore', o).disabled || $('#dmore', o).focus() };
     $('#dchk').onclick = () => { Snd.sfx('select'); fin = true; draw(); done(sel === Q.g) };
   };
   draw();
