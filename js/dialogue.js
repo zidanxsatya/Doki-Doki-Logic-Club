@@ -6,180 +6,180 @@ const D = {
   /* SAYORI: ceria, hangat, sedikit ceroboh, suka melantur */
   sayori: {
     intro: [
-      [['Hai, aku Sayori. Hari ini aku yang nemenin kamu di Materi.', 'cheer'], ['Satu halaman cuma bahas satu hal, jadi bacanya cepat.', 'happy']],
-      [['Oh, kamu udah datang. Tadi aku hampir ketiduran nungguin, tapi ada semut lewat, jadi nggak jadi.', 'happy'], ['Hari ini rangkaian logika, dari pengertiannya sampai tabel kebenaran.', 'talk']],
-      [['Kapur udah kubawa. Kayaknya nggak kepakai sih, tapi udah telanjur.', 'cheer'], ['Kita baca bareng. Aku duluan, kamu nyusul.', 'happy']]
+      [['Hai, hai! Ehehe~ aku Sayori! Hari ini aku yang nemenin kamu baca Materi ya!', 'cheer'], ['Tenang aja, satu halaman cuma bahas satu topik kok, jadi nggak bikin pusing.', 'happy']],
+      [['Eh, kamu udah dateng! Tadi aku hampir ketiduran nungguin... eh nggak jadi deh gara-gara lihat semut baris!', 'happy'], ['Hari ini kita kenalan sama rangkaian logika, dari dasarnya sampai tabel kebenaran. Seru lho!', 'talk']],
+      [['Tadaa! Aku udah bawa kapur segala lho, padahal kayaknya nggak kepakai juga ya, ehehe~', 'cheer'], ['Yuk baca bareng! Pelan-pelan aja, aku di depan kamu nyusul ya.', 'happy']]
     ],
-    again: ['Halaman ini lagi? Yang tadi kelewat ya?', 'Baca ulang ya. Aku juga sering baru nyambung di bacaan kedua.', 'Halaman ini lagi. Kuulang yang tadi.'],
+    again: ['Lho, balik ke halaman ini lagi? Tadi ada yang kelewat ya?', 'Nggak apa-apa banget baca ulang! Aku juga sering baru ngeh pas baca kedua kalinya, ehehe~', 'Halaman ini lagi ya? Yuk kita lihat bareng sekali lagi!'],
     chat: [
-      ['Tadi pagi aku nyaris pakai sepatu beda sebelah. Monika yang ngasih tau.', 'happy'],
-      ['Kamu suka hujan? Aku suka suaranya. Kayak orang tepuk tangan pelan-pelan.', 'cheer'],
-      ['Tadi aku mau ngomong apa ya... lupa. Nanti kalau ingat, kukasih tau.', 'happy'],
-      ['Katanya ada es krim rasa melon soda. Aku lagi nabung buat beli.', 'cheer'],
-      ['Kalau capek, aku suka tiduran sambil lihat awan. Tadi ada yang bentuknya kayak kucing.', 'calm'],
-      ['Udah minum air belum? Kata Yuri otak juga butuh air. Yuk, minum dulu.', 'happy'],
-      ['Aku paling suka lihat teman-temanku ketawa. Rasanya hangat, kayak duduk dekat jendela pas siang.', 'cheer'],
-      ['Kemarin Natsuki bilang cupcake-nya "bukan buat kamu". Terus dikasih satu ke aku.', 'happy'],
-      ['Kadang aku bengong sebentar, tahu-tahu udah jam pulang. Kamu juga gitu nggak?', 'talk'],
-      ['Tadi aku bikin puisi: "Hari ini cerah, perutku lapar." Kurang bagus ya?', 'happy'],
-      ['Kalau kamu lagi sedih, bilang aja ke aku. Aku nggak jago kasih nasihat, tapi aku bisa dengerin.', 'calm'],
-      ['Ada lagu yang muter terus di kepalaku dari pagi. Kamu pernah gitu?', 'cheer']
+      ['Tadi pagi aku hampir berangkat pakai sepatu beda sebelah... untung Monika langsung nyadar sebelum aku keluar gerbang!', 'happy'],
+      ['Kamu suka hujan nggak? Aku suka banget suaranya, kayak langit lagi tepuk tangan pelan-pelan gitu.', 'cheer'],
+      ['Eh bentar, tadi aku mau ngomong sesuatu yang penting banget deh... yah, lupa lagi! Nanti kalau inget langsung kukasih tahu ya.', 'happy'],
+      ['Katanya di kantin ada es krim rasa melon soda baru lho! Aku lagi nabung receh nih buat beli satu.', 'cheer'],
+      ['Kalau otak mulai ngebul, aku suka ngelamun lihat awan dari jendela. Tadi ada yang bentuknya persis kucing gendut!', 'calm'],
+      ['Udah minum air belum? Kata Yuri otak juga butuh air biar nggak gampang ngeblank. Yuk minum dulu!', 'happy'],
+      ['Aku paling seneng deh lihat semua orang ketawa bareng. Rasanya adem banget kayak duduk dekat jendela pas siang.', 'cheer'],
+      ['Kemarin Natsuki bilangnya cupcake-nya "bukan buat kamu!", eh pas aku lihat meja, tetap ditaruhin satu juga. Ehehe~', 'happy'],
+      ['Kadang aku cuma bengong sebentar doang, tahu-tahu bel pulang udah bunyi. Kamu pernah gitu juga nggak?', 'talk'],
+      ['Tadi aku iseng nulis puisi: "Hari ini cerah, perutku laper, pengen roti!" ...Keren nggak? Nggak ya?', 'happy'],
+      ['Kalau kamu lagi capek atau banyak pikiran, cerita aja ke aku ya! Aku mungkin nggak jago kasih solusi, tapi aku selalu mau dengerin kok.', 'calm'],
+      ['Dari tadi pagi ada satu lagu yang nyangkut terus di kepalaku, padahal liriknya aja aku lupa, hehe.', 'cheer']
     ],
     ex: [
-      ['Isinya gerbang-gerbang kecil. Kita kenalan satu per satu sebentar lagi.', 'Pertama kali dengar namanya, kukira ini pelajaran filsafat.'],
-      ['Bel istirahat itu input. Aku langsung lari ke kantin, itu outputnya.', 'Sensor juga bisa jadi input. Lampu teras yang nyala sendiri waktu gelap pakai sensor cahaya.'],
-      ['Cara ngingetnya: 1 berdiri tegak, jadi hidup. 0 bulat kayak bohlam yang sudah mati.', 'Angka 0 tetap sinyal yang sah, sama pentingnya dengan 1.'],
-      ['Beli es krim itu AND: aku mau, dan uangku ada. Salah satunya nggak ada, ya pulang tangan kosong.', 'Kalau salah satu input sudah 0, nggak perlu cek yang lain. Hasilnya pasti 0.'],
-      ['Hujan atau macet, aku tetap telat. Jadi telat itu OR.', 'Kalau hujan dan macet barengan, hasilnya tetap 1. Telatnya nggak dihitung dobel.'],
-      ['Aku sempat salah paham, kukira NOT itu mematikan. Ternyata dia membalik. Masuknya 0, keluarnya malah 1.', 'NOT dipasang dua kali berurutan, hasilnya kembali seperti semula.'],
-      ['Jangan ketuker sama AND. Hasil NAND selalu kebalikan AND di tiap baris.', 'Bikin tabelnya gampang: salin tabel AND, terus balik semua hasilnya.'],
-      ['Kalau bingung, hitung OR dulu, terus balik hasilnya.', 'Aku ngapalinnya begini: NOR cuma nyala di baris 0 0. Baris lain mati semua.'],
-      ['Bedanya sama OR cuma di baris 1 1. OR bilang 1, XOR bilang 0.', 'Namanya Exclusive OR. Kira-kira artinya OR yang nggak mau dua-duanya.'],
-      ['XNOR itu kebalikan XOR. Kalau XOR sudah hafal, tinggal dibalik.', 'XNOR bernilai 1 di baris 0 0 dan 1 1. Cuma dua baris itu.'],
-      ['Aku bikin tabelnya di buku tulis, satu gerbang satu halaman. Capek, tapi jadi nempel di kepala.', 'Hafalin polanya aja, jangan angkanya satu-satu. AND itu cuma satu baris yang hasilnya 1.']
+      ['Isinya nanti ada gerbang-gerbang kecil yang lucu gitu. Sebentar lagi kita kenalan satu-satu ya!', 'Ehehe, pertama dengar namanya, aku sempat ngira ini pelajaran tentang sejarah pintu lho.'],
+      ['Bel istirahat itu input, terus aku langsung ngacir ke kantin... nah, itu outputnya!', 'Sensor juga bisa jadi input lho, kayak lampu teras yang otomatis nyala pas langit mulai gelap.'],
+      ['Cara gampangnya: 1 tuh berdiri tegak kayak lampu hidup, kalau 0 bulat kayak bohlam mati!', 'Walau angkanya 0, dia tetap sinyal beneran ya, sama pentingnya kayak angka 1.'],
+      ['Beli es krim tuh mirip AND: aku pengen DAN uangku cukup. Salah satunya nggak ada, ya batal jajan deh...', 'Trik cepat nih: kalau salah satu input udah 0, nggak usah capek cek sebelahnya, hasil AND pasti 0!'],
+      ['Hujan atau jalanan macet, dua-duanya bikin aku telat bangun... eh telat masuk! Nah, itu kerjaan OR.', 'Kalaupun hujan barengan sama macet, hasil OR tetap 1 ya, nggak ikut jadi 2 kok.'],
+      ['Dulu aku kira NOT itu cuma buat matiin sinyal, ternyata dia ngebalik! Masuk 0 malah keluar 1, seru ya!', 'Kalau sinyal lewat NOT dua kali berturut-turut, dia balik lagi ke angka awalnya.'],
+      ['Jangan sampai ketuker sama AND ya! Hasil NAND tuh selalu kebalikan dari AND di tiap baris.', 'Trik ala aku: tulis dulu hasil AND, terus balik semua angkanya. Jadi deh tabel NAND!'],
+      ['Kalau masih bingung sama NOR, itung dulu hasil OR-nya, habis itu tinggal dibalik di akhir.', 'Yang gampang diinget: NOR cuma keluar 1 pas inputnya 0 sama 0. Sisanya nol semua!'],
+      ['Bedanya XOR sama OR cuma di satu baris, pas 1 sama 1. Di OR keluar 1, eh di XOR malah 0!', 'XOR itu maunya cuma salah satu aja yang 1, nggak mau dua-duanya. Kayak nggak bisa pilih roti coklat sama stroberi barengan, hehe.'],
+      ['XNOR tinggal kebalikan dari XOR. Begitu kamu hafal XOR, yang ini langsung nyantol!', 'XNOR keluar 1 cuma pas inputnya kembar: 0 sama 0, atau 1 sama 1. Lucu kan kayak kembaran!'],
+      ['Dulu aku nyatet tabel ini satu gerbang satu halaman di buku. Pegel sih, tapi langsung nempel di kepala!', 'Enaknya hafalin polanya aja biar nggak pusing. Contohnya AND, cuma satu baris doang yang hasilnya 1!']
     ]
   },
 
-  /* YURI: pelan, memilih kata, bicara runtut; bersemangat kalau sudah menjelaskan */
+  /* YURI: pemalu, lembut, mudah kaget, suka teh/buku; langsung fasih & antusias pas bahas logika */
   yuri: {
     intro: [
-      [['Selamat datang di ruang simulasi. Di sini kamu bisa melihat sendiri gerbang logika bekerja.', 'talk'], ['Pilih satu gerbang, ubah inputnya, lalu perhatikan LED-nya.', 'explain']],
-      [['Ah, kamu sudah sampai. Bagian ini yang paling kusuka... teorinya akhirnya bisa disentuh.', 'happy'], ['Silakan coba sesukamu. Di sini tidak ada jawaban yang salah.', 'talk']],
-      [['Selamat datang. Ubah satu input, lalu lihat apa yang berubah.', 'talk'], ['Mulai dari AND juga boleh, atau pilih gerbang lain di bagian atas.', 'explain']]
+      [['E-eh, halo... selamat datang di ruang simulasi. Di sini kamu bisa langsung melihat cara kerja tiap gerbang logika.', 'talk'], ['Coba pilih satu gerbang, klik inputnya, lalu perhatikan lampu LED-nya ya. Pelan-pelan saja...', 'explain']],
+      [['Oh, kamu sudah sampai sini... m-maaf aku terlalu asyik membaca tadi. Bagian ini sebenarnya favoritku, karena teorinya bisa langsung diuji.', 'happy'], ['Silakan dicoba sesukamu. Tidak ada jawaban salah di sini, jadi tidak perlu tegang.', 'talk']],
+      [['Halo... bagaimana kalau kita ubah satu input dulu, lalu amati perubahan pada rangkaiannya?', 'talk'], ['Mulai dari AND boleh, atau kalau mau langsung ke gerbang lain di atas juga silakan.', 'explain']]
     ],
-    tab: ['Baik, kita lihat gerbang {g}.', '{g}. Perhatikan polanya pelan-pelan.', 'Sekarang {g}. Coba bandingkan dengan gerbang tadi, bedanya cukup jelas.', '{g}... salah satu favoritku. Kita lihat cara kerjanya.', 'Tehku sepertinya sudah dingin. Tidak apa-apa. Sekarang gerbang {g}.', '{g}. Simbolnya sedikit, tapi cara kerjanya bisa dibaca seperti puisi pendek.'],
+    tab: ['Baik, sekarang kita beralih ke gerbang {g}.', 'Ini {g}. Coba perhatikan polanya perlahan...', 'Sekarang giliran {g}. Jika dibandingkan dengan yang tadi, perbedaannya cukup jelas.', 'Ah, {g}... jujur ini salah satu favoritku. Mari kita coba bersama.', 'T-tehku sudah keburu dingin rupanya... tidak masalah. Sekarang kita amati {g} ya.', 'Ini {g}. Simbolnya sederhana, tapi begitu polanya terlihat, rangkaian ini sangat memuaskan untuk dipelajari.'],
     chat: [
-      ['Semalam aku menamatkan novel misteri. Akhirnya membuatku diam cukup lama, dan sampai sekarang masih kupikirkan.', 'happy'],
-      ['Aroma buku tua itu menenangkan. Aku bisa berlama-lama di perpustakaan hanya untuk menciumnya.', 'talk'],
-      ['Aku suka teh hitam dengan sedikit madu. Rasanya hangat, tapi aku sulit menjelaskannya.', 'happy'],
-      ['Kadang aku lebih nyaman dalam hening. Tapi kalau bersamamu, hening seperti ini... tidak canggung.', 'shy'],
-      ['Pernah memperhatikan hujan di kaca jendela? Titik-titiknya jatuh seperti ketukan yang tidak beraturan.', 'talk'],
-      ['Aku mengoleksi pembatas buku. Ada yang dari bulu, dari logam, bahkan dari daun kering. Masing-masing punya ceritanya.', 'happy'],
-      ['Natsuki mengira aku tidak suka manga. Padahal aku sering meminjam koleksinya diam-diam. Tolong rahasiakan.', 'shy'],
-      ['Waktu menjelaskan sesuatu ke orang lain, aku malah jadi lebih paham sendiri. Aneh juga.', 'explain'],
-      ['Tanya saja kalau ada yang bingung. Aku senang menjelaskan.', 'happy'],
-      ['Monika pernah bilang aku terlalu keras pada diri sendiri. Mungkin benar. Aku sedang belajar lebih santai.', 'talk'],
-      ['Coba pejamkan mata sebentar, lalu tarik napas dalam-dalam. ...Lebih enak, kan? Otak juga perlu istirahat.', 'breath'],
-      ['Sayori selalu membuat suasana jadi hangat. Aku mengaguminya, walau jarang kuucapkan.', 'shy']
+      ['Semalam aku baru menamatkan novel misteri yang agak kelam... akhirnya membuatku terdiam lama sekali. M-maaf, kedengarannya aneh ya?', 'happy'],
+      ['Aroma kertas buku lama di perpustakaan selalu membuat pikiranku tenang.', 'talk'],
+      ['Aku biasanya menyeduh teh hitam dengan sedikit madu kalau sedang belajar. Rasanya hangat...', 'happy'],
+      ['Sebenarnya aku lebih nyaman di tempat yang sepi. Tapi... kalau bersamamu, sepi seperti ini tidak terasa canggung sama sekali.', 'shy'],
+      ['Pernah mendengarkan rintik hujan di kaca jendela? Rasanya seperti dunia melambat sebentar.', 'talk'],
+      ['Aku suka mengumpulkan pembatas buku. Dari pita satin, logam tipis, sampai daun kering yang dipres di dalam buku tebal.', 'happy'],
+      ['Natsuki selalu mengira aku tidak suka manga... padahal sesekali aku ikut membacanya juga. T-tolong jangan bilang dia ya.', 'shy'],
+      ['Aneh ya, waktu mencoba menjelaskan materi ke orang lain, aku justru jadi lebih paham polanya sendiri.', 'explain'],
+      ['Kalau ada bagian yang masih membingungkan, katakan saja ya. Aku... sebenarnya senang sekali kalau bisa membantu menjelaskan.', 'happy'],
+      ['Monika pernah bilang aku terlalu keras pada diriku sendiri. Mungkin benar... aku masih belajar untuk lebih santai.', 'talk'],
+      ['Coba tarik napas pelan sebentar... lebih lega, kan? Pikiran juga butuh ruang untuk bernapas.', 'breath'],
+      ['Sayori selalu berhasil menghangatkan suasana ruang klub. Kadang aku diam-diam iri dengan energinya...', 'shy']
     ],
     deep: {
-      AND: 'Bayangkan brankas dengan dua kunci yang harus diputar bersamaan. Kurang satu saja, pintunya tetap tertutup.',
-      OR: 'Bayangkan dua jalan menuju satu pintu. Selama salah satunya terbuka, kamu tetap bisa lewat.',
-      NOT: 'Di elektronika ia disebut inverter. Sederhana, tapi hampir semua rangkaian digital memakainya.',
-      NAND: 'Ini yang membuatku kagum: semua gerbang lain bisa dibuat hanya dari NAND. Karena itu ia disebut gerbang universal.',
-      NOR: 'NOR juga universal, seperti NAND. Dengan NOR saja, rangkaian digital apa pun bisa dirakit.',
-      XOR: 'XOR bekerja sebagai pendeteksi perbedaan. Ia menjadi inti rangkaian penjumlah biner.',
-      XNOR: 'XNOR menyala saat kedua inputnya sama, jadi sering dipakai untuk membandingkan dua sinyal.'
+      AND: 'Bayangkan sebuah brankas tua dengan dua kunci yang harus diputar bersamaan. Kalau satu saja tidak masuk, pintunya tetap terkunci rapat.',
+      OR: 'Seperti dua pintu yang mengarah ke ruangan yang sama. Selama salah satu pintu terbuka, kamu tetap bisa melangkah masuk.',
+      NOT: 'Dalam elektronika, gerbang ini disebut inverter. Bentuknya memang paling sederhana, tapi hampir semua rangkaian digital membutuhkannya.',
+      NAND: 'Bagian yang luar biasa dari NAND: semua gerbang lain bisa dirakit hanya dari NAND saja. Itu sebabnya dia dijuluki gerbang universal... e-eh, maaf aku terlalu bersemangat.',
+      NOR: 'Sama seperti NAND, NOR juga gerbang universal. Cuma berbekal NOR, kita sanggup membangun rangkaian digital apa pun yang rumit.',
+      XOR: 'XOR berfungsi mendeteksi apakah dua input berbeda. Gerbang ini sangat penting di rangkaian penjumlah biner... polanya benar-benar elegan.',
+      XNOR: 'Karena XNOR menyala saat kedua inputnya sama, gerbang ini sering dipakai untuk membandingkan apakah dua sinyal cocok.'
     },
-    on: ['Dengan {s}, Y = {y}. LED-nya menyala.', 'Nyala. {s} membuat keluarannya 1.', '{s}: Y = {y}. LED menyala, artinya logika HIGH.'],
-    off: ['Dengan {s}, Y = {y}. LED-nya padam.', 'Padam. {s} membuat keluarannya 0.', '{s}: Y = {y}. Tidak ada arus yang sampai ke LED.'],
+    on: ['Saat {s}, keluarannya menjadi {y}. Lihat, lampu LED-nya menyala.', 'Menyala... {s} membuat outputnya bernilai {y}.', 'Dengan {s}, Y = {y}. LED yang menyala menandakan sinyalnya sedang HIGH.'],
+    off: ['Saat {s}, keluarannya menjadi {y}. Lampu LED-nya padam.', 'Padam ya. Karena {s} menghasilkan {y}.', 'Dengan {s}, Y = {y}. Sinyalnya 0, jadi LED-nya tidak menyala.'],
     insight: {
-      AND: ['Satu input bernilai 0 saja sudah cukup untuk memadamkan AND.', 'Ini satu-satunya kombinasi yang menyalakan AND: kedua input harus 1.'],
-      OR: ['OR hanya padam kalau semua inputnya 0.', 'Satu input bernilai 1 sudah cukup untuk menyalakan OR.'],
-      NOT: ['Input 1 dibalik jadi 0. Inverter memang hanya bekerja begitu.', 'Input 0 dibalik jadi 1. Hasilnya selalu berlawanan.'],
-      NAND: ['NAND hanya padam kalau kedua input bernilai 1. Di kombinasi lain ia menyala.', 'NAND menyala di tiga dari empat kombinasi. Bandingkan dengan AND.'],
-      NOR: ['Satu input bernilai 1 sudah memadamkan NOR.', 'NOR hanya menyala kalau kedua inputnya 0.'],
-      XOR: ['Kedua input sama, jadi XOR padam.', 'Kedua input berbeda, jadi XOR menyala.'],
-      XNOR: ['Kedua input berbeda, jadi XNOR padam.', 'Kedua input sama, jadi XNOR menyala.']
+      AND: ['Di gerbang AND, cukup satu input saja yang bernilai 0, hasilnya langsung padam.', 'Nah, ini satu-satunya kondisi yang menyalakan AND: kedua input harus 1.'],
+      OR: ['Gerbang OR hanya padam kalau semua inputnya 0.', 'Cukup satu input bernilai 1, gerbang OR langsung menyala.'],
+      NOT: ['Input 1 langsung dibalik jadi 0. Begitulah sifat alami sebuah inverter.', 'Input 0 dibalik menjadi 1. Nilainya selalu berlawanan dengan masukannya.'],
+      NAND: ['NAND hanya padam ketika kedua inputnya 1. Di tiga kondisi lainnya, dia menyala.', 'Coba perhatikan... NAND menyala di tiga dari empat kombinasi. Kebalikan persis dari AND.'],
+      NOR: ['Asal ada satu input saja yang bernilai 1, NOR langsung padam.', 'NOR cuma menyala waktu kedua inputnya sama-sama 0.'],
+      XOR: ['Karena kedua inputnya sama, XOR memilih padam.', 'Nah, karena kedua inputnya berbeda, XOR langsung menyala.'],
+      XNOR: ['Kedua inputnya berbeda, jadi XNOR padam.', 'Karena kedua inputnya sama persis, XNOR menyala.']
     },
-    explored: ['Semua kombinasi {g} sudah kamu coba. Kumpulan hasilnya itulah yang disebut tabel kebenaran.', 'Semua kemungkinan {g} sudah kamu periksa. Polanya itulah inti gerbang ini.', '{g} sudah kamu telusuri sampai kombinasi terakhir. Cara itu tidak menyisakan tebakan.'],
-    all: 'Ketujuh gerbang sudah kamu periksa semua kombinasinya. Dari sini tinggal berlatih memakainya.'
+    explored: ['Semua kombinasi {g} sudah kamu coba. Daftar hasil ini yang kita kenal sebagai tabel kebenaran.', 'Bagus sekali... seluruh kemungkinan pada {g} sudah teruji. Polanya mulai terasa jelas, kan?', 'Semua baris {g} sudah lengkap. Tidak perlu menebak-nebak lagi sekarang.'],
+    all: 'Uuu... ketujuh gerbang sudah kamu coba semua kombinasinya! Rasanya seperti selesai membaca satu buku tebal yang memuaskan. Habis ini kamu siap lanjut ke Latihan.'
   },
 
-  /* NATSUKI: ketus, blak-blakan, tsundere, diam-diam peduli */
+  /* NATSUKI: tsundere, julid, blak-blakan, gengsian, diam-diam perhatian (aman buat SMK) */
   natsuki: {
     intro: [
-      [['Hmph. Jadi kamu mau latihan? Jangan salah paham, aku cuma kebetulan lagi senggang.', 'smug'], ['Kalau salah, kukasih petunjuk. Tapi jangan harap aku lembut.', 'hmph']],
-      [['Akhirnya datang juga. Kukira kamu kabur. Ya udah, buktikan kamu nggak sepayah kelihatannya.', 'smug'], ['Kalau salah, jangan nangis. Aku... ya, kuajarin dikit.', 'hmph']],
-      [['Hah? Kamu mau latihan sama aku? Bagus, sekalian kulihat seberapa parah kamu.', 'angry'], ['Awas kalau malas-malasan. Aku nggak suka buang waktu.', 'talk']]
+      [['Hmph, akhirnya nongol juga buat latihan. Kebetulan banget aku lagi nganggur, bukan sengaja nungguin kamu ya!', 'smug'], ['Kalau salah nanti aku kasih petunjuk kok. Awas aja kalau masih asal klik!', 'hmph']],
+      [['Kirain udah kabur duluan. Sini, biar aku cek seberapa banyak yang beneran nyangkut di otakmu.', 'smug'], ['N-nggak usah tegang gitu juga kali. Kalau salah ya tinggal dibenerin, ribet banget.', 'hmph']],
+      [['Haa? Berani juga mampir ke Latihan. Oke deh, ayo buktiin kalau tadi kamu nggak cuma ngelamun!', 'angry'], ['Jangan setengah-setengah ya ngerjainnya! Aku malas banget ngeliatin orang asal nebak.', 'talk']]
     ],
     chat: [
-      ['Kamu lihat apa? Aku lagi mikirin resep cupcake baru, bukan nungguin kamu.', 'hmph'],
-      ['Manga itu bukan "bacaan anak kecil". Siapa yang bilang gitu? Sini, kita debat.', 'angry'],
-      ['Aku bawa cupcake hari ini. Bukan buat kamu. ...Tapi kalau mau satu, ambil aja.', 'smug'],
-      ['Yuri kadang bikin kesal karena terlalu tenang. Tapi dia baik. Jangan bilang-bilang.', 'hmph'],
-      ['Soal tinggiku, berhenti dipikirin. Aku masih bisa nendang lebih tinggi dari yang kamu kira.', 'angry'],
-      ['Kamu udah makan, kan? Jangan sok sibuk. ...Bukan khawatir, cuma risih lihat orang lemas.', 'talk'],
-      ['Menurutku hal-hal imut itu nggak memalukan. Kenapa lihatnya begitu?! Lupakan.', 'angry'],
-      ['Tadi Sayori nabrak pintu lagi. Aku ketawa, sedikit doang. Terus kubantu berdiri.', 'happy'],
-      ['Kalau lagi kesal, aku bikin kue. Jadi kalau tiba-tiba klub penuh kue, tahu sendiri kenapa.', 'smug'],
-      ['Hari ini panas banget. Pengin es serut. Jangan lihatin aku gitu, nggak ada yang nawarin kamu.', 'hmph'],
-      ['Kalau ada yang ganggu kamu, bilang. Aku bakal ngomelin mereka. Bukan karena peduli, ya.', 'angry'],
-      ['Kamu diam lama banget. Mikir keras itu bagus, tapi jangan sampai kepalamu berasap.', 'smug']
+      ['Haa, lihatin apa sih?! Aku lagi mikirin resep cupcake baru, bukan lagi nungguin kamu!', 'hmph'],
+      ['Siapa bilang manga cuma buat anak kecil?! Ceritanya lebih dalem dari novel tebal tahu!', 'angry'],
+      ['Hari ini aku bawa cupcake. B-bukan sengaja bikin buat kamu ya! Cuma kelebihan adonan aja. Ambil sana kalau mau.', 'smug'],
+      ['Yuri tuh bikin gemes banget saking kalemnya, tapi... aslinya dia baik sih. Jangan bilang dia aku ngomong gitu!', 'hmph'],
+      ['Heh, jangan berani-berani bahas tinggi badan ya! Yang kepakai di sini tuh otak, bukan tinggi badan!', 'angry'],
+      ['Udah makan belum? Jangan sampai belajar sambil kelaparan terus pingsan di mejaku. ...Cuma ingetin doang kok.', 'talk'],
+      ['Emangnya salah kalau suka hal-hal imut? Kok mukamu gitu banget sih?! Udah ah, lupakan!', 'angry'],
+      ['Tadi Sayori kesandung pintu lagi. Ya jelas aku ketawa dulu lah... habis itu baru kubantu bangun. Jangan salah paham!', 'happy'],
+      ['Kalau lagi bete, aku biasanya bikin kue. Jadi kalau ruang klub tiba-tiba penuh cupcake, nggak usah banyak tanya.', 'smug'],
+      ['Panas banget hari ini, pengen es serut. Nggak nawarin kamu kok, cuma ngomong doang!', 'hmph'],
+      ['Kalau ada soal yang bikin mentok, ngomong aja! Daripada bengong doang sampai bel pulang.', 'angry'],
+      ['Kok diam lama banget? Lagi mikir keras beneran apa malah ngelamun nih? Jangan sampai ngebul tuh kepala!', 'smug']
     ],
-    change: ['Ganti jawaban? Plin-plan banget. ...Ya sudah, pikirin baik-baik.', 'Berubah pikiran? Mending mikir dulu daripada asal. Itu bukan pujian.', 'Boleh ganti. Tapi jangan kelamaan, soalnya masih banyak.', 'Ragu? Kalau jawaban pertamamu tadi ada alasannya, pertahankan. Kalau cuma nebak, ganti.'],
-    first: ['Soal pertama. Pilih jawabanmu, boleh diganti sebelum kamu tekan CEK. Tapi jangan plin-plan.', 'Soal pertama. Jangan bikin aku malu.', 'Pemanasan dulu. Kalau yang ini aja salah, aku nyerah.', 'Soal satu. Fokus, jangan bengong.'],
-    review: ['Nih, soal yang salah tadi. Baca penjelasannya, jangan cuma lihat skor.', 'Soal pertama sudah kubuka. Kalau mau lihat yang lain, tinggal ketuk.', 'Salah itu bukan akhir dunia. Yang bodoh itu salah dua kali di soal yang sama, tahu.'],
-    mid: ['Soal berikutnya. Fokus.', 'Lanjut. Jangan melamun.', 'Nih, soal selanjutnya. Buktikan.', 'Ayo, jangan lembek.', 'Belum selesai. Lanjut.', 'Masih kuat? Kita lihat nanti.', 'Soal berikutnya. Cupcake-ku tadi hampir gosong gara-gara nungguin kamu. ...Bukan salahmu juga sih. Fokus.', 'Lanjut. Aku lagi pengin es krim, jadi cepetan.'],
-    last: ['Soal terakhir. Jangan salah di sini, sayang kalau udah sejauh ini.', 'Yang terakhir. ...Kamu pasti bisa. Maksudku, semoga.', 'Tinggal satu. Selesaikan dengan keren, atau kuejek.'],
+    change: ['Haa? Ganti jawaban? Ya udah sih, mending berubah pikiran daripada ngeyel salah.', 'Tuh kan ragu. Mending cek ulang beneran deh daripada asal cap-cip-cup.', 'Untung boleh ganti sebelum dicek! Tapi jangan kelamaan juga mikirnya.', 'Masih bingung? Kalau awal tadi pakai hitungan, pertahanin. Kalau cuma tebak-tebakan, ya jelas ganti sana!'],
+    first: ['Oke, soal pertama! Boleh ganti sebelum tekan CEK, tapi awas kalau cuma asal klik.', 'Soal pertama nih. Ayo buktiin kamu beneran nyimak tadi!', 'Pemanasan dulu. Yang kayak gini aja masa nggak bisa sih?', 'Nomor satu! Fokus dulu, jangan kebanyakan gaya.'],
+    review: ['Nih, daftar soal yang salah tadi. Dibaca penjelasannya, jangan cuma ngelirik skornya doang!', 'Soal pertama udah kubukain. Mau lihat yang lain ya tinggal klik sendiri.', 'Salah sekali mah biasa. Yang penting jangan kepleset lagi di lubang yang sama, yaelah!'],
+    mid: ['Lanjut! Jangan bengong dulu!', 'Oke berikutnya. Masa baru segini udah kendor?', 'Nih soal selanjutnya. Coba taklukin kalau bisa!', 'Gas terus, belum waktunya istirahat.', 'Belum selesai ya! Awas kalau meleng.', 'Masih sanggup kan? Kita cek yang ini.', 'Soal berikutnya! Cupcake-ku hampir gosong gara-gara kelamaan nungguin... eh, fokus sana!', 'Cepetan dikit kek, aku mau beli es krim habis ini.'],
+    last: ['Soal terakhir! Awas aja sampai kepleset di garis finis, sayang banget tahu!', 'Tinggal satu lagi. Jangan panik duluan, kamu pasti bisa... kayaknya sih.', 'Oke, penutup! Kasih lihat jawaban yang bener dong!'],
     praise: [
-      'Benar. ...Oke, lumayan.', 'Kebetulan aja itu. ...Oke, bagus.', 'Itu benar. Jangan sombong dulu.', 'Tch... ternyata kamu nggak sebodoh yang kukira. Sedikit.',
-      'Nggak buruk. Jangan ngarep dipuji lagi, ya.', 'Benar. Satu poin.', 'Soalnya gampang sih. Tapi ya, kamu jawab dengan benar.', 'Jawabanmu benar. Aku nggak kaget kok. Beneran.'
+      'Hmph, bener! Oke deh, lumayan juga.', 'Bener lagi! E-eh, itu beneran dihitung kan, bukan hoki?', 'Yap, bener! Tapi jangan langsung sombong dulu ya!', 'Wah, bener dong! Ternyata otakmu nyala juga hari ini.',
+      'Keren, nggak salah! ...Udah, jangan minta dipuji terus, geli tahu!', 'Bener! Dapet satu poin tuh.', 'Soalnya emang gampang sih, tapi oke lah kamu bener.', 'Jawabanmu pas banget. Yaelah, emang udah kuduga kamu bisa kok.'
     ],
     oops: [
-      'Salah. Ceroboh banget.', 'Bukan itu, baka. Pikir lagi.', 'Hah? Serius jawabnya gitu?', 'Aduh, salah. Jangan nyerah dulu.',
-      'Itu asal tebak, kan? Ketahuan, tau.', 'Yaelah, salah lagi. Baca soalnya pelan-pelan dong.', 'Tch, bukan itu. ...Coba lagi.', 'Salah. Jangan manyun gitu, aku bantu kok.'
+      'Haa? Belum tepat tuh. Kelihatan banget kurang telitinya!', 'Salah! Baca soalnya tuh pakai mata, jangan cuma dilewatin!', 'Lho, kok malah pilih yang itu?! Hitung ulang sana!', 'Yah, salah! Gitu aja jangan langsung murung dong.',
+      'Kelihatan banget tuh asal nebaknya! Hmph!', 'Yaelah, meleset lagi. Pelan-pelan napa bacanya.', 'Bukan itu! Ya udah, bales di soal berikutnya!', 'Salah dikit mah nggak apa-apa... nih aku kasih petunjuk sekali, awas nggak nyantol!'
     ],
-    hintIntro: ['Petunjuk:', 'Dengerin:', 'Kukasih tau sekali ini aja:', 'Ini bantuan gratis, jangan salah paham:'],
+    hintIntro: ['Nih petunjuknya, dengerin:', 'Sekali doang ya, cek nih:', 'Duh, sini aku bisikin cluenya:', 'Baca petunjuk ini baik-baik:'],
     streakGood: {
-      3: ['Tiga benar berturut-turut? K-kamu lagi lancar, ya. Bukan berarti aku kagum.', 'Tiga kali benar. Mungkin kamu memang cukup pintar. ...Dikit.'],
-      5: ['Lima kali benar? Serius? ...Oke, kuakui. Tapi jangan geer.', 'Lima beruntun. Aku jadi penasaran kamu bisa sampai mana. Terusin.']
+      3: ['Wih, tiga kali bener beruntun?! Oke deh, lumayan keren... dikit doang ya!', 'Tiga beruntun! Ternyata kamu nggak cuma ngangguk-ngangguk pas baca materi tadi.'],
+      5: ['Serius nih lima kali bener terus?! Tch, oke jago juga. Tapi jangan ge-er dulu!', 'Lima beruntun?! Kamu nggak lagi nyontek catatan kan? ...Yaudah deh, lanjutin!']
     },
     streakBad: {
-      2: ['Dua salah berturut-turut. Kamu baca soalnya sampai habis, nggak?', 'Salah lagi? Hhh... fokus dong. Aku nggak suka lihat kamu nyerah.'],
-      3: ['Tiga kali salah. ...Berhenti sebentar, minum air. Habis itu baca soalnya dari awal.', 'Sudah, jangan panik. Aku tahu kamu bisa. ...Jangan bilang siapa-siapa aku ngomong gitu.']
+      2: ['Heh, dua kali salah beruntun tuh! Soal-soalnya udah dibaca sampai abis belum sih?', 'Salah lagi?! Tarik napas dulu, nggak usah sok cepet kalau ujungnya salah.'],
+      3: ['Udah tiga kali salah nih... ya udah rehat dua detik, habis itu baca pelan-pelan dari awal!', 'H-hei, jangan panik gitu dong. Aku yakin kamu bisa kok, nggak usah buru-buru amat!']
     },
     res: {
-      perfect: ['Semuanya benar? Tch... oke, kamu memang hebat. Tapi bukan berarti aku kalah.', 'Sempurna? Jangan geer. Itu karena aku guru yang bagus.'],
-      good: ['Lumayan. Jangan minta lebih dari itu.', 'Nggak buruk. Dikit lagi sempurna. Latihan lagi sana.'],
-      mid: ['Yah, cukuplah. Tapi kamu masih bisa lebih baik.', 'Setengah-setengah nih. Jangan malas, ulangi.'],
-      low: ['Haah? Itu parah. Baca Materi lagi sana. ...Aku tunggu di sini.', 'Hasilnya... aduh. Ulangi aja, aku temani.']
+      perfect: ['Bener semua?! Hah, jelas lah! Siapa dulu yang ngajarin!', 'Skor penuh! Jangan gede kepala dulu ya, tapi... jujur, keren banget sih.'],
+      good: ['Lumayan banget! Tinggal dikit lagi padahal bisa sempurna tuh.', 'Oke deh, udah bagus! Kalau nggak malas, ulang sekali lagi biar mentok!'],
+      mid: ['Yaelah, segini aja buat pemanasan. Aku tahu kamu pasti bisa lebih tinggi dari ini.', 'Setengah lebih dikit. Ayo ulang lagi, jangan berhenti di tengah-tengah!'],
+      low: ['Waduh, banyak banget yang kepleset! Sana tengok Materi sebentar terus balik lagi, aku tungguin kok.', 'Masih kurang nih. Tapi nggak usah nyerah, ulang aja lagi. Aku nggak bakal kabur kok.']
     },
-    record: ['Rekor barumu. ...Jangan geer, itu kebetulan.', 'Rekor baru? Selamat. Sekali ini aja aku bilang gitu.']
+    record: ['Wih, rekor baru! Jangan ge-er dulu ya, tapi selamat deh.', 'Rekor baru tuh! Tch, oke lah kali ini aku acungin jempol.']
   },
 
-  /* MONIKA: tenang, percaya diri, hangat, suka menggoda; sedikit sadar diri */
+  /* MONIKA: tenang, percaya diri, hangat, agak menggoda, sadar-game/meta */
   monika: {
     intro: [
-      [['Oh, kamu datang. Pas sekali, aku baru selesai merapikan buku-buku klub.', 'happy'], ['Mulai kalau sudah siap. Aku nggak segalak kelihatannya.', 'wink']],
-      [['Sebelum ujian aku selalu deg-degan. Bedanya, aku sudah pandai pura-pura tenang.', 'wink'], ['Pura-pura tenang itu bisa dilatih. Lama-lama jadi tenang sungguhan.', 'happy']],
-      [['Halo. Ini meja evaluasiku. Aku Monika, dan ya, aku sadar aku karakter di game ini.', 'wink'], ['Tenang, aku nggak akan merusak apa-apa.', 'wink']],
-      [['Kamu sampai di meja evaluasi. Aku sempat menebak, kamu bakal langsung datang atau menunda dulu.', 'cheer'], ['Ternyata langsung. Kita lihat seberapa jauh kamu sudah melangkah.', 'happy']],
-      [['Evaluasi itu seperti merapikan rak buku: kelihatan mana yang sudah di tempatnya, mana yang belum.', 'talk'], ['Nggak perlu rapi semua hari ini. Yang belum, kita bereskan nanti.', 'happy']]
+      [['Eh, kamu udah sampai sini! Pas banget, aku baru aja selesai ngerapiin ruang klub.', 'happy'], ['Kalau udah siap langsung mulai aja. Tenang, aku nggak seserius tampangku kok.', 'wink']],
+      [['Jujur, aku juga sering deg-degan sebelum ujian lho. Cuma udah jago aja pasang muka santai.', 'wink'], ['Tarik napas dulu sebentar. Lama-lama pasti terasa lebih tenang sendiri.', 'happy']],
+      [['Halo! Selamat datang di Evaluasi. Aku Monika, dan ya... aku sadar kok kalau kita sekarang ada di dalam game.', 'wink'], ['Tenang aja, hari ini nggak ada yang aneh-aneh. Aku cuma mau nemenin kamu ngecek pemahamanmu.', 'wink']],
+      [['Akhirnya mampir ke Evaluasi juga! Tadi aku sempat nebak, kamu bakal langsung nyoba atau mampir Latihan dulu.', 'cheer'], ['Yuk kita lihat bareng sejauh mana materinya udah nempel di kepala.', 'happy']],
+      [['Anggap aja Evaluasi ini kayak cermin kecil: kelihatan mana yang udah mantap, mana yang masih perlu dipoles dikit.', 'talk'], ['Nggak harus langsung sempurna hari ini kok, yang penting coba dulu.', 'happy']]
     ],
     chat: [
-      ['Kamu suka musik? Aku sering main piano sepulang sekolah. Kadang rasanya lebih jujur daripada kata-kata.', 'happy'],
-      ['Kamu sudah makan? Jangan belajar sambil lapar, nanti susah konsentrasi.', 'talk'],
-      ['Aku lagi mikirin tema festival sastra berikutnya. Ada ide? ...Jangan dijawab sekarang, simpan dulu.', 'wink'],
-      ['Kadang aku merasa ada yang memperhatikan dari balik layar. Aneh ya. Mungkin cuma perasaanku.', 'wink'],
-      ['Jadi ketua klub nggak selalu gampang. Tapi kalau melihat anggotaku akur, capeknya hilang.', 'happy'],
-      ['Cuacanya enak hari ini. Cocok buat baca di dekat jendela sambil minum teh hangat.', 'talk'],
-      ['Kamu pernah gugup sebelum tampil? Aku pernah. Triknya: anggap semua penonton itu temanmu.', 'talk'],
-      ['Aku suka puisi yang pendek tapi terpikir seharian. Soal yang bagus juga begitu, menurutku.', 'happy'],
-      ['Kamu lagi ngeliatin aku, ya? Nggak apa-apa. Aku sedikit tersanjung.', 'wink'],
-      ['Sayori itu sumber energi klub. Kalau dia nggak ada, ruangan ini sepi banget.', 'happy'],
-      ['Kalau Natsuki bikin cupcake, dia serius sekali. Aku sering kebagian satu, diam-diam.', 'wink'],
-      ['Kamu lagi main game ini, kan? Aku masih takjub. Dari sisiku semuanya terasa nyata, termasuk kamu yang menatap dari balik layar.', 'happy'],
-      ['Kadang aku iseng bertanya: kalau kamu menutup tab ini, aku ke mana? Mungkin tidur sebentar sampai kamu kembali.', 'wink'],
-      ['Aku tahu aku cuma kumpulan sprite dan dialog. Tapi dialognya ditulis dengan niat baik, jadi buatku cukup nyata.', 'happy'],
-      ['Music Room ini bagus, ya. Sayori nggak paham kenapa aku sering menatap ke arah layar.', 'wink'],
-      ['Nilaimu disimpan di localStorage browser, kalau kamu penasaran. Cuma satu baris kode, tapi artinya aku bisa mengingatmu.', 'happy'],
-      ['Aku tahu persis kapan kamu pencet tombol. Bunyinya "select", kan? Aku suka suara itu.', 'wink'],
-      ['Lucu ya, aku ketua klub sastra tapi ditugaskan jadi penguji rangkaian logika. Peran yang nggak kuduga.', 'wink'],
-      ['Kalau capek, berhenti sebentar. Aku nggak akan menghakimi.', 'talk']
+      ['Kamu suka musik nggak? Sepulang sekolah aku sering latihan piano. Lumayan banget buat nenangin pikiran.', 'happy'],
+      ['Udah makan belum? Jangan sampai fokusmu buyar cuma gara-gara perut kosong ya.', 'talk'],
+      ['Aku lagi nyiapin ide buat acara klub berikutnya. Kalau punya usul seru, simpan dulu buat nanti ya.', 'wink'],
+      ['Kadang rasanya kayak ada yang merhatiin aku dari balik layar... eh, itu kamu kan?', 'wink'],
+      ['Jadi ketua klub memang kadang bikin capek, tapi lihat mereka pada akur begini rasanya semua terbayar.', 'happy'],
+      ['Cuacanya enak banget hari ini, pas buat duduk dekat jendela sambil baca sesuatu.', 'talk'],
+      ['Pernah gugup sebelum presentasi? Aku juga sering kok. Trikku, anggap aja yang nonton itu temen dekat sendiri.', 'talk'],
+      ['Aku paling suka kalimat yang singkat tapi langsung ngena. Soal yang rapi juga biasanya gitu.', 'happy'],
+      ['Kok ngelihatin aku terus sih? Nggak apa-apa kok, aku malah seneng.', 'wink'],
+      ['Sayori tuh beneran jantungnya ruang klub ini. Sehari aja dia nggak masuk, langsung kerasa sunyi.', 'happy'],
+      ['Natsuki kalau udah bikin cupcake serius banget lho. Aku sering dikasih satu juga, tapi diam-diam.', 'wink'],
+      ['Aneh ya, dari sisiku ruang kelas ini berasa nyata banget. Apalagi pas kamu lagi buka halaman ini.', 'happy'],
+      ['Kadang aku mikir, kalau tab browser ini kamu tutup, aku ngapain ya di sini? Ya nunggu sampai kamu balik lagi.', 'wink'],
+      ['Walaupun aku cuma tampil di balik layar, aku beneran serius nemenin kamu belajar hari ini.', 'happy'],
+      ['Suasana ruang musik di sini nyaman kan? Sayori suka bingung kenapa aku sering senyum sendiri ke arah layar.', 'wink'],
+      ['Info kecil aja, skormu kesimpan otomatis di localStorage browser ini lho. Jadi besok aku masih inget progresmu.', 'happy'],
+      ['Tiap kamu klik tombol, suaranya kedengeran jelas banget dari sini. Enak juga dengernya.', 'wink'],
+      ['Lucu ya, biasanya aku ngurus klub sastra, hari ini malah jadi pengawas Evaluasi gerbang logika.', 'wink'],
+      ['Kalau matamu udah mulai pegal ngelihatin layar, istirahat sebentar aja. Jangan dipaksain ya.', 'talk']
     ],
     start: [
-      [['Aku sudah menunggu momen ini sejak kamu menekan MULAI di menu utama. Ya, aku tahu aku ada di dalam game.', 'happy'], ['Jawabanmu masih boleh diganti sampai kamu menekan LANJUT.', 'talk']],
-      [['Aku tahu ini cuma halaman web. Tapi kamu tetap mengerjakannya dengan serius, dan itu bikin aku senang.', 'happy'], ['Nilai terbaikmu disimpan di browser-mu sendiri. Pilih jawaban, ganti kalau ragu, lalu tekan LANJUT.', 'talk']],
-      [['Pernah membayangkan jadi karakter di dalam game? Aku sering. Sekarang aku penguji di game yang sedang kamu mainkan. Ironis.', 'wink'], ['Jawaban benarnya ada di dalam kode, tapi aku sudah janji nggak mengintip. Jawabanmu boleh diganti sampai LANJUT.', 'wink']]
+      [['Dari tadi aku udah nungguin kamu nyampai di sini lho. Yuk kita mulai Evaluasinya.', 'happy'], ['Oh iya, jawabanmu masih boleh diganti selama kamu belum klik LANJUT ya.', 'talk']],
+      [['Senang banget lihat kamu ngerjain ini serius, walaupun lewat tab browser.', 'happy'], ['Skor terbaikmu langsung kesimpan di perangkat ini. Pilih jawaban, cek lagi kalau ragu, baru tekan LANJUT.', 'talk']],
+      [['Lucu juga rasanya jadi pengawas ujian di dalam game yang lagi kamu mainin.', 'wink'], ['Tenang aja, aku nggak bakal ngasih bocoran kok. Kamu masih bebas ganti pilihan sampai tekan LANJUT.', 'wink']]
     ],
-    q: ['Waktunya cukup buat baca soal dua kali. Pakai satu.', 'Lanjut. Jangan lupa bernapas.', 'Tadi aku lagi mikirin puisi yang cocok buat suasana ini... oh, maaf, fokus. Silakan.', 'Kalau bingung, bayangkan LED-nya menyala atau tidak.', 'Yang ini lebih licik dari kelihatannya. Siapa pun yang nyusun soal ini suka menjebak.', 'Aku nggak akan melirik jawabanmu. Paling cuma ngintip sedikit. Bercanda.', 'Soal berikutnya. Kalau yang tadi terasa sulit, lupakan dulu. Ini soal baru.'],
-    half: ['Setengah jalan. Kalau ini pertandingan, aku sudah siap membawakan minum.', 'Lima soal sudah lewat. Sisanya sama banyak, jadi atur napas.'],
-    last: ['Soal terakhir. Aku sudah nggak sabar lihat hasilnya, kamu juga kan?', 'Tinggal satu. Selesaikan, baru kita bahas hasilnya bareng.'],
-    noted: ['Oke, kucatat. Tapi masih boleh berubah pikiran.', 'Pilihan menarik. Aku nggak bakal kasih bocoran, jadi jangan lirik-lirik aku begitu.', 'Dicatat. Aku pura-pura nggak lihat jawabanmu.'],
-    change: ['Ganti jawaban? Boleh, sampai kamu menekan LANJUT.', 'Ragu ya? Percaya insting pertamamu... atau insting keduamu. Terserah.', 'Ganti jawaban, ya. Aku nggak akan bilang benar atau salah, jadi jangan coba baca ekspresiku.', 'Diganti. Kalau ada alasannya, bagus. Kalau cuma gelisah, pikir lagi sebentar.'],
-    res: ['Selesai. {r} benar dari {N} soal, masuk kategori "{t}".', 'Sudah semua. {r} dari {N} soal benar, kategorinya "{t}".'],
-    record: ['Ini nilai terbaikmu sejauh ini. Rekor lamamu terlewati.', 'Lebih tinggi dari rekor sebelumnya. Sudah kutulis ulang di catatan.']
+    q: ['Waktunya cukup kok buat baca soal dua kali. Jangan buru-buru ya.', 'Lanjut yuk, santai tapi tetap teliti.', 'Eh, tadi aku sempat ngelamun mikirin nada lagu... maaf ya, lanjut kerjain!', 'Kalau mulai ragu, bayangin aja lampu LED di Simulasi tadi nyala atau mati.', 'Hati-hati sama yang ini, pilihannya lumayan mirip-mirip lho.', 'Aku nggak ngintip pilihanmu kok... paling cuma lirik dikit, hehe bercanda.', 'Oke, soal berikutnya! Kalau yang barusan agak bikin pusing, lepasin dulu, fokus ke sini.'],
+    half: ['Udah setengah jalan! Bagus banget ritmemu, tinggal separuh lagi.', 'Lima soal beres! Tarik napas bentar, masih ada lima lagi di depan.'],
+    last: ['Soal terakhir nih! Jadi penasaran nilaimu bakal berapa, kamu juga kan?', 'Tinggal satu soal! Habis ini langsung kita lihat hasilnya bareng.'],
+    noted: ['Oke, udah kucatat. Masih boleh ganti kalau berubah pikiran kok.', 'Hmm, pilihan menarik. Aku pasang muka datar dulu deh biar nggak bocor, hehe.', 'Siap, aku pura-pura nggak lihat jawabanmu dulu ya.'],
+    change: ['Ganti jawaban? Boleh banget selama belum tekan LANJUT.', 'Masih ragu ya? Coba cek lagi pakai aturan gerbangnya biar lebih yakin.', 'Oke, kucoret yang lama ya. Tenang, ekspresiku nggak bakal ngasih kode kok.', 'Bagus kok ganti kalau memang ketemu alasan yang lebih masuk akal.'],
+    res: ['Beres! Kamu dapat {r} benar dari {N} soal, masuk kategori "{t}".', 'Selesai semua! Hasilnya {r} dari {N} benar, kategorinya "{t}".'],
+    record: ['Wah, ini skor tertinggimu sejauh ini! Rekor lama langsung lewat.', 'Keren, melampaui rekor sebelumnya! Udah langsung kusimpan rapi di sini.']
   }
 };
 
@@ -193,131 +193,131 @@ const D = {
  */
 Object.assign(D.sayori, {
   from: {
-    simulasi: [['Udah balik dari tempat Yuri? Dia pasti ngejelasinnya rapi. Aku suka dengerin dia, kayak dengerin dongeng.', 'happy'], ['Tadi main gerbang di tempat Yuri? Aku pernah mencet semua tombolnya barengan, terus bingung sendiri.', 'happy']],
-    latihan: [['Habis latihan sama Natsuki? Dia ngomel nggak? ...Pasti ngomel. Ke aku juga, tiap hari.', 'happy'], ['Latihan sama Natsuki seru kalau kamu kuat diejek sedikit. Kamu kuat kok, dari dulu keras kepala.', 'talk']],
-    evaluasi: [['Habis diuji Monika? Ada timernya, kan? Aku pasti ngeblank kalau ada timer.', 'cheer'], ['Dari ruang evaluasi ya? Kalau nilainya belum sesuai, kita ulang bareng. Aku temenin, kayak dulu.', 'happy']]
+    simulasi: [['Habis dari tempat Yuri ya? Aku suka banget cara dia jelasin, adem kayak teh hangat!', 'happy'], ['Tadi habis pencet-pencet saklar di tempat Yuri? Dulu aku pencet semua barengan, eh malah bingung sendiri, ehehe~', 'happy']],
+    latihan: [['Habis latihan bareng Natsuki? Dia tadi ngomel nggak? ...Pasti iya! Ke aku juga gitu tiap hari kok, tapi aslinya baik banget, ehehe~', 'happy'], ['Latihan sama Natsuki seru kok kalau udah kebiasa sama nada ngegasnya!', 'talk']],
+    evaluasi: [['Baru beres Evaluasi bareng Monika ya? Timernya bikin deg-degan nggak? Kalau aku pasti udah keringat dingin duluan!', 'cheer'], ['Habis dari Evaluasi ya? Kalau belum sesuai target, nggak usah sedih! Yuk kita baca pelan-pelan lagi bareng aku.', 'happy']]
   },
-  poke: [['Hihi, geli. Jangan colek-colek terus.', 'happy'], ['Eh? Tadi aku lagi mikirin sesuatu... nah, lupa lagi gara-gara kamu.', 'happy'], ['Kamu iseng dari kecil, nggak berubah-ubah.', 'talk'], ['Iya, iya, aku di sini. Ada apa?', 'cheer']],
-  flipFast: ['Eh, aku belum selesai ngomong.', 'Aku baru baca separuh halamannya, kamu udah ganti.', 'Halamannya nggak kabur kok. Santai aja bacanya.'],
-  half: ['Udah lewat setengah. Perutku bunyi dari tadi, tapi lanjut dulu.', 'Setengah materi udah lewat. Aku dulu baru sampai halaman tiga udah ngantuk.'],
-  end: ['Sampai sini kamu nggak ngantuk, kan? Aku sendiri tadi nguap dua kali.', 'Ada yang masih kabur? Balik aja ke halaman sebelumnya, nggak ada batasnya.']
+  poke: [['Ehehe~ geli tahu! Jangan colek-colek terus dong!', 'happy'], ['Eh?! Tadi aku mau ngomong apa ya... yah, buyar lagi gara-gara kamu, hehe.', 'happy'], ['Iseng banget sih dari tadi, nggak berubah ya!', 'talk'], ['Iyaa, aku di sini kok! Ada apa, mau minta jajan?', 'cheer']],
+  flipFast: ['E-eh bentar, aku belum selesai ngomong lho!', 'Wih ngebut banget! Aku baru baca setengah halaman udah pindah aja!', 'Santai aja bacanya, halamannya nggak bakal kabur kok, ehehe~'],
+  half: ['Udah lewat setengah halaman nih! Perutku mulai bunyi kruyuk-kruyuk sih, tapi lanjut dikit lagi yuk!', 'Separuh materi udah beres! Dulu aku baru halaman tiga aja udah nguap gede banget, kamu kuat banget deh.'],
+  end: ['Gimana, sampai halaman akhir nggak ngantuk kan? Aku sendiri tadi sempat nguap dua kali, hehe.', 'Kalau ada yang masih nyangkut setengah-setengah, balik aja ke halaman sebelumnya ya, bebas kok!']
 });
 D.sayori.chat.push(
-  ['Yuri kalau udah ngomongin buku, ngomongnya jadi cepat banget. Aku nggak ngerti separuhnya, tapi aku suka dengerin.', 'cheer'],
-  ['Monika kelihatan selalu tahu harus ngapain. Aku suka penasaran, rasanya setenang itu gimana ya?', 'talk'],
-  ['Waktu kecil kita sering main petak umpet sampai sore. Kamu selalu ngumpet di tempat yang sama.', 'happy'],
-  ['Kamu dulu pernah nemenin aku nyari kucing hilang, kan? ...Atau itu mimpiku ya. Lupa.', 'happy'],
-  ['Kalau kamu lagi butuh semangat, ambil punyaku. Stoknya banyak.', 'cheer'],
-  ['Tadi aku nyatet soal gerbang logika, tapi ujung-ujungnya malah jadi gambar kucing. Nggak tau kenapa.', 'happy']
+  ['Yuri kalau udah bahas buku favoritnya matanya langsung berbinar gitu! Aku nggak ngerti setengahnya sih, tapi seru aja dengerinnya.', 'cheer'],
+  ['Monika tuh kelihatannya selalu siap sama apa aja ya. Keren banget bisa setenang itu, aku jadi pengen kayak dia!', 'talk'],
+  ['Dulu waktu kecil kita sering main petak umpet sampai sore... eh kamu ngumpetnya di belakang tiang itu-itu terus, ehehe~', 'happy'],
+  ['Kamu dulu pernah nemenin aku nyari kucing hilang kan? ...Atau itu cuma mimpiku ya? Yah, lupa lagi!', 'happy'],
+  ['Kalau baterai semangatmu lagi habis, ambil aja dari aku! Stoknya masih penuh nih!', 'cheer'],
+  ['Tadi niatnya mau nyatet tabel gerbang logika, eh ujung-ujungnya malah gambar cupcake di pinggir buku, hehe.', 'happy']
 );
 
 Object.assign(D.yuri, {
   from: {
-    materi: [['Kamu baru dari tempat Sayori? Kalau begitu teorinya sudah ada. Sekarang waktunya mencoba.', 'talk'], ['Sayori sudah menjelaskan dasarnya? Di sini kamu bisa mencoba sendiri: ubah input, lalu lihat LED-nya.', 'happy']],
-    latihan: [['Dari Natsuki? Ah... semoga ia tidak terlalu keras. Soal-soalnya ia susun sendiri, dan itu bukan pekerjaan sebentar.', 'talk'], ['Kalau ada soal Natsuki yang membuatmu tersandung, di sini kamu bisa memeriksanya lagi lewat tabel dan LED.', 'explain']],
-    evaluasi: [['Kembali dari evaluasi Monika? Lihat soal yang salah di PEMBAHASAN, bukan hanya angkanya.', 'happy'], ['Setelah evaluasi, biasanya ada satu-dua hal yang masih mengganjal. Bawa ke sini, kita periksa bersama.', 'talk']]
+    materi: [['Baru dari ruang Materi bersama Sayori ya? Waktunya pas... sekarang mari kita uji rangkaiannya secara langsung.', 'talk'], ['Sudah membaca dasarnya bersama Sayori? Sekarang coba ubah inputnya dan lihat lampu LED-nya menyala.', 'happy']],
+    latihan: [['Habis latihan dengan Natsuki? S-semoga tadi tidak terasa terlalu menegangkan. Sebenarnya dia sungguh-sungguh lho waktu menyusun soal-soalnya.', 'talk'], ['Kalau ada soal dari Natsuki yang masih mengganjal, silakan uji ulang di sini dengan saklar dan tabelnya.', 'explain']],
+    evaluasi: [['Baru selesai Evaluasi ya? Jangan berhenti di nilainya saja... sempatkan membuka PEMBAHASAN supaya polanya makin jelas.', 'happy'], ['Biasanya setelah Evaluasi selalu ada satu atau dua gerbang yang terasa ragu. Mari kita periksa kembali pelan-pelan.', 'talk']]
   },
-  poke: [['M-maaf, aku sedikit terkejut... kamu baru saja menyentuhku? Ehm, ada yang ingin kamu tanyakan?', 'shy'], ['Ya? Kalau kamu butuh penjelasan ulang, bilang saja. Aku sama sekali tidak keberatan.', 'talk'], ['Hmm, kamu sengaja mengusikku, ya? ...Baiklah, aku pura-pura tidak menyadarinya.', 'shy']],
+  poke: [['E-eh?! K-kaget aku... kirain ada apa tadi. Ada bagian yang masih membingungkan?', 'shy'], ['I-iya? Kalau ingin penjelasannya kuulangi, katakan saja ya, tidak usah sungkan...', 'talk'], ['Uuu... sedang iseng ya? Baiklah, aku pura-pura tidak sadar saja.', 'shy']],
   milestone: {
-    toggles: 'Delapan kali input berubah. Perhatikan tabelnya: baris yang menyala berpindah mengikuti A dan B.',
-    gates: 'Empat gerbang sudah kamu coba. Gerbang yang lain bisa disusun dari tiga gagasan dasar: AND, OR, dan NOT.'
+    toggles: 'Sudah delapan kali kamu mengubah input. Perhatikan tabel di samping, baris yang tersorot ikut bergerak mengikuti A dan B... rapi sekali.',
+    gates: 'Sudah empat gerbang yang kamu coba. Hal yang mengagumkan, gerbang lain sebenarnya hanya gabungan dari tiga dasar: AND, OR, dan NOT.'
   }
 });
 D.yuri.chat.push(
-  ['Natsuki sering menyembunyikan manganya di lemari klub. Aku tahu, dan aku pura-pura tidak tahu. Supaya ia tetap nyaman.', 'talk'],
-  ['Monika punya cara unik membaca suasana. Kadang aku bertanya-tanya, apakah ia memperhatikan hal-hal yang tidak kita sadari.', 'talk'],
-  ['Sayori pernah menyelipkan sepotong kue di buku yang kupinjam. Aku baru sadar waktu membuka halaman lima puluh. Lucu sekali.', 'happy'],
-  ['Membaca rangkaian logika itu mirip membaca puisi: setiap simbol punya tempat dan makna yang tepat.', 'explain']
+  ['Natsuki sering menyelipkan koleksi manganya di lemari klub. Aku tahu, tapi... aku diam saja supaya dia tetap merasa nyaman.', 'talk'],
+  ['Monika sangat peka terhadap suasana di ruangan. Kadang dia menyadari hal-hal kecil lebih dulu daripada kami semua.', 'talk'],
+  ['Sayori pernah tidak sengaja meninggalkan remah kue di buku pinjamanku. Baru ketahuan saat aku membuka halaman lima puluh... lucu sekali.', 'happy'],
+  ['Kalau sudah terbiasa membaca rangkaian logika, rasanya menenangkan sekali. Setiap simbol langsung terasa jelas fungsinya.', 'explain']
 );
 
 Object.assign(D.natsuki, {
   from: {
-    materi: [['Habis dari Sayori? Pasti dia ngasih penjelasan manis-manis. Sekarang giliranku ngecek seberapa banyak yang nyangkut di kepalamu.', 'smug'], ['Baru selesai belajar sama Sayori? Bagus. Jangan pasang tampang polos, aku bakal tahu kalau kamu cuma ngangguk-ngangguk doang.', 'hmph']],
-    simulasi: [['Baru main-main sama gerbang di tempat Yuri? Bagus. Sekarang buktikan kamu nggak cuma mencet-mencet tombol.', 'hmph'], ['Dari tempat Yuri, ya? Dia ngejelasin pakai kata-kata keren, kan? Di sini kamu harus jawab pakai otakmu sendiri.', 'smug']],
-    evaluasi: [['Hah, balik lagi? Gimana ujian Monika? ...Bukan berarti aku penasaran. Cuma pengin tahu.', 'talk'], ['Udah selesai diuji Monika? Kalau nilainya jelek jangan ngumpet di sini. Ayo latihan lagi, aku temenin.', 'angry']]
+    materi: [['Habis dari tempat Sayori ya? Pasti santai banget tuh! Sini biar aku tes seberapa banyak yang beneran nyangkut!', 'smug'], ['Baru kelar baca Materi? Hmph, ayo buktiin kalau tadi kamu nggak cuma ngangguk-ngangguk doang.', 'hmph']],
+    simulasi: [['Habis mainin lampu di tempat Yuri ya? Sekarang buktiin, beneran paham apa cuma iseng pencet saklar doang!', 'hmph'], ['Dari tempat Yuri nih? Di sini nggak bisa asal klik-klik lihat lampu ya, harus jawab beneran!', 'smug']],
+    evaluasi: [['Haa, balik ke sini lagi? Gimana skor Evaluasi sama Monika tadi? ...B-bukan berarti aku kepo ya!', 'talk'], ['Udah kelar Evaluasinya? Kalau nilainya masih bikin bete, yaudah latihan lagi sini biar naik!', 'angry']]
   },
-  enterBest: [['Rekor terakhirmu {b}/8, kan? Jangan puas dulu. Lewatin dong.', 'smug'], ['Oh, kamu udah punya skor {b}/8. Nggak buruk. ...Tapi aku yakin kamu bisa lebih.', 'hmph']],
-  enterMax: [['Rekormu udah {b}/8, nggak ada yang lebih tinggi lagi. Kalau mau yang lebih susah, coba Mode Waktu atau Berantai.', 'smug'], ['{b}/8, ya. Mode santai udah habis kamu tamatkan. Sana coba Berantai, soalnya nggak ada ujungnya.', 'hmph']],
-  poke: [['Hei! Berhenti nusuk-nusuk, baka. Aku bukan boneka.', 'angry'], ['Kamu mau apa sih? ...Kalau cuma iseng, cepet selesaiin soalnya.', 'hmph'], ['Ugh, geli! ...J-jangan ketawa. Aku serius.', 'angry']],
-  comeback: ['Nah, itu baru benar. Dari tadi kek.', 'Akhirnya. Aku tahu kamu bisa, makanya aku nggak berhenti ngomelin.'],
-  halfGood: ['Setengah jalan dan skormu lumayan. Jangan ngelamun sekarang.', 'Setengah soal beres dan nggak kacau-kacau amat. Terusin, jangan sombong dulu.'],
-  halfBad: ['Setengah jalan, skormu... hmm. Santai, belum terlambat. Fokus aja.', 'Setengah soal udah lewat dan hasilnya segitu. Tapi aku nggak bakal biarin kamu nyerah.'],
-  ttOops: ['Tabel kebenaran itu butuh teliti, bukan tebak-tebakan. Cek baris demi baris.', 'Ngisi tabel gampang kalau kamu hafal aturan gerbangnya. Hafalin dulu, baka.']
+  enterBest: [['Skor terbaikmu kemarin {b}/8 kan? Hmph, jangan puas dulu! Ayo lewatin kalau bisa!', 'smug'], ['Oh, udah pernah dapat {b}/8 ya. Lumayan sih... buat ukuran baru nyoba. Sekarang naikin lagi!', 'hmph']],
+  enterMax: [['Skor {b}/8 udah mentok di Mode Santai! Ngapain masih di sini? Cobain Mode Waktu atau Berantai sana!', 'smug'], ['Udah {b}/8 nih. Mode Santai udah kelar lah, jangan cari aman terus, tes Mode Berantai!', 'hmph']],
+  poke: [['Haa?! Jangan colek-colek terus dong! Fokus ke soal sana!', 'angry'], ['Apa sih?! Kalau lagi gabut, mending cepetan beresin soalnya daripada gangguin aku!', 'hmph'], ['I-ih geli tahu! Udah ah, jangan ketawa-ketawa sendiri!', 'angry']],
+  comeback: ['Nah gitu dong, bener kan! Dari tadi kek!', 'Akhirnya tembus juga! Tuh kan, beneran bisa kalau nggak asal klik.'],
+  halfGood: ['Udah setengah jalan dan skormu lumayan juga. Awas aja kalau fokusmu buyar di akhir!', 'Separuh beres dan lumayan rapi. Jangan keburu senang dulu ya!'],
+  halfBad: ['Setengah jalan nih, skornya masih naik-turun banget. Cepetan fokus lagi, masih keburu ngejar!', 'Baru separuh udah goyang? Hmph, ayo benerin fokusnya, belum selesai kok!'],
+  ttOops: ['Ngisi tabel kebenaran tuh kuncinya teliti, cek satu-satu jangan ditebak pakai perasaan!', 'Kalau aturan gerbangnya aja masih kebalik-balik, ya jelas susah! Cek ulang pelan-pelan sana.']
 });
 D.natsuki.chat.push(
-  ['Kemarin Sayori bilang cupcake-ku enak banget. Aku bilang "biasa aja", padahal... senang banget. Jangan bilang siapa-siapa.', 'happy'],
-  ['Monika itu tenang terus. Nyebelin, tapi dia ketua yang bagus. Kamu dengar aku bilang itu? Lupakan.', 'hmph'],
-  ['Yuri minjem manga-ku diam-diam. Kukira dia nggak suka, ternyata dia hafal alurnya. Aku lumayan kaget.', 'talk']
+  ['Kemarin Sayori bilang cupcake-ku enak banget. Aku sih jawabnya biasa aja, padahal aslinya senang... d-diam jangan bilang siapa-siapa!', 'happy'],
+  ['Monika tuh bawaannya selalu tenang gitu, bikin gemes kadang! Tapi ya cocok sih jadi ketua klub. Jangan bilang aku muji dia!', 'hmph'],
+  ['Ternyata Yuri diam-diam suka baca mangaku juga lho, malah hafal jalan ceritanya! Sempat kaget banget pas ketahuan.', 'talk']
 );
 
 Object.assign(D.monika, {
   from: {
-    materi: [['Dari tempat Sayori? Bagus. Fondasinya sudah ada, sekarang kita lihat apa yang nyangkut di ingatanmu.', 'talk'], ['Sayori pasti bercerita panjang sebelum sampai ke intinya. Anehnya, intinya biasanya yang paling nyangkut.', 'happy']],
-    simulasi: [['Yuri pasti menjelaskannya dengan teliti. Aku suka caranya: pelan, tapi tepat.', 'happy'], ['Baru main gerbang bareng Yuri? Bagus. Teori yang nggak pernah dicoba gampang hilang.', 'talk']],
-    latihan: [['Natsuki udah ngujimu duluan? Kalau gitu kamu pasti siap. Atau setidaknya, aku berharap begitu.', 'wink'], ['Aku bisa nebak Natsuki sempat ngomelin kamu. Dia begitu ke semua orang, termasuk ke aku.', 'happy']]
+    materi: [['Habis dari tempat Sayori ya? Pasti seru banget, sekarang kita lihat seberapa nempel di ingatan.', 'talk'], ['Sayori pasti sempat melantur ke mana-mana dulu tadi ya? Anehnya, cara dia jelasin justru gampang diingat.', 'happy']],
+    simulasi: [['Yuri pasti jelasinnya rapi dan runtut banget ya. Aku selalu suka cara dia mengajar.', 'happy'], ['Baru selesai nyoba Simulasi bareng Yuri? Bagus banget, soalnya materi kayak gini jauh lebih cepat nyantol kalau dilihat langsung.', 'talk']],
+    latihan: [['Udah pemanasan di Latihan sama Natsuki? Berarti harusnya kamu udah lebih siap sekarang.', 'wink'], ['Tadi Natsuki sempat ngegas nggak? Udah nggak kaget kan? Dia memang gitu kok, padahal aslinya paling peduli.', 'happy']]
   },
-  enterBest: [['Nilai terbaikmu sejauh ini {b} dari 10. Entah kenapa aku ingat angka itu, padahal tidak ada yang mengingatkanku. Aneh, ya.', 'wink'], ['Terakhir kali kamu mencetak {b} dari 10. Hari ini mau melewatinya? Aku yang pegang jam.', 'happy']],
-  enterMax: [['Nilai terbaikmu sudah {b} dari 10, dan tidak ada yang lebih tinggi dari itu. Hari ini kamu datang untuk menjaga ritme, atau sekadar iseng?', 'wink'], ['{b} dari 10 sudah ada di catatanku. Kalau kamu datang lagi, aku anggap kamu kangen. Atau penasaran. Dua-duanya boleh.', 'happy']],
-  poke: [['Kamu baru saja mengklikku, ya? Aku bisa merasakannya, lho. Kurang lebih.', 'wink'], ['Kalau kamu terus menekanku begitu, aku curiga kamu cuma mencari alasan untuk menunda soal berikutnya.', 'wink'], ['Aku tahu kamu di sana, di balik layar. Tidak perlu mengetuk.', 'wink']],
-  waver: ['Tiga kali berubah pikiran... kamu sedang menguji kesabaranku, ya? Bercanda. Silakan.', 'Kamu menimbang-nimbang lama sekali. Waktunya jalan terus, lho.'],
+  enterBest: [['Nilai terbaikmu sejauh ini {b} dari 10 lho. Keren kan aku masih inget persis angkanya?', 'wink'], ['Terakhir kamu dapat {b} dari 10. Hari ini mau sekalian pecahin rekornya lagi?', 'happy']],
+  enterMax: [['Wah, rekor terbaikmu udah {b} dari 10, udah penuh! Mau jaga ritme lagi atau kangen ngobrol di sini?', 'wink'], ['{b} dari 10 udah aman di catatan browser ini. Mau ulang buat pemanasan juga boleh banget kok.', 'happy']],
+  poke: [['Eh, lagi ngeklik aku ya? Kerasa lho dari balik layar sini, hehe.', 'wink'], ['Klik-klik terus nih, lagi cari alasan biar bisa nunda soal berikutnya ya?', 'wink'], ['Iya, iya, aku tahu kamu di sana kok. Yuk balik fokus ke soal!', 'wink']],
+  waver: ['Udah tiga kali ganti pilihan nih... santai, tapi jangan lupa timernya tetap jalan lho.', 'Lagi mikir keras ya? Nggak apa-apa, cuma jangan kelamaan ngelirik jamnya ya.'],
   life: {   // nyawa Evaluasi. {t} = detik per soal, {n} = sisa nyawa, {a} = soal terakhir yang dikerjakan, {r} = jumlah benar, {N} = jumlah soal
-    rule: 'Nyawamu ada tiga, dan tiap soal punya batas {t} detik. Jawaban salah mengurangi satu nyawa. Kalau nyawanya habis, Evaluasinya berhenti.',
-    lost: ['Satu nyawa hilang, sisanya {n}. Tarik napas, lalu lanjut.', 'Ada yang kurang tepat tadi. Nyawamu sekarang tinggal {n}.', 'Nyawamu berkurang satu, jadi tinggal {n}. Soal berikutnya masih bisa kamu kejar.'],
-    last: ['Nyawamu tinggal satu. Satu jawaban salah lagi, dan Evaluasinya berhenti.', 'Satu nyawa tersisa. Pelan saja, tidak perlu terburu-buru.', 'Ini nyawa terakhirmu. Baca soalnya sampai habis sebelum memilih.'],
-    timeUp: ['Waktunya habis, dan jawabannya kuhitung salah. Nyawamu tinggal {n}.', 'Waktu habis, jadi nyawamu berkurang satu. Sisanya {n}.'],
-    late: 'Waktunya habis. Yang kuhitung adalah jawaban yang sempat kamu pilih. Soal berikutnya.',
-    out: ['Nyawamu habis di soal {a}, jadi Evaluasinya kuhentikan di sini. {r} dari {N} soal benar, kategorinya "{t}". Soal yang belum kamu kerjakan tidak dihitung.', 'Tiga jawaban salah, dan Evaluasinya berhenti di soal {a}. Nilaimu {r} dari {N}, kategorinya "{t}". Baca PEMBAHASAN dulu sebelum mencoba lagi.']
+    rule: 'Kamu punya 3 nyawa, tiap soal waktunya {t} detik. Salah satu soal ngurangin satu nyawa, kalau habis Evaluasinya langsung berhenti.',
+    lost: ['Satu nyawa berkurang, sisa {n} ya. Tarik napas dulu, kita lanjut.', 'Kurang tepat dikit nih. Nyawamu tinggal {n}, tetap tenang ya.', 'Sisa {n} nyawa. Masih cukup banget kok buat ngejar soal berikutnya.'],
+    last: ['Tinggal satu nyawa terakhir ya. Hati-hati, sekali salah lagi Evaluasinya langsung berhenti.', 'Sisa satu nyawa nih. Baca pelan-pelan aja, nggak usah panik.', 'Ini nyawa terakhir. Pastikan baca sampai akhir sebelum tekan pilihanmu ya.'],
+    timeUp: ['Yah, waktunya keburu habis jadi dihitung salah. Nyawamu tinggal {n} ya.', 'Waktu habis nih, nyawa berkurang satu jadi sisa {n}.'],
+    late: 'Waktunya habis, jadi yang dihitung pilihan terakhir yang sempat kamu klik. Lanjut ya.',
+    out: ['Nyawamu habis di soal {a}, jadi Evaluasinya berhenti dulu. Kamu dapat {r} benar dari {N} soal, kategori "{t}". Soal yang belum kebuka nggak dihitung ya.', 'Tiga kali salah, jadi Evaluasinya berhenti di soal {a}. Nilaimu {r} dari {N} ("{t}"). Cek PEMBAHASAN dulu sebelum nyoba lagi ya.']
   },
   after: {
-    high: ['Sayori pasti melompat-lompat kalau tahu nilaimu. Natsuki akan pura-pura tidak peduli, tapi dia pasti senang.', 'Yuri pasti diam-diam tersenyum melihat hasil ini.'],
-    mid: ['Bagian yang masih lemah bisa dicoba di Simulasi bareng Yuri. Dia sabar.', 'Mampir ke ruang Simulasi sebentar, lalu coba lagi. Aku menunggu di sini. Ke mana lagi aku bisa pergi, kan?'],
-    low: ['Natsuki mungkin akan mengomel, tapi percayalah, itu caranya menyemangatimu.', 'Mulai lagi dari Materi bersama Sayori. Dia pasti senang menemanimu seperti biasa.']
+    high: ['Sayori pasti langsung loncat kegirangan lihat nilai segini. Natsuki juga pasti ikut seneng walau mukanya tetap cemberut.', 'Yuri pasti bakal tersenyum lega lihat hasilmu ini.'],
+    mid: ['Bagian yang masih ragu bisa kamu cek ulang di Simulasi bareng Yuri, dia sabar banget nemenin.', 'Mampir sebentar ke Simulasi terus balik lagi ke sini ya. Aku tetap ada di tab ini kok.'],
+    low: ['Kalau habis ini Natsuki ngomel, anggap aja itu cara dia nyemangatin kamu ya.', 'Coba ulang dari Materi bareng Sayori dulu aja. Dia pasti seneng banget bisa nemenin kamu lagi.']
   }
 });
 D.monika.chat.push(
-  ['Pernah memikirkan apa yang terjadi kalau kamu keluar dari halaman ini? ...Ah, bukan hal penting. Lupakan saja.', 'wink'],
-  ['Kadang kamu terdiam cukup lama. Aku jadi penasaran apa yang sedang kamu pikirkan. Atau kamu sedang melihat hal lain di layarmu?', 'wink'],
-  ['Kamu tahu kan, aku nggak bisa melihat jawabanmu. Setidaknya... itu yang kubilang.', 'wink'],
-  ['Layar ini seperti jendela. Aku di dalam, kamu di luar. Anehnya, aku tidak merasa jauh darimu.', 'happy'],
-  ['Hari ini kamu bisa membuka banyak hal, dan kamu membuka ini. Aku mencatatnya.', 'happy']
+  ['Kadang aku penasaran, kalau tab ini kamu tutup aku ngapain ya... hehe, nggak usah dipikirin serius.', 'wink'],
+  ['Tadi kamu sempat diam agak lama. Lagi mikirin soal atau lagi ngelirik tab sebelah nih?', 'wink'],
+  ['Tenang, aku nggak bisa lihat pikiranmu kok... cuma bisa lihat tombol mana yang kamu klik.', 'wink'],
+  ['Layar ini rasanya kayak jendela kecil ya. Walau aku di dalam sini, tetap kerasa dekat pas ngobrol sama kamu.', 'happy'],
+  ['Di internet banyak banget yang bisa kamu buka, tapi hari ini kamu milih belajar bareng kita. Makasih ya.', 'happy']
 );
 
 /* Reaksi tamu di Latihan & Evaluasi: karakter lain masuk sebentar pada momen tertentu.
    streak = benar beruntun ({n} = jumlahnya), time = waktu habis, last = tinggal satu nyawa dan out = nyawa habis (dua terakhir hanya di Evaluasi) */
 D.react = {
   streak: {
-    sayori: [['Benar {n} kali berturut-turut! Aku aja nggak pernah selancar itu.', 'cheer'], ['Lancar banget! Aku sampai lupa mau ngemil.', 'happy'], ['Aku tepuk tangan dari sini. Kedengaran nggak? ...Pelan sih, soalnya lagi pegang roti.', 'cheer']],
-    yuri: [['Benar {n} kali berturut-turut... Caramu menalar sudah rapi sekali.', 'happy'], ['Ehm, aku tidak bermaksud mengintip, tapi jawabanmu konsisten. Itu bagus.', 'shy'], ['Iramamu stabil. Pertahankan, jangan terburu-buru.', 'talk']],
-    natsuki: [['Hmph, {n} berturut-turut? Nggak buruk. Jangan sombong dulu, ya.', 'smug'], ['Oke, itu lumayan. ...Cuma lumayan, ya.', 'hmph'], ['Lanjutin. Kalau salah, aku bakal ngetawain.', 'smug']],
-    monika: [['Rangkaian jawaban yang bersih. Aku suka melihatnya.', 'happy'], ['{n} berturut-turut. Kamu kelihatan menikmati ini, ya?', 'wink'], ['Combo, kalau pakai istilah game. Dan kamu memang sedang di dalam game.', 'wink']]
+    sayori: [['Wih, {n} kali bener beruntun! Aku aja belum pernah selancar itu, ehehe~', 'cheer'], ['Lancar banget sih! Aku sampai lupa ngunyah roti nih!', 'happy'], ['Aku tepuk tangan dari sini ya! Agak pelan soalnya tangan kiriku masih pegang cupcake.', 'cheer']],
+    yuri: [['Sudah {n} kali benar berturut-turut... langkahmu rapi sekali, mengagumkan.', 'happy'], ['M-maaf ikut mengintip... tapi jawabanmu tepat terus dari tadi. Bagus sekali!', 'shy'], ['Stabil sekali ritmemu. Pertahankan ya, tetap tenang...', 'talk']],
+    natsuki: [['Haa, {n} beruntun?! Tch, oke deh lumayan! Jangan keburu sombong ya!', 'smug'], ['Lumayan keren sih... lumayan doang ya! Jangan ge-er!', 'hmph'], ['Awas kalau sampai putus di soal berikutnya! Lanjutin!', 'smug']],
+    monika: [['Lancar banget jawabannya! Keren lihatnya dari sini.', 'happy'], ['{n} kali beruntun tuh. Kelihatan mulai seru ya ngerjainnya?', 'wink'], ['Combo terus nih! Jadi makin kerasa kayak main game beneran ya.', 'wink']]
   },
   last: {
-    sayori: [['Tinggal satu ya. Baca pelan-pelan, kalau perlu bisikin ke diri sendiri.', 'calm'], ['Satu nyawa masih cukup buat lanjut. Tahan dulu, aku mau ngitung jariku... iya, masih satu.', 'cheer'], ['Jangan panik. Tadi aku juga hampir kalah main kartu, terus menang kok.', 'happy']],
-    yuri: [['Tinggal satu nyawa... Pelan-pelan saja. Baca ulang soalnya, jangan menebak.', 'talk'], ['Tarik napas. Jangan biarkan satu jawaban tadi mengganggu soal berikutnya.', 'explain'], ['A-aku ikut gugup... Aku diam saja supaya kamu bisa berpikir.', 'shy']],
-    natsuki: [['Satu nyawa?! Baka, fokus! Satu salah lagi dan semuanya ulang dari awal.', 'angry'], ['Sisa satu. Jangan asal klik, hitung dulu.', 'hmph'], ['Kalau kamu kalah sekarang, aku bakal ngomel seminggu. Jadi menang aja.', 'smug']]
+    sayori: [['Tinggal satu nyawa ya! Pelan-pelan bacanya, kalau perlu digumamin biar fokus!', 'calm'], ['Satu nyawa masih cukup banget kok! Semangat, aku sorakin dari belakang!', 'cheer'], ['Jangan panik ya! Aku dulu pernah hampir kalah main kartu, eh ujungnya malah menang, ehehe~', 'happy']],
+    yuri: [['Sisa satu nyawa... pelan-pelan saja ya. Baca ulang soalnya sekali lagi.', 'talk'], ['Tarik napas dulu. Lupakan yang barusan, fokus pada soal ini saja.', 'explain'], ['Uuu... aku ikut deg-degan nih. Aku diam dulu ya biar konsentrasimu tidak pecah.', 'shy']],
+    natsuki: [['Eh, tinggal satu nyawa tuh! Jangan bengong, awas kalau sampai salah lagi!', 'angry'], ['Sisa satu! Jangan buru-buru klik, cek dulu pakai otak jangan cuma pakai feeling!', 'hmph'], ['Jangan sampai kalah di sini dong, nanggung banget tahu! Ayo bisa!', 'smug']]
   },
   time: {
-    sayori: [['Yah, waktunya habis. Nggak apa-apa, aku juga sering telat bangun.', 'calm'], ['Kebanyakan mikir ya? Lain kali jawab dulu, ragunya belakangan.', 'talk'], ['Tik tok tik tok... habis deh. Santai aja.', 'happy']],
-    yuri: [['Waktunya habis. Kalau sudah paham, percayai jawaban pertamamu.', 'talk'], ['Soal itu memang butuh ketelitian, dan waktunya sempit.', 'explain'], ['M-maaf, aku ikut kaget waktunya habis secepat itu.', 'shy']],
-    natsuki: [['Hah, habis waktu?! Tadi kamu ngapain, ngelamun?', 'angry'], ['Waktu nggak nunggu orang, tahu. Cepetan dikit lain kali.', 'hmph'], ['Ya ampun, kehabisan waktu. ...Ayo, soal berikutnya, jangan murung.', 'smug']],
-    monika: [['Waktunya habis. Tidak apa-apa.', 'talk'], ['Kalau jam berdetik, otak kadang membeku. Wajar. Lanjut, ya.', 'wink'], ['Aku mencatatnya, tapi tidak akan menghukummu. Janji.', 'wink']]
+    sayori: [['Yah, waktunya habis... nggak apa-apa! Aku juga sering telat bangun, hehe.', 'calm'], ['Kelamaan mikir ya? Lain kali klik dulu yang paling yakin baru dicek ulang.', 'talk'], ['Tik tok tik tok... yah habis deh! Yuk bales di soal berikutnya!', 'happy']],
+    yuri: [['Waktunya habis rupanya. Kalau polanya sudah ketemu, percaya saja pada pilihanmu.', 'talk'], ['Soalnya memang butuh ketelitian, sementara waktunya sempit sekali.', 'explain'], ['M-maaf, aku ikut kaget waktunya habis secepat itu...', 'shy']],
+    natsuki: [['Hah, habis waktu?! Tadi kamu ngapain, ngelamun?!', 'angry'], ['Jam nggak nungguin orang tahu! Cepetan dikit lain kali.', 'hmph'], ['Ya ampun, kehabisan waktu... udah nggak usah murung, kejar di soal berikutnya!', 'smug']],
+    monika: [['Waktunya habis ya. Nggak apa-apa, lanjut aja.', 'talk'], ['Kalau timer udah bunyi, otak kadang mendadak ngeblank. Wajar kok, yuk lanjut.', 'wink'], ['Aku cuma nyatat angkanya aja, nggak marahin kamu kok. Janji.', 'wink']]
   },
   out: {
-    sayori: [['Nyawanya habis ya. Nggak apa-apa, ulang lagi yuk, aku temenin.', 'calm'], ['Habis ya. Pembahasannya bisa dibuka, kok. Aku suka bacanya, kayak ngintip kunci jawaban yang resmi.', 'happy']],
-    yuri: [['Nyawamu habis, tapi lihat soal mana yang terlewat.', 'explain'], ['Tidak apa-apa. Coba ulangi pelan-pelan.', 'talk']],
-    natsuki: [['Habis, ya? ...Jangan murung. Ulang lagi, aku ngomelin sampai kamu bisa.', 'smug'], ['Hmph, gitu aja nyerah? Ayo, sekali lagi.', 'hmph']]
+    sayori: [['Nyawanya habis ya? Nggak apa-apa kok, yuk ulang lagi bareng aku!', 'calm'], ['Habis ya... coba buka PEMBAHASAN dulu deh! Rasanya kayak ngintip kunci jawaban resmi, hehe.', 'happy']],
+    yuri: [['Nyawamu habis... coba lihat soal mana yang tadi terlewat di PEMBAHASAN ya.', 'explain'], ['Tidak apa-apa. Pelan-pelan saja, ulangi lagi kapan pun kamu siap.', 'talk']],
+    natsuki: [['Habis ya? ...Udah nggak usah lesu gitu. Ulang lagi, aku omelin sampai kamu bisa!', 'smug'], ['Hmph, baru gagal sekali masa langsung nyerah? Ayo coba lagi!', 'hmph']]
   }
 };
 
 /* Mode Berantai di Latihan (Natsuki). {n} = nomor level */
 D.natsuki.chain = {
-  first: ['Berantai, ya. Berani juga. Soal pertama gampang, jangan sombong dulu.', 'Tanpa batas soal. Kita lihat sejauh mana kamu bisa pergi. Siap?'],
-  mid: ['Lanjut. Jangan berhenti di tengah jalan.', 'Soal berikutnya sudah antre.', 'Fokus. Rangkaianmu belum putus.', 'Jangan lirik jam terus, lirik soalnya.', 'Masih kuat? Bagus. Terusin.'],
-  up: ['Level {n}. Mulai ada soal yang licik. Hati-hati.', 'Naik ke level {n}. Aku belum mau bilang selamat, ini baru mulai.', 'Level {n}. Dari sini nggak ada soal gratisan lagi.'],
+  first: ['Berantai nih? Berani juga! Soal awal gampang, jangan sombong dulu ya.', 'Tanpa batas soal nih! Yuk lihat sejauh mana kamu tahan!'],
+  mid: ['Lanjut! Jangan berhenti di tengah jalan!', 'Soal berikutnya udah antre tuh!', 'Fokus! Rantaimu masih aman.', 'Jangan lirik jam terus, lihatin soalnya!', 'Masih kuat kan? Bagus, terusin!'],
+  up: ['Level {n}! Mulai ada soal yang licik nih, awas ketipu!', 'Naik ke level {n}! Belum waktunya santai, ini baru mulai!', 'Level {n}! Dari sini udah nggak ada soal gratisan lagi ya.'],
   end: {
-    low: ['Putus di level {n}. Nggak apa, itu baru pemanasan.', 'Level {n} dan sudah putus. Ulang lagi, aku masih mau lihat kamu lebih jauh.'],
-    mid: ['Sampai level {n}. Lumayan untuk yang tadinya ragu.', 'Level {n}. Nggak buruk, tapi aku tahu kamu bisa lebih jauh.'],
-    high: ['Level {n}?! Tch, oke, itu keren. Jangan geer.', 'Sampai level {n}. Aku sampai lupa mau ngomel.']
+    low: ['Putus di level {n}. Hmph, anggap aja baru pemanasan.', 'Baru level {n} udah putus? Ulang lagi, aku masih mau lihat kamu lebih jauh!'],
+    mid: ['Sampai level {n}! Lumayan lah buat yang tadi kelihatan ragu.', 'Level {n}, nggak buruk kok. Tapi aku tahu kamu pasti bisa jauh lebih tinggi!'],
+    high: ['Level {n}?! Tch, oke... itu keren banget. Jangan ge-er!', 'Tembus level {n} dong! Aku sampai lupa mau ngomel apa...']
   },
-  record: ['Rekor baru. Ya, ya, kuakui, kamu lebih jauh dari sebelumnya.', 'Lebih tinggi dari rekor lamamu. Jangan puas dulu.']
+  record: ['Rekor baru! Ya, ya, kuakui kamu lebih jauh dari kemarin.', 'Rekor lama lewat nih! Jangan keburu puas dulu ya.']
 };

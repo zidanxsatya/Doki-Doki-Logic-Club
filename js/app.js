@@ -350,35 +350,35 @@ function buildPeta() {
 const AG = { cerita: 'CERITA', materi: 'MATERI', simulasi: 'SIMULASI', latihan: 'LATIHAN', evaluasi: 'EVALUASI', harian: 'HARIAN', rahasia: 'RAHASIA' };
 const AB = x => [x ? 1 : 0, 1], AH = (c, k, v) => !!c.d.n[k]?.includes(v);
 const ACH = [
-  { id: 'klub', g: 'cerita', k: 'monika', t: 'Masuk klub', d: 'Mulai Cerita.', s: 'Selamat datang di klub. Aku sudah menyiapkan satu kursi untukmu.', p: c => AB(c.sp.step > 0 || c.sp.done) },
-  { id: 'kasus', g: 'cerita', k: 'monika', t: 'Tiga kasus', d: 'Selesaikan ketiga Kasus Nyata: alarm, bel rumah, dan brankas.', s: 'Alarm, bel rumah, brankas. Ketiga masalah nyata sudah kamu pecahkan.', p: c => [c.sp.done ? 3 : c.sp.kasus || 0, 3] },
-  { id: 'tamat', g: 'cerita', k: 'monika', t: 'Tamat', d: 'Selesaikan Cerita sampai akhir.', s: 'Ceritanya selesai. Datang kapan saja.', p: c => AB(c.sp.done) },
-  { id: 'mp', g: 'materi', k: 'sayori', t: 'Semua halaman', d: `Buka seluruh ${MATERI.length} halaman Materi.`, s: 'Semua halaman sudah kamu buka! Kalau ada yang lupa, balik lagi aja ya.', p: c => [c.n('mp'), MATERI.length] },
-  { id: 'fc', g: 'materi', k: 'sayori', t: 'Semua kartu', d: `Balik seluruh ${FLASH.length} Flash Card.`, s: 'Semua kartunya sudah kamu balik! Aku sendiri belum tentu ingat, hehe.', p: c => [c.n('fc'), FLASH.length] },
-  { id: 'gt', g: 'simulasi', k: 'yuri', t: 'Tujuh gerbang', d: 'Coba semua kombinasi input di ketujuh gerbang Simulasi Dasar.', s: 'Tujuh tabel kebenaran sudah kamu telusuri. Sisanya gabungan dari itu.', p: c => [c.n('gt'), GL.length] },
-  { id: 'rakit', g: 'simulasi', k: 'yuri', t: 'Perakit pertama', d: 'Selesaikan satu tantangan Simulasi+.', s: 'Rangkaian pertamamu lolos semua uji. Berikutnya hanya tambah gerbang.', p: c => [Math.min(CH.filter(x => c.ch.has(x.id)).length, 1), 1] },
-  { id: 'lv2', g: 'simulasi', k: 'yuri', t: 'Tamat Level 2', d: 'Selesaikan semua tantangan Level 2 (Dua gerbang).', s: 'Level 2 tuntas. NAND dan NOR sudah kamu rakit dari gerbang dasar.', p: c => { const L = CH.filter(x => x.l === 1); return [L.filter(x => c.ch.has(x.id)).length, L.length] } },
-  { id: 'ch24', g: 'simulasi', k: 'yuri', t: 'Semua tantangan', d: 'Selesaikan semua tantangan Simulasi+.', s: 'Semua tantangan selesai. Aku tidak menemukan rangkaian yang tersisa.', p: c => [CH.filter(x => c.ch.has(x.id)).length, CH.length] },
-  { id: 'mandiri', g: 'simulasi', k: 'yuri', t: 'Mandiri', d: 'Selesaikan 10 tantangan berbeda tanpa membuka petunjuk (HINT).', s: 'Sepuluh rangkaian tanpa petunjuk.', p: c => [c.n('nh'), 10] },
-  { id: 'cara', g: 'latihan', k: 'natsuki', t: 'Tiga cara', d: 'Dapat skor di mode Santai, Waktu, dan Berantai.', s: 'Tiga mode udah kamu coba. Sekarang pilih yang paling bikin keringetan.', p: c => [(c.bs > 0) + (c.bw > 0) + (c.bc > 0), 3] },
-  { id: 'rantai10', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 10', d: 'Capai skor 10 di mode Berantai.', s: 'Sepuluh soal tanpa putus. Jangan berhenti sekarang, tanggung.', p: c => [c.bc, 10] },
-  { id: 'rantai20', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 20', d: 'Capai skor 20 di mode Berantai.', s: 'Dua puluh. ...Oke, aku berhenti meremehkanmu. Sedikit.', p: c => [c.bc, 20] },
-  { id: 'utuh', g: 'latihan', k: 'natsuki', t: 'Skor penuh', d: 'Jawab benar semua 8 soal di Latihan (mode Santai atau Waktu).', s: 'Delapan dari delapan. Teliti juga kamu.', p: c => AB(Math.max(c.bs, c.bw) >= 8 || AH(c, 'bd', 'utuh')) },
-  { id: 'beruntun', g: 'latihan', k: 'natsuki', t: 'Beruntun', d: 'Jawab 5 soal benar berturut-turut dalam satu sesi Latihan.', s: 'Lima benar beruntun. Jangan ge-er, soal berikutnya belum tentu gampang.', p: c => AB(AH(c, 'bd', 'beruntun')) },
-  { id: 'kilat', g: 'latihan', k: 'natsuki', t: 'Kilat', d: 'Skor 6 atau lebih dengan rata-rata di bawah 12 detik per soal.', s: 'Di bawah dua belas detik per soal dan skornya tetap bagus. Cepet juga.', p: c => AB(AH(c, 'bd', 'kilat')) },
-  { id: 'tepat', g: 'latihan', k: 'natsuki', t: 'Tepat waktu', d: 'Selesaikan Mode Waktu tanpa satu soal pun kehabisan waktu.', s: 'Nggak ada soal yang kehabisan waktu. Nggak ada alasan buatku ngomel.', p: c => AB(AH(c, 'bd', 'tepat')) },
-  { id: 'bangkit', g: 'latihan', k: 'natsuki', t: 'Bangkit', d: 'Benar 3 kali berturut-turut setelah sempat salah 2 kali berturut-turut.', s: 'Dua kali salah dan kamu nggak nyerah. Aku suka yang begitu. Cuma bilang.', p: c => AB(AH(c, 'bd', 'bangkit')) },
-  { id: 'ev7', g: 'evaluasi', k: 'monika', b: 1, t: 'Nilai Baik', d: 'Jawab benar 7 soal atau lebih di Evaluasi.', s: 'Tujuh benar atau lebih. Dasarmu kuat, tinggal soal ketelitian.', p: c => [c.ev, 7] },
-  { id: 'ev9', g: 'evaluasi', k: 'monika', b: 1, t: 'Sangat Baik', d: 'Jawab benar 9 soal atau lebih di Evaluasi.', s: 'Sembilan dari sepuluh. Aku sampai ingin menyimpan lembar jawabanmu.', p: c => [c.ev, 9] },
-  { id: 'ev10', g: 'evaluasi', k: 'monika', b: 1, t: 'Sempurna', d: 'Jawab benar semua soal Evaluasi.', s: 'Sepuluh dari sepuluh. Aku tidak menemukan celah di jawabanmu.', p: c => [c.ev, EVAL_N] },
-  { id: 'tipis', g: 'evaluasi', k: 'monika', t: 'Lolos tipis', d: 'Selesaikan Evaluasi dengan satu nyawa tersisa.', s: 'Tinggal satu nyawa dan kamu tetap sampai soal terakhir. Aku ikut menahan napas.', p: c => AB(AH(c, 'bd', 'tipis')) },
-  { id: 'h3', g: 'harian', k: 'monika', b: 1, t: 'Tiga hari', d: 'Kerjakan Harian 3 hari berturut-turut.', s: 'Tiga hari berturut-turut kamu datang. Aku mulai hafal jam kedatanganmu.', p: c => [c.hb, 3] },
-  { id: 'h7', g: 'harian', k: 'monika', b: 1, t: 'Seminggu penuh', d: 'Kerjakan Harian 7 hari berturut-turut.', s: 'Seminggu penuh, satu soal kecil tiap hari.', p: c => [c.hb, 7] },
-  { id: 'h30', g: 'harian', k: 'monika', b: 1, t: 'Sebulan penuh', d: 'Kerjakan Harian 30 hari berturut-turut.', s: 'Tiga puluh hari tanpa putus. Orang lain mungkin kaget, aku tidak.', p: c => [c.hb, 30] },
-  { id: 'h60', g: 'harian', k: 'monika', b: 1, t: 'Dua bulan', d: 'Kerjakan Harian 60 hari berturut-turut.', s: 'Enam puluh hari. Besok kutunggu lagi.', p: c => [c.hb, 60] },
-  { id: 'colek', g: 'rahasia', k: 'natsuki', secret: 1, t: 'Iseng', d: 'Colek karakter berulang kali sampai ia bereaksi.', s: 'Kamu iseng banget, ya. Nyolek-nyolek orang sampai dia ngomel.', p: c => [c.n('pk'), 1] },
-  { id: 'colek4', g: 'rahasia', k: 'monika', secret: 1, t: 'Semua kena', d: 'Colek keempat karakter sampai bereaksi.', s: 'Kami berempat sudah kamu colek. Anggap saja itu salam resmi klub ini.', p: c => [c.n('pk'), 4] },
-  { id: 'ulang', g: 'rahasia', k: 'sayori', secret: 1, t: 'Putar ulang', d: 'Tamatkan Cerita untuk kedua kalinya.', s: 'Kamu main dari awal lagi! Aku senang, kayak ketemu teman lama. Hehe.', p: c => [c.n('tm'), 2] }
+  { id: 'klub', g: 'cerita', k: 'monika', t: 'Masuk klub', d: 'Mulai Cerita.', s: 'Selamat datang di klub! Aku udah nyiapin satu kursi khusus buat kamu di sini.', p: c => AB(c.sp.step > 0 || c.sp.done) },
+  { id: 'kasus', g: 'cerita', k: 'monika', t: 'Tiga kasus', d: 'Selesaikan ketiga Kasus Nyata: alarm, bel rumah, dan brankas.', s: 'Alarm, bel rumah, sampai brankas udah beres kamu pecahin. Keren banget!', p: c => [c.sp.done ? 3 : c.sp.kasus || 0, 3] },
+  { id: 'tamat', g: 'cerita', k: 'monika', t: 'Tamat', d: 'Selesaikan Cerita sampai akhir.', s: 'Ceritanya tamat! Kapan pun kamu kangen, buka aja tab ini lagi ya.', p: c => AB(c.sp.done) },
+  { id: 'mp', g: 'materi', k: 'sayori', t: 'Semua halaman', d: `Buka seluruh ${MATERI.length} halaman Materi.`, s: 'Semua halaman Materi udah kamu buka! Kalau ada yang lupa, tinggal balik lagi aja ya, ehehe~', p: c => [c.n('mp'), MATERI.length] },
+  { id: 'fc', g: 'materi', k: 'sayori', t: 'Semua kartu', d: `Balik seluruh ${FLASH.length} Flash Card.`, s: 'Semua Flash Card udah kamu balik! Aku sendiri belum tentu inget semuanya, hehe.', p: c => [c.n('fc'), FLASH.length] },
+  { id: 'gt', g: 'simulasi', k: 'yuri', t: 'Tujuh gerbang', d: 'Coba semua kombinasi input di ketujuh gerbang Simulasi Dasar.', s: 'Ketujuh tabel kebenaran sudah kamu telusuri. Sisanya tinggal merangkainya saja...', p: c => [c.n('gt'), GL.length] },
+  { id: 'rakit', g: 'simulasi', k: 'yuri', t: 'Perakit pertama', d: 'Selesaikan satu tantangan Simulasi+.', s: 'Rangkaian pertamamu lolos semua pengujian. Berikutnya tinggal menambah gerbang.', p: c => [Math.min(CH.filter(x => c.ch.has(x.id)).length, 1), 1] },
+  { id: 'lv2', g: 'simulasi', k: 'yuri', t: 'Tamat Level 2', d: 'Selesaikan semua tantangan Level 2 (Dua gerbang).', s: 'Level 2 tuntas. NAND dan NOR berhasil kamu rakit dari gerbang dasar... mengagumkan.', p: c => { const L = CH.filter(x => x.l === 1); return [L.filter(x => c.ch.has(x.id)).length, L.length] } },
+  { id: 'ch24', g: 'simulasi', k: 'yuri', t: 'Semua tantangan', d: 'Selesaikan semua tantangan Simulasi+.', s: 'Seluruh 24 tantangan Simulasi+ selesai... m-maaf, aku kehabisan kata-kata saking rapinya.', p: c => [CH.filter(x => c.ch.has(x.id)).length, CH.length] },
+  { id: 'mandiri', g: 'simulasi', k: 'yuri', t: 'Mandiri', d: 'Selesaikan 10 tantangan berbeda tanpa membuka petunjuk (HINT).', s: 'Sepuluh rangkaian tuntas tanpa membuka HINT sekali pun. Sungguh mengesankan.', p: c => [c.n('nh'), 10] },
+  { id: 'cara', g: 'latihan', k: 'natsuki', t: 'Tiga cara', d: 'Dapat skor di mode Santai, Waktu, dan Berantai.', s: 'Ketiga mode udah dicoba semua. Sekarang pilih mana yang paling bikin keringetan!', p: c => [(c.bs > 0) + (c.bw > 0) + (c.bc > 0), 3] },
+  { id: 'rantai10', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 10', d: 'Capai skor 10 di mode Berantai.', s: 'Sepuluh soal tanpa putus! Jangan berhenti sekarang, nanggung banget tahu!', p: c => [c.bc, 10] },
+  { id: 'rantai20', g: 'latihan', k: 'natsuki', b: 1, t: 'Berantai 20', d: 'Capai skor 20 di mode Berantai.', s: 'Dua puluh?! ...Tch, oke deh aku berhenti ngeremehin kamu. Dikit doang ya!', p: c => [c.bc, 20] },
+  { id: 'utuh', g: 'latihan', k: 'natsuki', t: 'Skor penuh', d: 'Jawab benar semua 8 soal di Latihan (mode Santai atau Waktu).', s: 'Delapan dari delapan! Hmph, teliti juga ternyata.', p: c => AB(Math.max(c.bs, c.bw) >= 8 || AH(c, 'bd', 'utuh')) },
+  { id: 'beruntun', g: 'latihan', k: 'natsuki', t: 'Beruntun', d: 'Jawab 5 soal benar berturut-turut dalam satu sesi Latihan.', s: 'Lima bener beruntun! Jangan ge-er, soal berikutnya belum tentu gampang!', p: c => AB(AH(c, 'bd', 'beruntun')) },
+  { id: 'kilat', g: 'latihan', k: 'natsuki', t: 'Kilat', d: 'Skor 6 atau lebih dengan rata-rata di bawah 12 detik per soal.', s: 'Di bawah 12 detik per soal tapi skornya tetap oke. Cepet juga ya!', p: c => AB(AH(c, 'bd', 'kilat')) },
+  { id: 'tepat', g: 'latihan', k: 'natsuki', t: 'Tepat waktu', d: 'Selesaikan Mode Waktu tanpa satu soal pun kehabisan waktu.', s: 'Nggak ada satu pun yang kehabisan waktu. Hmph, nggak jadi ngomel deh.', p: c => AB(AH(c, 'bd', 'tepat')) },
+  { id: 'bangkit', g: 'latihan', k: 'natsuki', t: 'Bangkit', d: 'Benar 3 kali berturut-turut setelah sempat salah 2 kali berturut-turut.', s: 'Dua kali salah tapi tetep nggak kabur. ...Aku suka sih yang kayak gitu. Cuma bilang!', p: c => AB(AH(c, 'bd', 'bangkit')) },
+  { id: 'ev7', g: 'evaluasi', k: 'monika', b: 1, t: 'Nilai Baik', d: 'Jawab benar 7 soal atau lebih di Evaluasi.', s: 'Tujuh benar atau lebih! Dasarmu udah kuat, tinggal makin teliti aja.', p: c => [c.ev, 7] },
+  { id: 'ev9', g: 'evaluasi', k: 'monika', b: 1, t: 'Sangat Baik', d: 'Jawab benar 9 soal atau lebih di Evaluasi.', s: 'Sembilan dari sepuluh! Rapi banget hasilnya, bikin aku ikut bangga nih.', p: c => [c.ev, 9] },
+  { id: 'ev10', g: 'evaluasi', k: 'monika', b: 1, t: 'Sempurna', d: 'Jawab benar semua soal Evaluasi.', s: 'Sepuluh dari sepuluh! Bersih banget, sampai nggak ada yang bisa aku koreksi.', p: c => [c.ev, EVAL_N] },
+  { id: 'tipis', g: 'evaluasi', k: 'monika', t: 'Lolos tipis', d: 'Selesaikan Evaluasi dengan satu nyawa tersisa.', s: 'Satu nyawa tersisa tapi tetap bertahan sampai soal terakhir. Aku ikut deg-degan lho dari balik layar!', p: c => AB(AH(c, 'bd', 'tipis')) },
+  { id: 'h3', g: 'harian', k: 'monika', b: 1, t: 'Tiga hari', d: 'Kerjakan Harian 3 hari berturut-turut.', s: 'Tiga hari berturut-turut mampir! Aku mulai hafal jam datangmu nih.', p: c => [c.hb, 3] },
+  { id: 'h7', g: 'harian', k: 'monika', b: 1, t: 'Seminggu penuh', d: 'Kerjakan Harian 7 hari berturut-turut.', s: 'Seminggu penuh nggak bolong! Satu soal kecil tiap hari lama-lama kerasa banget kan.', p: c => [c.hb, 7] },
+  { id: 'h30', g: 'harian', k: 'monika', b: 1, t: 'Sebulan penuh', d: 'Kerjakan Harian 30 hari berturut-turut.', s: 'Sebulan penuh tanpa absen sehari pun! Konsistenmu bikin aku terkesan.', p: c => [c.hb, 30] },
+  { id: 'h60', g: 'harian', k: 'monika', b: 1, t: 'Dua bulan', d: 'Kerjakan Harian 60 hari berturut-turut.', s: 'Enam puluh hari berturut-turut! Besok aku tetap nungguin di tab ini ya.', p: c => [c.hb, 60] },
+  { id: 'colek', g: 'rahasia', k: 'natsuki', secret: 1, t: 'Iseng', d: 'Colek karakter berulang kali sampai ia bereaksi.', s: 'Haa, iseng banget sih nyolek-nyolek terus sampai orang protes! Dasar!', p: c => [c.n('pk'), 1] },
+  { id: 'colek4', g: 'rahasia', k: 'monika', secret: 1, t: 'Semua kena', d: 'Colek keempat karakter sampai bereaksi.', s: 'Kami berempat udah kamu colek semua! Anggap aja salam perkenalan resmi klub ya.', p: c => [c.n('pk'), 4] },
+  { id: 'ulang', g: 'rahasia', k: 'sayori', secret: 1, t: 'Putar ulang', d: 'Tamatkan Cerita untuk kedua kalinya.', s: 'Yeay, kamu main Cerita dari awal lagi! Rasanya kayak ketemu temen lama, ehehe~', p: c => [c.n('tm'), 2] }
 ];
 const Ach = {
   hold: false, q: [], busy: false,   // hold = soal berwaktu sedang berjalan: kartu ditahan sampai layar hasil atau pindah layar
@@ -428,10 +428,10 @@ function buildAch() {
 
 /* PANDUAN: tutorial empat halaman. Tampil otomatis satu kali (tkm_intro): pemain baru dan pemain lama yang belum pernah melihatnya. Bisa dibuka lagi dari Pengaturan. */
 const TOUR = [
-  { t: 'SELAMAT DATANG', say: [['Hai, aku Sayori. Panduan ini tidak sampai satu menit.', 'cheer']], b: '<p>Di klub ini, empat anggota membantumu belajar gerbang logika: AND, OR, NOT, dan kawan-kawannya.</p><p>Gerbang logika menentukan sinyal keluar dari satu atau beberapa sinyal masuk. Alarm, saklar tangga, dan PLC di pabrik memakainya.</p>' },
-  { t: 'URUTAN BELAJAR', say: [['Paling mudah: Materi, Simulasi, Latihan, lalu Evaluasi. Mau ditemani cerita? Mulai dari Cerita.', 'happy']], b: [['Cerita', 'Ikuti kisahnya bersama keempat anggota klub.'], ['Materi', 'Sayori: 11 halaman dan kartu ulang.'], ['Simulasi', 'Yuri: nyalakan saklar, lihat LED menyala.'], ['Latihan', 'Natsuki: soal acak tanpa nyawa. Ada mode Waktu dan Berantai.'], ['Evaluasi', 'Monika: 10 soal, 3 nyawa, lalu nilai akhir.']] },
-  { t: 'CARA MAIN', say: [['Aku sering salah, jadi tenang saja. Di Latihan, salah tidak mengurangi apa pun. Nyawa baru berlaku di Evaluasi.', 'calm']], b: [['Dialog', 'Klik kotak dialog untuk lanjut. Klik karakter untuk mengajaknya mengobrol.'], ['Soal', 'Pilih jawaban, lalu tekan CEK JAWABAN di Latihan atau LANJUT di Evaluasi. Hanya di Evaluasi jawaban salah mengurangi nyawa.'], ['Kembali', 'Tombol ◀ MENU di kiri atas, atau tombol Esc di keyboard.']] },
-  { t: 'PETA DAN PENGATURAN', say: [['Itu saja. Aku tunggu di Materi.', 'cheer']], b: [['Harian', 'Satu soal per hari lewat tombol HARIAN. Jawab tiap hari untuk menjaga hari beruntun.'], ['Peta', 'Ikon peta di pojok kanan atas menu. Isinya bagian yang sudah dicoba dan skor terbaik. Kemajuan tersimpan di browser ini dan hilang bila datanya dihapus.'], ['Pengaturan', 'Ikon roda gigi di sebelah peta. Atur suara dan tampilan, pasang game ke layar utama, atau buka panduan ini lagi.'], ['Achievement', 'Ikon piala di kanan peta. Isinya progres achievement.']] }
+  { t: 'SELAMAT DATANG', say: [['Hai, hai! Aku Sayori! Panduan singkat ini nggak sampai semenit kok, ehehe~', 'cheer']], b: '<p>Di klub ini, empat anggota membantumu belajar gerbang logika: AND, OR, NOT, dan kawan-kawannya.</p><p>Gerbang logika menentukan sinyal keluar dari satu atau beberapa sinyal masuk. Alarm, saklar tangga, dan PLC di pabrik memakainya.</p>' },
+  { t: 'URUTAN BELAJAR', say: [['Enaknya urut dari Materi, Simulasi, Latihan, baru Evaluasi! Mau langsung main ceritanya bareng kita? Klik Cerita aja!', 'happy']], b: [['Cerita', 'Ikuti kisahnya bersama keempat anggota klub.'], ['Materi', 'Sayori: 11 halaman dan kartu ulang.'], ['Simulasi', 'Yuri: nyalakan saklar, lihat LED menyala.'], ['Latihan', 'Natsuki: soal acak tanpa nyawa. Ada mode Waktu dan Berantai.'], ['Evaluasi', 'Monika: 10 soal, 3 nyawa, lalu nilai akhir.']] },
+  { t: 'CARA MAIN', say: [['Tenang aja, aku juga sering salah kok! Di Latihan salah nggak ngurangin apa-apa, nyawa baru kepakai pas Evaluasi.', 'calm']], b: [['Dialog', 'Klik kotak dialog untuk lanjut. Klik karakter untuk mengajaknya mengobrol.'], ['Soal', 'Pilih jawaban, lalu tekan CEK JAWABAN di Latihan atau LANJUT di Evaluasi. Hanya di Evaluasi jawaban salah mengurangi nyawa.'], ['Kembali', 'Tombol ◀ MENU di kiri atas, atau tombol Esc di keyboard.']] },
+  { t: 'PETA DAN PENGATURAN', say: [['Udah gitu aja! Aku tungguin di Materi ya, ehehe~', 'cheer']], b: [['Harian', 'Satu soal per hari lewat tombol HARIAN. Jawab tiap hari untuk menjaga hari beruntun.'], ['Peta', 'Ikon peta di pojok kanan atas menu. Isinya bagian yang sudah dicoba dan skor terbaik. Kemajuan tersimpan di browser ini dan hilang bila datanya dihapus.'], ['Pengaturan', 'Ikon roda gigi di sebelah peta. Atur suara dan tampilan, pasang game ke layar utama, atau buka panduan ini lagi.'], ['Achievement', 'Ikon piala di kanan peta. Isinya progres achievement.']] }
 ];
 SC.tutor = () => {
   store.set('tkm_intro', 1);
@@ -447,7 +447,7 @@ SC.tutor = () => {
     }
     $('#tprev').onclick = () => { Snd.sfx('select'); p ? (p--, show()) : go('menu') };
     $('#tnext').onclick = () => { Snd.sfx('select'); p < last ? (p++, show()) : go('menu') };
-    const sayLines = p === last && nm ? [[`Itu saja, ${nm}. Aku tunggu di Materi!`, 'cheer']] : t.say;
+    const sayLines = p === last && nm ? [[`Udah gitu aja, ${nm}! Aku tungguin di Materi ya, ehehe~`, 'cheer']] : t.say;
     S.d.say(sayLines);
   };
   S.onKey(e => {
@@ -1009,7 +1009,7 @@ SC.evaluasi = () => {
       S.panel.innerHTML = `<div class="startcard sc res rv" data-t="monika"><h2>PEMBAHASAN</h2><div class="rvl">${log.map((l, n) => ({ ...l, n })).sort((x, y) => x.ok - y.ok).map(l => `<details class="${l.ok ? 'ok' : 'bad'}"${l.ok ? '' : ' open'}><summary>${l.n + 1}. ${l.Q.q}</summary>${l.Q.vis || ''}<p>Jawabanmu: <b>${l.k >= 0 ? l.Q.opts[l.k] : 'Tidak dijawab (waktu habis)'}</b></p>${l.ok ? '' : `<p>Jawaban benar: <b>${l.Q.opts[l.Q.a]}</b></p>`}<p class="rve">${l.Q.e}</p></details>`).join('')}</div><button class="btn" id="rb">◀ KEMBALI</button></div>`;
       $('#rb').onclick = () => { Snd.sfx('select'); show() };
       fadeHint($('.rvl'));
-      S.d.line(wrong ? 'Soal yang salah sudah kubuka. Baca kenapa jawabannya salah.' : 'Semuanya benar! Penjelasannya tetap bisa dibaca.', wrong ? 'talk' : 'happy');
+      S.d.line(wrong ? 'Soal yang salah udah kubukain ya. Yuk dibaca biar tahu celahnya di mana.' : 'Wah bener semua! Penjelasannya tetap kubuka kalau kamu mau baca ulang.', wrong ? 'talk' : 'happy');
     };
     if (Story.on) Story.record('ev', right);
     show(true);
@@ -1049,19 +1049,19 @@ SC.harian = () => {
         Stats.record(Q, ok);
         const d = Daily.save(Daily.data().h, day, ok), st = Daily.streak(d.h, day), mile = DQ_MILE.includes(st); Ach.check();
         Snd.cue(ok ? 'ok' : 'bad'); if (mile) setTimeout(() => Snd.cue('badge'), 300);
-        S.d.say([[ok ? pick(['Tepat. Satu hari lagi masuk ke hari beruntunmu.', 'Benar. Soal ini sama untuk semua orang hari ini, jadi boleh kamu bahas dengan teman.', 'Betul. Cocokkan alasanmu dengan penjelasannya.']) : pick(['Belum tepat. Hari beruntunmu tetap bertambah, karena menjawab saja sudah dihitung.', 'Salah di soal harian tidak mengurangi apa-apa. Baca penjelasannya, besok jenis soalnya berbeda.']), ok ? 'happy' : 'talk'],
-          ...(mile ? [[`${st} hari beruntun. Aku ada di sini setiap kali kamu datang. Kebetulan, memang itu tugasku.`, 'wink']] : st === 1 ? [] : [[`Hari ke-${st}. Kalau besok terlewat, hitungannya mulai dari 1 lagi.`, 'talk']])]);
+        S.d.say([[ok ? pick(['Tepat! Satu hari lagi masuk ke catatan beruntunmu.', 'Bener! Soal hari ini sama buat semua orang, seru nih kalau dibahas bareng temen sekelas.', 'Betul! Coba cocokin alasanmu sama penjelasannya ya.']) : pick(['Belum tepat dikit. Nggak apa-apa, hari beruntunmu tetap nambah kok yang penting udah mampir.', 'Salah di soal harian nggak ngurangin apa-apa. Baca aja penjelasannya, besok jenis soalnya beda lagi.']), ok ? 'happy' : 'talk'],
+          ...(mile ? [[`${st} hari beruntun! Aku selalu ada di sini tiap kali kamu buka tab ini. Kebetulan, memang itu tugasku.`, 'wink']] : st === 1 ? [] : [[`Hari ke-${st} nih. Jangan kelewat besok ya biar hitungannya nggak balik ke 1 lagi.`, 'talk']])]);
       },
       next: () => result(true)
     });
     $('.qh', S.panel).textContent = 'Soal hari ini'; $('.qs', S.panel)?.remove();
   };
   const d0 = Daily.data();
-  if (d0.h[day] != null) { result(false); S.d.say([['Hari ini kamu sudah menjawab, jadi soalnya terkunci. Penjelasannya masih bisa dibaca di sini.', 'talk'], ['Soal baru muncul tepat saat tanggal di perangkatmu berganti.', 'happy']]) }
+  if (d0.h[day] != null) { result(false); S.d.say([['Hari ini kamu udah jawab, jadi soalnya udah terkunci ya. Penjelasannya masih bisa dibaca lagi di sini.', 'talk'], ['Soal barunya muncul tepat saat tanggal di perangkatmu berganti.', 'happy']]) }
   else {
     const st = Daily.streak(d0.h, day);
     startCard(S, 'TANTANGAN HARIAN', `${chipRow([['gate', 'Satu kali jawab'], ['clock', 'Ganti tiap tengah malam']])}<div class="dqs"><b class="dqn">${st}</b><span>hari beruntun${d0.best > st ? ` · terbaik ${d0.best}` : ''}</span></div>${dayDots(Daily.week(d0.h, day))}`, ask);
-    S.d.say([[st ? `Sudah ${st} hari beruntun. Hari ini satu soal lagi.` : 'Satu soal per hari, dan hari ini belum kamu jawab.', st ? 'happy' : 'talk'], ['Aku tahu jawabannya, tentu. Tapi aku sudah janji untuk tutup mulut.', 'wink']]);
+    S.d.say([[st ? `Udah ${st} hari beruntun nih! Hari ini tinggal satu soal lagi.` : 'Satu soal per hari, dan yang hari ini belum kamu jawab.', st ? 'happy' : 'talk'], ['Aku tahu jawabannya sih... tapi aku udah janji tutup mulut, hehe.', 'wink']]);
   }
 };
 

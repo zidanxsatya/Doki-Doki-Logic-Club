@@ -3,27 +3,27 @@ const gateBoard = (g, desc) => `<div class="gb"><div class="gl"><div class="card
 
 const MATERI = [
   { t: 'Pengertian Rangkaian Logika', e: 'talk', html: '<ul><li>Rangkaian logika = rangkaian <b>digital</b> yang memproses sinyal bernilai <b>0</b> atau <b>1</b>.</li><li>Dibangun dari <b>gerbang logika</b> yang mengambil keputusan.</li><li>Di mekatronika: PLC, interlock mesin, kontrol motor, alarm sensor.</li></ul>',
-    say: ['Rangkaian logika itu rangkaian yang mengambil keputusan dari sinyal 0 dan 1.', 'Mesin cuci di rumahku nggak mau muter kalau pintunya belum ditutup. Dulu kukira rusak, ternyata memang begitu rancangannya.'] },
+    say: ['Jadi rangkaian logika itu rangkaian yang ngambil keputusan dari sinyal 0 sama 1!', 'Mesin cuci di rumahku nggak bakal mau muter kalau pintunya belum ketutup rapat. Dulu aku kira rusak, eh ternyata pakai logika juga!'] },
   { t: 'Konsep Input dan Output', e: 'happy', html: '<div class="flow"><div>INPUT<small>sensor, tombol, saklar</small></div><span>➜</span><div>PROSES<small>gerbang logika</small></div><span>➜</span><div>OUTPUT<small>lampu, motor, buzzer</small></div></div><p>Contoh: tombol START ditekan (input) → logika memutuskan → motor menyala (output).</p>',
-    say: ['Tombol lift itu input, lift yang bergerak itu output. Di antaranya ada rangkaian yang memutuskan.', 'Di Simulasi nanti, A dan B itu input, lampu LED di ujungnya itu output.'] },
+    say: ['Tombol lift yang kita pencet itu input, terus liftnya jalan itu output! Di tengah-tengahnya ada gerbang yang mikir.', 'Nanti di Simulasi, A sama B itu inputnya, terus lampu LED di ujung itu outputnya. Lucu kan!'] },
   { t: 'Logika 0 dan 1', e: 'calm', html: '<div class="flow"><div>LOGIKA 0<small>LOW · OFF · 0 V · salah</small></div><div>LOGIKA 1<small>HIGH · ON · +5 V · benar</small></div></div><p>Tombol ditekan = 1, dilepas = 0. Sensor mendeteksi benda = 1, tidak = 0.</p>',
-    say: ['Cuma ada dua keadaan: 1 untuk hidup, 0 untuk mati. Sebutan lainnya HIGH dan LOW, atau ON dan OFF.', 'Saklar lampu juga cuma punya dua posisi. Nyala atau mati, nggak ada setengah nyala.'] },
+    say: ['Cuma ada dua keadaan ya: 1 buat nyala, 0 buat mati. Sering dipanggil HIGH sama LOW, atau ON sama OFF.', 'Persis kayak saklar lampu di kelas, pilihannya cuma hidup atau mati, nggak ada setengah-setengah, hehe.'] },
   { t: 'Gerbang AND', e: 'talk', html: gateBoard('AND', 'Output <b>1</b> hanya jika <b>semua</b> input = 1. Seperti dua saklar yang dipasang <b>seri</b>.'),
-    say: ['AND keluar 1 cuma kalau A dan B dua-duanya 1. Satu aja mati, hasilnya 0.', 'Mesin press pakai ini, dua tombolnya harus ditekan bareng. Aku sempat heran kenapa ribet, ternyata biar tangan nggak ada yang nyelip ke dalam.'] },
+    say: ['Gerbang AND baru keluar 1 kalau A dan B dua-duanya 1! Satu aja yang 0, ya langsung 0.', 'Mesin press di bengkel pakai aturan ini biar dua tombol harus ditekan bareng. Biar tangan kita tetap aman, nggak kejepit!'] },
   { t: 'Gerbang OR', e: 'happy', html: gateBoard('OR', 'Output <b>1</b> jika <b>minimal satu</b> input = 1. Seperti saklar yang dipasang <b>paralel</b>.'),
-    say: ['OR keluar 1 kalau salah satu input 1, atau dua-duanya. Baru 0 kalau semuanya 0.', 'Alarm rumah bunyi kalau pintu depan kebuka atau jendela pecah. Satu aja udah cukup.'] },
+    say: ['Kalau OR, cukup salah satu input 1 atau dua-duanya 1, hasilnya udah 1. Baru jadi 0 kalau semuanya 0.', 'Mirip alarm rumah yang langsung bunyi kalau pintu kebuka atau jendela pecah. Salah satu aja udah bikin heboh!'] },
   { t: 'Gerbang NOT', e: 'calm', html: gateBoard('NOT', 'Hanya <b>1 input</b>. Output adalah <b>kebalikan</b> input (inverter).'),
-    say: ['NOT cuma punya satu input. Masuk 0 keluar 1, masuk 1 keluar 0.', 'Dipakai buat lampu siaga yang nyala selama tombolnya nggak ditekan. Begitu tombol dilepas, lampunya hidup.'] },
+    say: ['NOT ini paling simpel, cuma punya satu input! Masuk 0 keluar 1, masuk 1 keluar 0.', 'Biasanya dipakai buat lampu indikator yang tetap nyala selama tombolnya belum dipencet, ehehe~'] },
   { t: 'Gerbang NAND', e: 'talk', html: gateBoard('NAND', 'NAND = <b>NOT AND</b>. Output 0 hanya jika semua input 1.'),
-    say: ['NAND itu AND yang hasilnya dibalik. Cuma keluar 0 kalau dua-duanya 1.', 'Memori flashdisk dan SSD disebut NAND flash, namanya diambil dari gerbang ini.'] },
+    say: ['NAND itu hasil AND yang dibalik. Jadi keluarannya cuma 0 pas kedua inputnya 1.', 'Tahu nggak, memori di flashdisk sama SSD namanya NAND flash, diambil dari gerbang ini lho! Keren ya!'] },
   { t: 'Gerbang NOR', e: 'happy', html: gateBoard('NOR', 'NOR = <b>NOT OR</b>. Output 1 hanya jika semua input 0.'),
-    say: ['NOR itu OR yang hasilnya dibalik. Keluar 1 cuma kalau semua input 0.', 'Lampu hijau "aman" di pabrik pakai ini. Nyalanya cuma kalau semua sensor bahaya mati.'] },
+    say: ['NOR itu hasil OR yang dibalik! Dia cuma mau keluar 1 kalau semua inputnya 0.', 'Dipakai juga buat lampu indikator \'aman\' di mesin, jadi cuma nyala kalau semua sensor bahaya lagi mati.'] },
   { t: 'Gerbang XOR', e: 'talk', html: gateBoard('XOR', 'Exclusive OR: output <b>1</b> jika kedua input <b>berbeda</b>.'),
-    say: ['XOR keluar 1 kalau kedua input berbeda. Sama-sama 0 atau sama-sama 1, hasilnya 0.', 'Lampu tangga di rumah nenekku punya saklar di atas dan di bawah. Dibalik yang mana pun, lampunya ikut berubah.'] },
+    say: ['XOR keluar 1 kalau kedua inputnya beda. Kalau kembar 0-0 atau 1-1, dia malah jadi 0!', 'Kayak lampu tangga di rumah nenekku, saklarnya di atas sama bawah. Mana pun dicetek, lampunya langsung berubah!'] },
   { t: 'Gerbang XNOR', e: 'calm', html: gateBoard('XNOR', 'XNOR = <b>NOT XOR</b>: output <b>1</b> jika kedua input <b>sama</b>.'),
-    say: ['XNOR keluar 1 kalau kedua input sama, dua-duanya 0 atau dua-duanya 1.', 'Dipakai di rangkaian pembanding. Dua angka dimasukkan, kalau hasilnya 1 berarti angkanya sama.'] },
+    say: ['XNOR keluar 1 kalau kedua inputnya kembar, entah sama-sama 0 atau sama-sama 1!', 'Sering dipakai buat ngebandingin dua sinyal. Kalau hasilnya 1, berarti mereka sama persis kayak anak kembar!'] },
   { t: 'Tabel Kebenaran', e: 'cheer', html: `<table class="tt wide"><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr>${[0, 1, 2, 3].map(i => `<tr><td>${i >> 1}</td><td>${i & 1}</td>${['AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'].map(g => `<td>${F[g](i >> 1, i & 1)}</td>`).join('')}</tr>`).join('')}</table><p>NOT: 0 → 1 dan 1 → 0. Dengan 2 input ada 2² = <b>4</b> kombinasi.</p>`,
-    say: ['Tabel kebenaran mencatat output untuk semua kombinasi input. Dua input berarti empat baris.', 'Orang yang merancang rangkaian biasanya bikin tabel ini dulu, baru menggambar gerbangnya.'] }
+    say: ['Tabel kebenaran isinya semua kemungkinan input sama outputnya. Kalau 2 input, berarti ada 4 baris.', 'Biasanya perancang rangkaian nulis tabel ini dulu sebelum gambar gerbangnya. Biar nggak bingung kayak aku, ehehe~'] }
 ];
 
 /* Flash Card Materi. f = sisi depan, b = sisi belakang, t = nama singkat di ringkasan. Semua isi bersumber dari halaman Materi. Tambah kartu = tambah objek. */
@@ -48,18 +48,18 @@ const FLASH = [
   { t: 'Baris tabel', f: 'Tabel kebenaran dengan 2 input punya berapa baris?', b: '<b>4 baris</b>: 00, 01, 10, 11 (2² kombinasi). Dengan n input, ada 2ⁿ baris.' }
 ];
 const FLASH_SAY = {
-  go: 'Mau mengulang? FLASH CARD ada di tombol bawah. Kalau sudah paham, lanjut ke Simulasi bareng Yuri.',
-  start: ['Baca sisi depan, jawab dalam hati, terus ketuk kartunya buat lihat jawaban.', 'Panah di bawah buat pindah kartu. Nggak ada nilainya.']
+  go: 'Mau ngulang cepat? Klik tombol FLASH CARD di bawah ya! Kalau udah siap, yuk lanjut ke Simulasi bareng Yuri!',
+  start: ['Baca pertanyaannya dulu, tebak dalam hati, baru ketuk kartunya buat intip jawaban! Seru kayak main tebak-tebakan, ehehe~', 'Pakai panah di bawah buat geser kartu ya. Santai aja, nggak pakai nilai kok!']
 };
 
 const SIM_SAY = {
-  AND: 'AND: keluarannya 1 hanya kalau A dan B sama-sama 1. Coba ubah salah satu input jadi 0, lalu lihat LED-nya.',
-  OR: 'OR: satu input bernilai 1 saja sudah membuat outputnya 1. LED baru padam kalau keduanya 0.',
-  NOT: 'NOT hanya punya satu input, dan outputnya selalu kebalikan dari input itu.',
-  NAND: 'NAND itu AND yang dibalik. Bandingkan dengan tabel AND, hasilnya selalu berlawanan.',
-  NOR: 'NOR itu OR yang dibalik. LED hanya menyala kalau A dan B sama-sama 0.',
-  XOR: 'XOR menyala kalau kedua input berbeda. Kalau sama, hasilnya 0.',
-  XNOR: 'XNOR kebalikan XOR. LED menyala kalau kedua input sama.'
+  AND: 'Pada gerbang AND, output bernilai 1 hanya saat A dan B sama-sama 1. Coba ubah salah satunya menjadi 0, perhatikan LED-nya.',
+  OR: 'Di gerbang OR, satu input 1 saja sudah cukup untuk menyalakan LED. Dia baru padam jika keduanya 0.',
+  NOT: 'NOT hanya memiliki satu input, dan keluarannya selalu menjadi kebalikan dari input itu.',
+  NAND: 'NAND adalah kebalikan AND. Coba amati tabelnya... seluruh hasil AND dibalik di sini.',
+  NOR: 'NOR adalah kebalikan OR. LED-nya hanya menyala saat A dan B sama-sama 0.',
+  XOR: 'XOR menyala saat kedua inputnya berbeda. Begitu sama, dia langsung padam... polanya rapi sekali.',
+  XNOR: 'XNOR kebalikan dari XOR, jadi LED-nya menyala tepat saat kedua inputnya sama.'
 };
 
 /* LATIHAN (Natsuki): soal dibuat acak */
@@ -146,10 +146,10 @@ const QGEN = [
 const LAT_TIME = 45;   // detik per soal di Latihan Mode Waktu dan Berantai
 const EVAL_TIME = 30;   // detik per soal Evaluasi
 const LIFE_SAY = {
-  start: 'Di Latihan, jawaban salah tidak mengurangi apa pun. Kalau salah, baca petunjuknya, lalu lanjut.',
-  startT: `Mode waktu. Tiap soal punya batas ${LAT_TIME} detik, dan kehabisan waktu dihitung salah.`,
-  timeUp: ['Waktunya habis. Itu dihitung salah.', 'Keburu habis. Kalau sudah tahu, jawab dulu, ragunya belakangan.', 'Tuh kan, habis. Jangan diam saja.'],
-  startB: `Soal datang terus tanpa jeda dan makin licik, tiap soal ${LAT_TIME} detik. Satu jawaban salah, dan rantainya putus.`
+  start: 'Di Latihan salah nggak ngurangin apa-apa kok. Tapi bukan berarti boleh asal klik ya! Kalau meleset, baca petunjuknya!',
+  startT: `Ini Mode Waktu! Tiap soal cuma ${LAT_TIME} detik. Kalau keburu habis ya dihitung salah, makanya jangan bengong!`,
+  timeUp: ['Hah, waktunya habis! Dihitung salah deh.', 'Keburu habis tuh! Kalau udah yakin langsung klik, jangan kelamaan bengong!', 'Waktu habis! Lain kali jangan ragu-ragu amat!'],
+  startB: `Soalnya jalan terus tanpa batas dan makin licik, tiap soal ${LAT_TIME} detik. Sekali salah, rantaimu langsung putus ya!`
 };
 function shuffleOpts(c) { const idx = shuffle(c.o.map((_, i) => i)); return { q: c.q, opts: idx.map(i => c.o[i]), a: idx.indexOf(c.a), hint: c.hint, vis: c.vis, e: c.e } }
 // indeks QGEN: 0-6 soal lama, 7 detektif gerbang, 8 cocokkan simbol, 9 nyalakan LED, 10 tabel rangkaian gerbang+NOT, 11 situasi nyata, 12 cari baris salah, 13 hitung baris 1, 14 gerbang mustahil, 15 hitung kombinasi rangkaian
@@ -182,10 +182,10 @@ const EVAL = [
   { q: 'Berikut ini gerbang logika dasar yang benar adalah…', o: ['AND, OR, NOT', 'AND, NOT, NAND', 'OR, NOT, NOR', 'XOR, XNOR', 'BUFFER, NAND, OR'], a: 0, e: 'Gerbang dasar ada tiga: AND, OR, dan NOT. NAND, NOR, XOR, dan XNOR adalah turunannya.' }
 ];
 const GRADES = [
-  { min: 9, t: 'Sangat Baik', e: 'cheer', s: ['Aku kagum. Kamu benar-benar menguasainya.', 'Kalau klub ini punya wakil ketua, aku sudah menunjuk kamu.', 'Aku sedikit iri sama otakmu. Sedikit.', 'Nilai ini kucatat pakai tinta paling tebal. Maksudku di localStorage, tapi ya, tebal.'] },
-  { min: 7, t: 'Baik', e: 'happy', s: ['Tinggal sedikit lagi ke sempurna. Sisanya soal ketelitian.', 'Hasilnya solid. Satu-dua soal tadi kelihatannya cuma kurang teliti.', 'Dasarmu sudah kuat. Yang longgar bisa dirapikan lewat PEMBAHASAN.', 'Senang rasanya kamu yang memainkan game ini.'] },
-  { min: 5, t: 'Cukup', e: 'talk', s: ['Dasarnya sudah ada. Satu sesi lagi di Simulasi bisa menambal sisanya.', 'Setengah lebih benar. Lihat PEMBAHASAN, lalu coba lagi.', 'Ulang pelan-pelan, aku temani.', 'Aku nggak ke mana-mana, kecuali kamu menutup tab ini. Itu pengecualiannya.'] },
-  { min: 0, t: 'Perlu Belajar Lagi', e: 'talk', s: ['Nilai ini gambaran hari ini saja. Ulang dari Materi bareng Sayori, bagian dasarnya dulu.', 'Minum teh dulu, nanti kita coba lagi.', 'Kamu mengerjakan sampai soal terakhir. Itu kuhitung.', 'Kita ulang dari awal juga boleh. Aku nggak akan bosan. Itu enaknya jadi karakter game.'] }
+  { min: 9, t: 'Sangat Baik', e: 'cheer', s: ['Keren banget! Kamu beneran udah nguasain materinya nih.', 'Kalau di klub ada posisi wakil ketua, aku langsung tunjuk kamu deh.', 'Jujur, aku ikut bangga lihat nilai setinggi ini di layarku!', 'Nilai setinggi ini wajib banget kusimpan rapi di localStorage browsermu nih.'] },
+  { min: 7, t: 'Baik', e: 'happy', s: ['Mantap, tinggal dikit lagi tembus sempurna! Cuma kurang teliti sebentar tadi.', 'Hasilnya udah bagus banget! Satu dua yang meleset tinggal dicek di PEMBAHASAN.', 'Dasarmu udah kuat kok. Aku suka lihat ritme belajarmu hari ini.', 'Seru banget ngeliat progresmu naik terus di tab ini!'] },
+  { min: 5, t: 'Cukup', e: 'talk', s: ['Dasarnya udah dapat kok! Main sebentar lagi di Simulasi bareng Yuri biar makin nempel.', 'Udah lebih dari setengah yang bener. Buka PEMBAHASAN dulu ya, baru coba lagi.', 'Nggak apa-apa, ulang pelan-pelan aja. Aku tetap di sini nemenin.', 'Santai, tab ini nggak bakal ke mana-mana kok. Coba lagi kapan aja ya.'] },
+  { min: 0, t: 'Perlu Belajar Lagi', e: 'talk', s: ['Jangan kecil hati ya, ini cuma angka buat hari ini aja. Baca ulang pelan-pelan dari Materi bareng Sayori.', 'Istirahat sebentar, minum air dulu, habis itu kita coba lagi ya.', 'Yang penting kamu udah nyelesaiin sampai akhir, itu aja udah bagus banget.', 'Kalau mau ngulang dari nol bareng aku, aku selalu siap di balik layar ini.'] }
 ];
 
 /* Credit (tampil di Pengaturan > Credit) : ganti nama/peran kontributor di sini */
