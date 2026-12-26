@@ -351,7 +351,7 @@ const AG = { cerita: 'CERITA', materi: 'MATERI', simulasi: 'SIMULASI', latihan: 
 const AB = x => [x ? 1 : 0, 1], AH = (c, k, v) => !!c.d.n[k]?.includes(v);
 const ACH = [
   { id: 'klub', g: 'cerita', k: 'monika', t: 'Masuk klub', d: 'Mulai Cerita.', s: 'Selamat datang di klub. Aku sudah menyiapkan satu kursi untukmu.', p: c => AB(c.sp.step > 0 || c.sp.done) },
-  { id: 'kasus', g: 'cerita', k: 'monika', t: 'Tiga kasus', d: 'Selesaikan ketiga Kasus Nyata: alarm, lampu tangga, dan brankas.', s: 'Alarm, lampu tangga, brankas. Ketiga masalah nyata sudah kamu pecahkan.', p: c => [c.sp.done ? 3 : c.sp.kasus || 0, 3] },
+  { id: 'kasus', g: 'cerita', k: 'monika', t: 'Tiga kasus', d: 'Selesaikan ketiga Kasus Nyata: alarm, bel rumah, dan brankas.', s: 'Alarm, bel rumah, brankas. Ketiga masalah nyata sudah kamu pecahkan.', p: c => [c.sp.done ? 3 : c.sp.kasus || 0, 3] },
   { id: 'tamat', g: 'cerita', k: 'monika', t: 'Tamat', d: 'Selesaikan Cerita sampai akhir.', s: 'Ceritanya selesai. Datang kapan saja.', p: c => AB(c.sp.done) },
   { id: 'mp', g: 'materi', k: 'sayori', t: 'Semua halaman', d: `Buka seluruh ${MATERI.length} halaman Materi.`, s: 'Semua halaman sudah kamu buka! Kalau ada yang lupa, balik lagi aja ya.', p: c => [c.n('mp'), MATERI.length] },
   { id: 'fc', g: 'materi', k: 'sayori', t: 'Semua kartu', d: `Balik seluruh ${FLASH.length} Flash Card.`, s: 'Semua kartunya sudah kamu balik! Aku sendiri belum tentu ingat, hehe.', p: c => [c.n('fc'), FLASH.length] },

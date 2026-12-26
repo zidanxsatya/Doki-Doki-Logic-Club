@@ -9,7 +9,7 @@ const Story = { on: false, key: 'tkm_story' };
 const SK = { s: 'sayori', y: 'yuri', n: 'natsuki', m: 'monika' };
 const STEPS = ['n_intro', 'materi', 'n_1', 'simulasi', 'n_2', 'latihan', 'n_3', 'k_alarm', 'k_tangga', 'k_brankas', 'n_4', 'evaluasi', 'n_end'];
 const CHAPI = ['materi', 'simulasi', 'latihan', 'evaluasi'].map(id => STEPS.indexOf(id));   // indeks 4 bab belajar (kartu judul bab, langkah di menu)
-const STEP_NAME = { n_intro: 'Pembukaan', materi: 'Materi', n_1: 'Menuju Simulasi', simulasi: 'Simulasi', n_2: 'Menuju Latihan', latihan: 'Latihan', n_3: 'Menuju Kasus Nyata', k_alarm: 'Kasus 1: Alarm', k_tangga: 'Kasus 2: Lampu Tangga', k_brankas: 'Kasus 3: Brankas', n_4: 'Menuju Evaluasi', evaluasi: 'Evaluasi', n_end: 'Penutup' };
+const STEP_NAME = { n_intro: 'Pembukaan', materi: 'Materi', n_1: 'Menuju Simulasi', simulasi: 'Simulasi', n_2: 'Menuju Latihan', latihan: 'Latihan', n_3: 'Menuju Kasus Nyata', k_alarm: 'Kasus 1: Alarm', k_tangga: 'Kasus 2: Bel Rumah', k_brankas: 'Kasus 3: Brankas', n_4: 'Menuju Evaluasi', evaluasi: 'Evaluasi', n_end: 'Penutup' };
 const NEXT_LABEL = { materi: 'LANJUT KE SIMULASI ▶', simulasi: 'LANJUT KE LATIHAN ▶', latihan: 'LANJUT KE EVALUASI ▶', evaluasi: 'LANJUT KE AKHIR CERITA ▶' };
 const L = (w, t, e) => [t, e, SK[w] ?? w];   // L('y', 'teks', 'explain')
 
@@ -280,14 +280,14 @@ const ST = {
     bg: 'Music_Room', title: 'Latihan selesai', go: 'KE KASUS NYATA ▶',
     ask: { at: 4, q: 'Menurutmu, gerbang logika paling sering muncul di mana?', opts: [
       { t: 'Alarm dan sensor', lines: [L('m', 'Tepat. Itu kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu. Sekarang buktikan sendiri.', 'smug')] },
-      { t: 'Lampu dan saklar', lines: [L('s', 'Lampu tangga di rumahku begitu! Nanti kita bahas.', 'cheer'), L('y', 'Itu kasus kedua. Satu lampu, dua tombol.', 'happy')] },
+      { t: 'Tombol dan bel', lines: [L('s', 'Bel rumahku begitu! Nanti kita bahas.', 'cheer'), L('y', 'Itu kasus kedua. Satu bel, dua tombol.', 'happy')] },
       { t: 'Belum kepikiran', lines: [L('y', 'Wajar. Justru itu yang mau kita lihat sekarang.', 'calm'), L('s', 'Aku juga belum kepikiran. Kita lihat bareng aja.', 'happy')] }
     ] },
     lines: [
       L('m', 'Latihan selesai. Sebelum Evaluasi, ada satu hal yang mau kami tunjukkan.', 'calm'),
       L('s', 'Kasus nyata! Ternyata gerbang yang kamu pelajari dipakai di sekitar kita.', 'cheer'),
-      L('n', 'Bukan teori doang. Kamu tinggal coba alatnya, lalu lihat sendiri hasilnya.', 'smug'),
-      L('y', 'Ada tiga kasus: alarm, lampu tangga, dan brankas. Tiap kasus satu alat dan satu gerbang.', 'explain'),
+      L('n', 'Bukan teori doang. Lihat gambar alatnya, jawab, lalu perhatikan sendiri akibatnya.', 'smug'),
+      L('y', 'Ada tiga kasus: alarm, bel rumah, dan brankas. Tiap kasus satu alat dan satu gerbang.', 'explain'),
       L('m', 'Sebelum mulai, tebak dulu: menurutmu gerbang logika paling sering muncul di mana?', 'talk'),
       L('y', 'Sebenarnya hampir di mana-mana: alarm, lampu, pintu otomatis, mesin cuci. Semuanya memutuskan sesuatu dari beberapa sinyal.', 'explain'),
       L('s', 'Ayo mulai dari alarm!', 'cheer')
@@ -405,57 +405,96 @@ const ST = {
   }
 };
 
-/* KASUS NYATA (v94): pemain mencoba sebuah alat, tanpa soal dan tanpa jawaban salah. Tiap saklar yang ditekan mengisi satu baris tabel; setelah semua baris terisi, papan menampilkan kesimpulan gerbangnya.
-   k = satu-satunya karakter di kotak kiri; g = gerbang; sw = saklar [nama, teks saat 0, teks saat 1]; out = [nama alat, teks saat 0, teks saat 1]; init = posisi awal saklar. */
+/* KASUS NYATA (v98): tiap kasus punya gambar benda dan gambar gerbang. Dua jenis soal: "tebak hasil" (gerbang sudah terpasang, pemain menebak keadaan alat) dan "pilih gerbang" (pemain memilih gambar gerbang, lalu melihat akibatnya pada alat).
+   k = satu-satunya karakter di kotak kiri; g = gerbang yang benar; sw = masukan [nama, teks saat 0, teks saat 1, gambar]; out = alat [nama, teks saat 0, teks saat 1, gambar].
+   guess = urutan keadaan masukan yang ditanyakan (soal tebak hasil); opts = pilihan gerbang, demo = posisi yang diperlihatkan saat jawaban benar, bad = komentar saat salah pilih. */
 const KASUS = {
   k_alarm: {
-    no: 1, k: 'natsuki', title: 'Kasus 1 dari 3: Alarm toko', go: 'KASUS BERIKUTNYA ▶', name: 'ALARM TOKO KUE', g: 'NOT',
-    task: 'Tekan tombol pintu, lalu lihat alarmnya.',
-    sw: [['Pintu', 'Dibuka', 'Tertutup']], out: ['Alarm', 'DIAM', 'BUNYI'], init: [1],
-    end: 'Pintu <b>TIDAK</b> tertutup, alarm bunyi. Ini gerbang <b>NOT</b> (kebalikan).',
-    lines: [L('n', 'Ini alarm toko kueku. Coba buka dan tutup pintunya, terus perhatikan alarmnya.', 'happy')],
-    win: [L('n', 'Lihat? Tertutup, alarm diam. Tidak tertutup, alarm bunyi. NOT itu selalu membalik.', 'smug')]
+    no: 1, k: 'natsuki', title: 'Kasus 1 dari 3: Alarm toko', go: 'KASUS BERIKUTNYA ▶', name: 'ALARM TOKO KUE', g: 'NOT', guess: [0, 1],
+    rule: 'Gerbang ini menerima <b>1</b> kalau pintu tertutup, <b>0</b> kalau terbuka.',
+    sw: [['Pintu', 'Terbuka', 'Tertutup', 'door']], out: ['Alarm', 'Diam', 'Bunyi', 'bell'],
+    end: 'Alarm bunyi kalau pintu <b>TIDAK</b> tertutup. <b>NOT</b> membalik sinyal.',
+    lines: [L('n', 'Ini alarm toko kueku. Gerbang NOT sudah terpasang. Coba tebak, alarmnya bunyi atau diam?', 'happy')],
+    next: [L('n', 'Benar! Sekarang pintunya kututup. Alarmnya gimana?', 'happy')],
+    bad: [[L('n', 'Bukan. Pintunya terbuka, masukannya 0. NOT membalik 0 jadi 1.', 'hmph')], [L('n', 'Bukan. Pintunya tertutup, masukannya 1. NOT membalik 1 jadi 0.', 'hmph')]],
+    win: [L('n', 'Pintar. Pintu ditutup, alarm diam. Pintu dibuka, alarm bunyi. NOT itu selalu membalik.', 'smug')]
   },
   k_tangga: {
-    no: 2, k: 'sayori', title: 'Kasus 2 dari 3: Lampu tangga', go: 'KASUS BERIKUTNYA ▶', name: 'LAMPU TANGGA', g: 'OR',
-    task: 'Coba semua posisi tombol, lalu lihat lampunya.',
-    sw: [['Tombol bawah', 'Lepas', 'Ditekan'], ['Tombol atas', 'Lepas', 'Ditekan']], out: ['Lampu', 'MATI', 'NYALA'],
-    end: 'Tombol bawah <b>ATAU</b> atas, lampu nyala. Ini gerbang <b>OR</b>.',
-    lines: [L('s', 'Ini lampu tangga di rumahku! Ada tombol di bawah dan di atas. Coba semuanya, ya.', 'cheer')],
-    win: [L('s', 'Satu tombol aja udah cukup buat nyalain lampunya. Itu OR!', 'happy')]
+    no: 2, k: 'sayori', title: 'Kasus 2 dari 3: Bel rumah', go: 'KASUS BERIKUTNYA ▶', name: 'BEL RUMAH', g: 'OR', opts: ['AND', 'OR', 'NAND'], demo: [1, 0],
+    rule: 'Bel harus bunyi kalau tombol depan <b>ATAU</b> tombol belakang ditekan.',
+    sw: [['Tombol depan', 'Lepas', 'Ditekan', 'btn'], ['Tombol belakang', 'Lepas', 'Ditekan', 'btn']], out: ['Bel', 'Diam', 'Bunyi', 'bell'],
+    end: 'Benar, ini <b>OR</b>. Sekarang coba tekan tombolnya.',
+    lines: [L('s', 'Rumahku punya tombol bel di depan dan di belakang. Bantu pasang gerbangnya, ya!', 'cheer')],
+    bad: { AND: [L('s', 'Tombol depan udah ditekan, tapi belnya diam! Tamunya nunggu terus.', 'worry')], NAND: [L('s', 'Eh? Nggak ada yang nekan, tapi belnya bunyi sendiri!', 'shock')] },
+    win: [L('s', 'Yeay! Satu tombol aja udah cukup buat bunyiin bel. Itu OR!', 'happy')]
   },
   k_brankas: {
-    no: 3, k: 'monika', title: 'Kasus 3 dari 3: Brankas klub', go: 'KE PENUTUP KASUS ▶', name: 'BRANKAS KLUB', g: 'AND',
-    task: 'Coba semua posisi kunci, lalu lihat brankasnya.',
-    sw: [['Kunci ketua', 'Diam', 'Diputar'], ['Kunci wakil', 'Diam', 'Diputar']], out: ['Brankas', 'TERKUNCI', 'TERBUKA'],
-    end: 'Kunci ketua <b>DAN</b> wakil, brankas terbuka. Ini gerbang <b>AND</b>.',
-    lines: [L('m', 'Ini brankas uang kas kita. Ada dua kunci. Coba semua posisinya, lalu perhatikan kapan terbuka.', 'calm')],
+    no: 3, k: 'monika', title: 'Kasus 3 dari 3: Brankas klub', go: 'KE PENUTUP KASUS ▶', name: 'BRANKAS KLUB', g: 'AND', opts: ['NAND', 'OR', 'AND'], demo: [1, 1],
+    rule: 'Brankas hanya boleh terbuka kalau kunci ketua <b>DAN</b> kunci wakil diputar.',
+    sw: [['Kunci ketua', 'Diam', 'Diputar', 'key'], ['Kunci wakil', 'Diam', 'Diputar', 'key']], out: ['Brankas', 'Terkunci', 'Terbuka', 'lock'],
+    end: 'Benar, ini <b>AND</b>. Sekarang coba putar kuncinya.',
+    lines: [L('m', 'Ini brankas uang kas kita, kuncinya ada dua. Pilih gerbang yang membuatnya aman.', 'calm')],
+    bad: { OR: [L('m', 'Lihat, baru satu kunci diputar tapi brankasnya sudah terbuka. Itu tidak aman.', 'down')], NAND: [L('m', 'Belum ada kunci yang diputar, tapi brankasnya terbuka. Siapa pun bisa ambil uang kas.', 'shock')] },
     win: [L('m', 'Satu kunci saja tidak cukup, harus dua-duanya. Itu AND.', 'wink')]
   }
 };
-function kasusScene(id) {
-  const c = KASUS[id], S = Story.scaffold('materi', { label: 'KASUS', key: c.k, bg: 'DDLCbg' }), v = c.init ? [...c.init] : c.sw.map(() => 0), seen = new Set(), n = 1 << v.length; let solved = false;
-  const combos = Array.from({ length: n }, (_, i) => c.sw.map((_, k) => (i >> k) & 1));
-  const res = x => c.g === 'NOT' ? F.NOT(x[0]) : F[c.g](x[0], x[1]);
-  $('.hintc').textContent = c.title;
-  S.panel.innerHTML = `<div class="board kz"><div class="bt">${c.name}</div><div class="bb"><p class="kzd"></p>
-    <div class="kzc">${c.sw.map((s, k) => `<button class="kzsw" data-k="${k}"></button>`).join('')}<span aria-hidden="true">➜</span><div class="kzout" role="status"></div></div>
-    <table class="kztb"><thead><tr>${c.sw.map(s => `<th>${s[0]}</th>`).join('')}<th>${c.out[0]}</th></tr></thead><tbody>${combos.map(() => '<tr></tr>').join('')}</tbody></table></div></div>
-    <div class="nav kzn"><span class="kzp"></span><button class="btn big ngo" hidden>${Story.replay ? 'KEMBALI KE PETA ▶' : c.go}</button></div>`;
-  const P = S.panel, rows = $$('tbody tr', P), go = $('.ngo', P);
-  const draw = () => {
-    const now = v.reduce((a, b, k) => a + (b << k), 0), o = res(v); seen.add(now);
-    $$('.kzsw', P).forEach((b, k) => { b.innerHTML = `<small>${c.sw[k][0]}</small>${c.sw[k][1 + v[k]]}`; b.classList.toggle('on', !!v[k]); b.setAttribute('aria-pressed', !!v[k]) });
-    const out = $('.kzout', P); out.innerHTML = `<small>${c.out[0]}</small>${c.out[1 + o]}`; out.classList.toggle('on', !!o);
-    rows.forEach((tr, i) => { const x = combos[i], has = seen.has(i); tr.className = i === now ? 'now' : ''; tr.innerHTML = x.map((b, k) => `<td>${has ? c.sw[k][1 + b] : '?'}</td>`).join('') + `<td>${has ? c.out[1 + res(x)] : '?'}</td>` });
-    const all = seen.size === n;
-    $('.kzp', P).textContent = all ? 'Semua sudah dicoba!' : `Sudah dicoba ${seen.size} dari ${n}`;
-    $('.kzd', P).innerHTML = all ? c.end : c.task;
-    if (all && !solved) { solved = true; go.hidden = false; Snd.cue('star'); Story.record('kasus', Math.max(Story.prog().kasus || 0, c.no)); S.d.say(c.win) }
+/* gambar benda sederhana. v: 0, 1, atau null (belum diketahui) */
+function benda(kind, v) {
+  const P = (d, fill = 'none', w = 4) => `<path d="${d}" fill="${fill}" stroke="var(--ink)" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,
+    C = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="var(--ink)" stroke-width="3"/>`, off = '#d8d4dc';
+  const art = {
+    door: () => v ? P('M20 8H60V74H20Z', '#d99a63') + C(50, 42, 4, '#ffe680') : P('M20 8H60V74H20Z', '#5a3d52') + P('M20 8L40 18V66L20 74Z', '#d99a63') + C(35, 43, 3, '#ffe680'),
+    bell: () => P('M40 12C27 12 23 24 23 36C23 50 15 54 14 60H66C65 54 57 50 57 36C57 24 53 12 40 12Z', v ? '#ffcf3f' : off) + C(40, 68, 6, v ? '#ffcf3f' : off) + (v ? P('M12 20Q4 32 12 44') + P('M68 20Q76 32 68 44') : ''),
+    lock: () => P(v ? 'M28 38V20a12 12 0 0 1 24 0v5' : 'M28 38V27a12 12 0 0 1 24 0v11') + P('M17 38H63V74H17Z', v === 1 ? '#8fe08f' : v === 0 ? '#ffcf3f' : off) + C(40, 53, 5, 'var(--ink)') + P('M40 55V64'),
+    key: () => `<g transform="rotate(${v ? 90 : 0} 40 40)">${C(40, 22, 14, '#ffcf3f')}${C(40, 22, 5, '#fff')}${P('M40 36V70M40 58H52M40 68H50', 'none', 6)}</g>`,
+    btn: () => P('M12 54H68V72H12Z', off) + P(v ? 'M24 54V46Q40 40 56 46V54Z' : 'M24 54V32Q40 22 56 32V54Z', '#ff6b81')
   };
-  P.onclick = e => { const b = e.target.closest('.kzsw'); if (!b) return; v[+b.dataset.k] ^= 1; Snd.sfx(v[+b.dataset.k] ? 'metronomeBar' : 'metronomeBeat'); draw() };
+  return `<svg class="kzpic" viewBox="0 0 80 80" aria-hidden="true">${art[kind]()}</svg>`;
+}
+function kasusScene(id) {
+  const c = KASUS[id], S = Story.scaffold('materi', { label: 'KASUS', key: c.k, bg: 'DDLCbg' }), v = c.sw.map(() => 0); let shown = c.guess ? c.g : null, solved = false, r = 0;
+  const res = (g, x) => g === 'NOT' ? F.NOT(x[0]) : F[g](x[0], x[1]);
+  const card = (kind, val, name, text) => `${benda(kind, val)}<small>${name}</small><b>${text}</b>`;
+  if (c.guess) v[0] = c.guess[0];
+  $('.hintc').textContent = c.title;
+  const opts = c.guess ? [1, 0].map(x => `<button class="kzopt" data-x="${x}">${benda(c.out[3], x)}<b>${c.out[1 + x]}</b></button>`) : c.opts.map(g => `<button class="kzopt" data-x="${g}">${circ(g, null, { alt: 'Gambar gerbang ' + g })}<b>${g}</b></button>`);
+  S.panel.innerHTML = `<div class="board kz"><div class="bt">${c.name}</div><div class="bb"><p class="kzd">${c.rule}</p>
+    <div class="kzc"><div class="kzin">${c.sw.map((s, k) => `<button class="kzsw" data-k="${k}"></button>`).join('')}</div><span aria-hidden="true">➜</span><div class="kzg"></div><span aria-hidden="true">➜</span><div class="kzout" role="status"></div></div>
+    <p class="kzq" aria-live="polite"></p><div class="kzo">${opts.join('')}</div></div></div>
+    <div class="nav kzn"><button class="btn big ngo" hidden>${Story.replay ? 'KEMBALI KE PETA ▶' : c.go}</button></div>`;
+  const P = S.panel, go = $('.ngo', P), q = $('.kzq', P), ask = () => `${c.sw[0][0]} <b>${c.sw[0][1 + v[0]].toLowerCase()}</b>. Alarmnya bunyi atau diam?`;
+  let answered = false;   // soal tebak hasil: hasil alat baru terlihat setelah dijawab benar
+  const draw = () => {
+    $$('.kzsw', P).forEach((b, k) => { b.innerHTML = card(c.sw[k][3], v[k], c.sw[k][0], c.sw[k][1 + v[k]]); b.classList.toggle('on', !!v[k]); b.setAttribute('aria-pressed', !!v[k]); b.disabled = c.guess ? !solved : !shown });
+    const o = shown && (!c.guess || answered) ? res(shown, v) : null, out = $('.kzout', P);
+    out.innerHTML = card(c.out[3], o, c.out[0], o == null ? '?' : c.out[1 + o]); out.classList.toggle('on', !!o);
+    $('.kzg', P).innerHTML = shown ? `${circ(shown, null, { alt: 'Gerbang ' + shown })}<small>${shown}</small>` : '<b>?</b>';
+  };
+  const win = () => { solved = true; go.hidden = false; q.innerHTML = c.end; Story.record('kasus', Math.max(Story.prog().kasus || 0, c.no)); S.d.say(c.win) };
+  const nextAsk = () => { r++; answered = false; v[0] = c.guess[r]; q.innerHTML = ask(); $$('.kzopt', P).forEach(b => { b.disabled = false; b.classList.remove('ok', 'bad') }); draw() };
+  P.onclick = e => {
+    const t = e.target.closest('.kzsw'), a = e.target.closest('.kzopt');
+    if (t && !t.disabled) { v[+t.dataset.k] ^= 1; Snd.sfx(v[+t.dataset.k] ? 'metronomeBar' : 'metronomeBeat'); draw(); return }
+    if (!a || a.disabled || solved) return;
+    const x = c.guess ? +a.dataset.x : a.dataset.x, ok = x === (c.guess ? res(c.g, v) : c.g);
+    Snd.cue(ok ? 'ok' : 'bad'); a.classList.add(ok ? 'ok' : 'bad');
+    if (c.guess) {
+      if (!ok) { a.disabled = true; S.d.say(c.bad[r]); return }
+      answered = true; $$('.kzopt', P).forEach(b => b.disabled = true);
+      if (r + 1 < c.guess.length) { draw(); S.d.say(c.next); q.innerHTML = 'Benar!'; setTimeout(() => { if (a.isConnected) nextAsk() }, 1600); return }
+      win();
+    } else {
+      shown = x;
+      if (ok) { c.demo.forEach((n, k) => v[k] = n); $$('.kzopt', P).forEach(b => b.disabled = true); win() }
+      else {   // salah pilih: pasang posisi pertama tempat gerbang pilihan berbeda dari gerbang yang benar, supaya akibatnya langsung terlihat
+        const bad = [[0, 0], [1, 0], [0, 1], [1, 1]].find(y => res(x, y) !== res(c.g, y)); bad.forEach((n, k) => v[k] = n);
+        a.disabled = true; q.innerHTML = 'Belum tepat. Lihat alatnya, lalu pilih gambar lain.'; S.d.say(c.bad[x]);
+      }
+    }
+    draw();
+  };
   go.onclick = () => { Snd.sfx('select'); Story.replay ? Story.leave() : Story.advance() };
-  draw(); S.d.say(c.lines);
+  q.innerHTML = c.guess ? ask() : 'Gerbang mana yang cocok?'; draw(); S.d.say(c.lines);
 }
 Object.keys(KASUS).forEach(id => SC[id] = () => kasusScene(id));
 

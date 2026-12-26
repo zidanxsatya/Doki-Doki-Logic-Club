@@ -77,7 +77,7 @@ Di semua mode ada combo untuk jawaban benar beruntun, dan karakter lain sesekali
 
 ### Mode Cerita
 
-Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Tata letaknya sama dengan Materi. Pemain mencoba sebuah alat (alarm untuk NOT, lampu tangga untuk OR, brankas untuk AND), tabel terisi setiap posisi baru dicoba, lalu papan menampilkan kesimpulannya.
+Tiga kasus nyata muncul setelah Latihan dan sebelum Evaluasi. Tata letaknya sama dengan Materi. Tiap kasus memakai gambar benda dan gambar gerbang: alarm toko (tebak hasil gerbang NOT), bel rumah (pilih gerbang, jawabannya OR), dan brankas (pilih gerbang, jawabannya AND). Salah pilih memperlihatkan akibatnya pada alat.
 
 Di bab Simulasi, hanya gerbang AND yang terbuka saat bab dimulai. Tab gerbang lain berwarna gelap dan terbuka berurutan (OR, NOT, NAND, NOR, XOR, XNOR): setiap kali pemain mengubah input gerbang yang terbuka paling akhir, gerbang berikutnya terbuka. Kotak input A dan B yang belum pernah ditekan bersinar redup sebagai penanda, dan tab yang baru terbuka juga bersinar sampai diklik. Kemajuan buka gerbang tidak disimpan kalau pemain keluar di tengah bab. Simulasi Dasar yang dibuka dari menu tidak dikunci.
 
