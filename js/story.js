@@ -212,108 +212,108 @@ const ST = {
   n_intro: {
     bg: 'DDLCbg', title: 'Ketuk di mana saja untuk lanjut', go: 'MULAI BELAJAR: MATERI ▶', reveal: true,   // karakter masuk satu per satu saat pertama kali bicara
     ask: { at: 16, q: 'Kenapa kamu mau belajar rangkaian logika?', opts: [
-      { t: 'Supaya lulus ujian', lines: [L('n', 'Bagus, tujuannya jelas. Aku suka orang yang tahu maunya.', 'smug'), L('s', 'Ujiannya kapan, sih? ...Eh, aku juga belum belajar.', 'worry')] },
-      { t: 'Penasaran saja', lines: [L('m', 'Penasaran aja udah cukup buat mulai, kok.', 'happy'), L('y', 'Orang yang penasaran biasanya cepat menangkap. ...Aku senang mendengarnya.', 'shy')] },
-      { t: 'Disuruh guru', lines: [L('s', 'Hehe, sama! Awalnya aku juga terpaksa.', 'playful'), L('n', 'Terpaksa juga nggak masalah. Yang penting sampai selesai.', 'hmph')] }
+      { t: 'Supaya lulus ujian', lines: [L('n', 'Hmph, akhirnya ada yang tujuannya jelas! Belajar emang harus pakai target, jangan cuma ikut-ikutan!', 'smug'), L('s', 'E-eh, ujiannya kapan sih?! Aku aja belum buka buku lagi, ehehe~', 'worry')] },
+      { t: 'Penasaran saja', lines: [L('m', 'Penasaran justru alasan paling asyik buat mulai kok.', 'happy'), L('y', 'B-benar sekali... biasanya hal yang dimulai dari rasa ingin tahu jauh lebih melekat. Aku senang mendengarnya.', 'shy')] },
+      { t: 'Disuruh guru', lines: [L('s', 'Ehehe~ sama dong! Awalnya aku juga gara-gara tugas kelas!', 'playful'), L('n', 'Tch, ya udah nggak masalah. Yang penting sekarang dikerjain beneran, jangan cuma bengong!', 'hmph')] }
     ] },
     lines: [
-      L('s', 'Eh, kamu udah datang! Hai hai! Aku Sayori. Kamu yang mau belajar buat ujian Teknik Kontrol Mekatronika itu, kan?', 'happy'),
-      L('s', 'Soalnya... rangkaian logika bikin kepalaku muter-muter. Makanya aku ngajak teman-teman klub belajar bareng. Ayo, ikut!', 'worry'),
-      L('s', 'Nah, ini klubku! Biasanya kami baca puisi sambil ngemil di sini. Hari ini kita pakai buat belajar. Duduk di mana aja, ya!', 'cheer'),
-      L('s', 'Hmm, yang lain mana ya...? Ah, itu dia! Natsuki!', 'calm'),
-      L('n', 'Sayori! Mejanya belum kamu rapiin, tahu! ...Eh? Siapa dia? Oh, yang mau ikut belajar itu?', 'angry'),
-      L('s', 'Meja nanti aja! Tamunya dulu, hehe.', 'playful'),
-      L('n', 'Aku Natsuki. Kalau mau belajar, jangan setengah-setengah. Aku bikin kartu soal sendiri, lho. B-bukan khusus buat Sayori, ya!', 'hmph'),
-      L('s', 'Natsuki, jangan galak dulu! Dia kan baru datang.', 'pout'),
-      L('n', 'Aku nggak galak, cuma jujur. ...Beda, kok.', 'grump'),
-      L('y', 'M-maaf, aku terlambat... Aku Yuri. Semalam aku merangkum catatan gerbang logika. Kalau mau, boleh dipinjam.', 'shy'),
-      L('s', 'Wah, Yuri baik banget! Aku pinjam duluan, ya!', 'wink'),
-      L('n', 'Pinjam duluan, bacanya kapan-kapan. Kebiasaanmu banget.', 'smug'),
-      L('m', 'Sepertinya semua sudah kumpul. Selamat datang! Aku Monika, ketua klub.', 'calm'),
-      L('m', 'Hari ini klub sastra kita nyamar jadi Doki Doki Logic Club. Aturannya cuma satu: nggak ada yang ketinggalan. Yang ragu, tanya. Yang paham, jelasin.', 'happy'),
-      L('s', 'Aku bagian yang ragu!', 'cheer'),
-      L('n', 'Berarti aku yang jelasin. Pembagian tugas yang adil.', 'smug'),
-      L('m', 'Terus, kamu sendiri: kenapa mau belajar rangkaian logika hari ini?', 'talk'),
-      L('y', 'Soal urutan belajarnya, sudah kuatur: materi, simulasi, latihan soal, lalu evaluasi.', 'explain'),
-      L('n', 'Latihan soal bagianku! Jangan harap aku lembek.', 'smug'),
-      L('m', 'Rapi banget urutannya, ya? Kayak ada yang udah nyusun jalan ceritanya buat kita. ...Ahaha, abaikan aja.', 'wink'),
-      L('s', 'Pokoknya Materi dulu. Aku duduk di sebelahmu, biar bisa nyontek.', 'cheer')
+      L('s', 'Eh, kamu udah dateng! Hai hai! Aku Sayori! Kamu yang mau belajar materi Teknik Kontrol Mekatronika itu kan?', 'happy'),
+      L('s', 'Soalnya... rangkaian logika bikin kepalaku muter-muter kayak gasing nih! Makanya aku ajak temen-temen klub belajar bareng. Ayo masuk!', 'worry'),
+      L('s', 'Nah, ini ruang klub kita! Biasanya sih baca puisi sambil ngemil, tapi hari ini berubah jadi kelas belajar bareng. Duduk aja di mana enaknya!', 'cheer'),
+      L('s', 'Hmm, yang lain pada ke mana ya...? Ah, itu dia! Natsuki!', 'calm'),
+      L('n', 'Sayori! Udah dibilang mejanya dirapiin dulu! ...Haa? Siapa nih? Oh, temen yang mau numpang belajar itu ya?', 'angry'),
+      L('s', 'Meja urusan nanti! Kenalan dulu dong sama tamunya, ehehe~', 'playful'),
+      L('n', 'Aku Natsuki. Kalau mau belajar di sini, jangan setengah-setengah ya! Aku udah bikin kartu soal sendiri, b-bukan khusus buat Sayori doang kok!', 'hmph'),
+      L('s', 'Ih, Natsuki jangan galak-galak dulu dong, dia kan baru masuk!', 'pout'),
+      L('n', 'Aku nggak galak ya! Cuma tegas dikit. Emang nggak ada yang peka ya?', 'grump'),
+      L('y', 'M-maaf aku agak terlambat... Aku Yuri. Semalam aku sempat menyusun rangkuman gerbang logika, kalau kamu butuh silakan dipinjam.', 'shy'),
+      L('s', 'Wah, Yuri baik banget sih! Aku yang pinjam duluan ya!', 'wink'),
+      L('n', 'Pinjam duluan, dibacanya bulan depan. Kebiasaan banget sih kamu, Sayori.', 'smug'),
+      L('m', 'Oke, kayaknya semua udah kumpul ya. Halo, selamat datang! Aku Monika, ketua klub di sini.', 'calm'),
+      L('m', 'Hari ini klub sastra kita ganti suasana sebentar jadi Doki Doki Logic Club. Santai aja, kalau bingung langsung tanya, yang udah paham saling bantu ya.', 'happy'),
+      L('s', 'Aku daftar jadi tim yang suka bingung!', 'cheer'),
+      L('n', 'Tch, ya udah berarti aku tim yang ngomel... eh, tim yang ngejelasin! Beres deh.', 'smug'),
+      L('m', 'Ngomong-ngomong, kamu sendiri kenapa nih mau belajar rangkaian logika hari ini?', 'talk'),
+      L('y', 'U-urutannya sudah kususun agar runtut: dimulai dari materi, simulasi, latihan soal, lalu evaluasi.', 'explain'),
+      L('n', 'Bagian latihan soal aku yang pegang! Siap-siap fokus ya, jangan sampai ngelamun!', 'smug'),
+      L('m', 'Rapi banget ya urutannya, kayak udah ada skrip game yang nyiapin alurnya buat kita... hehe, bercanda. Yuk langsung mulai!', 'wink'),
+      L('s', 'Yeay! Kita mulai dari Materi dulu! Aku duduk di sebelahmu ya biar gampang nanya-nanya, ehehe~', 'cheer')
     ]
   },
   n_1: {
     bg: 'DDLCbg', title: 'Materi selesai', go: 'KE SIMULASI ▶',
     ask: { at: 2, q: 'Gerbang apa yang outputnya 1 hanya kalau semua inputnya 1?', opts: [
-      { t: 'AND', ok: true, lines: [L('n', 'Betul, AND! Kamu lebih cepet dari Sayori.', 'happy'), L('s', 'Eh, aku juga mau jawab itu! Beneran!', 'worry'), L('y', 'Dua saklar seri: lampu baru menyala kalau keduanya tertutup. Itu AND.', 'explain')] },
-      { t: 'OR', lines: [L('n', 'OR itu cukup satu input yang bernilai 1. Yang dicari AND!', 'angry'), L('s', 'Yah, sama kayak aku... Kita senasib!', 'worry'), L('y', 'Wajar tertukar. OR itu seperti dua saklar paralel: satu saja tertutup, lampu sudah menyala.', 'explain')] },
-      { t: 'XOR', lines: [L('y', 'XOR keluarannya 1 kalau kedua input berbeda. Kalau keduanya 1, hasilnya justru 0. Yang dicari AND.', 'explain'), L('n', 'Berani juga jawabanmu. Tapi salah arah.', 'smug')] }
+      { t: 'AND', ok: true, lines: [L('n', 'Hmph, bener AND! Jauh lebih cepet dari Sayori tuh!', 'happy'), L('s', 'E-eh, padahal aku juga mau jawab itu lho, beneran!', 'worry'), L('y', 'Tepat sekali. Seperti dua saklar seri, lampu baru menyala jika keduanya tertutup. Itulah AND.', 'explain')] },
+      { t: 'OR', lines: [L('n', 'Haa? Kalau OR mah cukup satu input 1 udah nyala! Yang dicari AND nih!', 'angry'), L('s', 'Yah, sama kayak tebakanku barusan... kita kompak banget ya, hehe!', 'worry'), L('y', 'Tidak apa-apa, memang mudah tertukar. OR seperti dua saklar paralel, satu saja ditutup lampunya langsung menyala.', 'explain')] },
+      { t: 'XOR', lines: [L('y', 'Kalau XOR hasilnya 1 saat kedua input berbeda. Saat keduanya 1 justru menjadi 0. Yang dicari adalah AND.', 'explain'), L('n', 'Yaelah, kejauhan banget tebakannya! Coba ulang lagi deh!', 'smug')] }
     ] },
     lines: [
-      L('y', 'Sebelas halaman sudah selesai. Dasarnya cuma dua nilai: 1 untuk HIGH, 0 untuk LOW. Semua gerbang bekerja di atas itu.', 'calm'),
-      L('s', 'Aku juga makin paham, lho! ...Mungkin. Sedikit.', 'happy'),
-      L('n', 'Sedikit? Buktikan. Gerbang apa yang outputnya 1 cuma kalau semua inputnya 1?', 'smug'),
-      L('s', 'Oke, AND: semua input harus 1. Kutulis di telapak tangan, biar nggak lupa.', 'cheer'),
-      L('m', 'Makanya kita lanjut ke Simulasi. Di sana salah tebak nggak ada yang negur, lampunya langsung kasih jawaban.', 'calm'),
-      L('y', 'Bagian ini favoritku. Kamu ubah inputnya, lalu lihat sendiri gerbangnya bereaksi.', 'happy')
+      L('y', 'Sebelas halaman sudah selesai semua. Intinya hanya dua nilai: 1 untuk HIGH, dan 0 untuk LOW. Seluruh gerbang berpijak pada aturan itu.', 'calm'),
+      L('s', 'Asyik, aku mulai nangkep nih! ...Kayaknya sih, dikit-dikit, ehehe~', 'happy'),
+      L('n', 'Jangan ngomong doang, tes dulu biar ketahuan! Gerbang apa yang outputnya 1 cuma kalau semua inputnya 1?', 'smug'),
+      L('s', 'Sip, aku catet gede-gede: AND itu semua input harus 1! Biar nggak kabur dari kepala!', 'cheer'),
+      L('m', 'Biar makin kebayang, yuk lanjut ke Simulasi. Di sana kamu bisa klik saklarnya dan lihat lampunya bereaksi langsung.', 'calm'),
+      L('y', 'Ini bagian favoritku... kamu tinggal mengubah inputnya, lalu mengamati respons tiap gerbang.', 'happy')
     ]
   },
   n_2: {
     bg: 'Music_Room', title: 'Simulasi selesai', go: 'KE LATIHAN ▶',
     ask: { at: 6, q: 'Kalau A = 1 dan B = 1, berapa output NAND?', opts: [
-      { t: '0', ok: true, lines: [L('n', 'Betul, 0! AND-nya 1, terus dibalik jadi 0.', 'smug'), L('s', 'Wah, aku tadi hampir jawab 1...', 'worry')] },
-      { t: '1', lines: [L('n', 'Salah! AND-nya memang 1, tapi NAND membaliknya jadi 0.', 'hmph'), L('y', 'Jebakan klasik: lupa membalik di akhir. Itu yang Natsuki maksud dengan licik.', 'calm')] }
+      { t: '0', ok: true, lines: [L('n', 'Nah, bener 0! AND-nya 1, terus dibalik jadi 0. Lumayan juga!', 'smug'), L('s', 'Wih, aku tadi hampir banget kepleset jawab 1...', 'worry')] },
+      { t: '1', lines: [L('n', 'Haa, kebalik tuh! AND-nya emang 1, tapi NAND kan ngebalik hasilnya jadi 0!', 'hmph'), L('y', 'Bagian membalik di akhir memang paling sering terlupa. Itu sebabnya NAND sering menjebak.', 'calm')] }
     ] },
     lines: [
-      L('n', 'Udah puas mainin gerbang? Sekarang giliranku nguji kamu!', 'smug'),
-      L('s', 'Aduh, deg-degan...', 'worry'),
-      L('y', 'Tenang. Tadi kamu sudah lihat sendiri pola tiap gerbang. Kalau ragu, bayangkan tabel kebenarannya.', 'calm'),
-      L('n', 'Aku siapin delapan soal. Beberapa lumayan licik, jadi siap-siap.', 'smug'),
-      L('s', 'Licik?! Natsuki, jangan nakut-nakutin dong!', 'shock'),
-      L('n', 'Licik itu maksudnya jebakan buat yang kurang teliti. Ada yang ngira NAND sama kayak AND. Padahal NAND itu AND yang dibalik.', 'hmph'),
-      L('n', 'Nah, coba jawab dulu: kalau A = 1 dan B = 1, berapa output NAND?', 'smug'),
-      L('y', 'Jebakannya adil, kok. Semuanya bisa dijawab lewat tabel kebenaran.', 'calm'),
-      L('m', 'Salah di Latihan tidak mengurangi apa pun, jadi jangan takut mencoba. Jawabanmu juga masih bisa diganti sebelum dicek.', 'happy'),
-      L('s', 'Natsuki, tadi katanya nggak galak.', 'playful'),
-      L('n', 'D-diam, Sayori! Ayo mulai!', 'shy')
+      L('n', 'Udah puas mainan saklar sama lampu di tempat Yuri? Sekarang giliran aku yang ngetes kamu!', 'smug'),
+      L('s', 'Waduh, aura ujiannya langsung kerasa nih...', 'worry'),
+      L('y', 'Tenang saja. Kamu sudah menyaksikan sendiri pola tiap gerbang. Kalau ragu, bayangkan lagi tabel kebenarannya.', 'calm'),
+      L('n', 'Aku udah nyiapin delapan soal. Ada beberapa yang agak licik nih, jadi jangan asal klik!', 'smug'),
+      L('s', 'Licik?! Natsuki jangan nakut-nakutin dong!', 'shock'),
+      L('n', 'Bukan nakut-nakutin, emang banyak yang sok cepet padahal kurang teliti! Contohnya ketuker NAND sama AND, padahal NAND itu kebalikan AND.', 'hmph'),
+      L('n', 'Coba tes sebentar deh: kalau A = 1 dan B = 1, hasil NAND berapa?', 'smug'),
+      L('y', 'Soalnya tetap adil kok. Selama ingat tabel kebenarannya, semuanya bisa dijawab dengan rapi.', 'calm'),
+      L('m', 'Di Latihan ini salah nggak ngurangin nyawa kok, jadi santai aja nyobanya. Jawaban juga masih boleh diganti sebelum dicek.', 'happy'),
+      L('s', 'Tuh kan Natsuki, aslinya nggak segalak yang kelihatan!', 'playful'),
+      L('n', 'D-diam kamu Sayori! Udah ah, langsung mulai aja!', 'shy')
     ]
   },
   n_3: {
     bg: 'Music_Room', title: 'Latihan selesai', go: 'KE KASUS NYATA ▶',
     ask: { at: 4, q: 'Menurutmu, gerbang logika paling sering muncul di mana?', opts: [
-      { t: 'Alarm dan sensor', lines: [L('m', 'Tepat. Itu kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu. Sekarang buktikan sendiri.', 'smug')] },
-      { t: 'Tombol dan bel', lines: [L('s', 'Bel rumahku begitu! Nanti kita bahas.', 'cheer'), L('y', 'Itu kasus kedua. Satu bel, dua tombol.', 'happy')] },
-      { t: 'Belum kepikiran', lines: [L('y', 'Wajar. Justru itu yang mau kita lihat sekarang.', 'calm'), L('s', 'Aku juga belum kepikiran. Kita lihat bareng aja.', 'happy')] }
+      { t: 'Alarm dan sensor', lines: [L('m', 'Pas banget! Itu jadi kasus pertama kita.', 'happy'), L('n', 'Jangan senang dulu, ayo buktiin langsung di alatnya nanti!', 'smug')] },
+      { t: 'Tombol dan bel', lines: [L('s', 'Bel di rumahku juga gitu lho! Nanti kita bahas bareng ya!', 'cheer'), L('y', 'Ah, itu kasus kedua kita: satu bel dengan dua tombol.', 'happy')] },
+      { t: 'Belum kepikiran', lines: [L('y', 'Tidak apa-apa, justru itu yang ingin kita lihat bersama sekarang.', 'calm'), L('s', 'Sama! Aku juga tadi masih bingung. Yuk intip bareng!', 'happy')] }
     ] },
     lines: [
-      L('m', 'Latihan selesai. Sebelum Evaluasi, ada satu hal yang mau kami tunjukkan.', 'calm'),
-      L('s', 'Kasus nyata! Ternyata gerbang yang kamu pelajari dipakai di sekitar kita.', 'cheer'),
-      L('n', 'Bukan teori doang. Lihat gambar alatnya, jawab, lalu perhatikan sendiri akibatnya.', 'smug'),
-      L('y', 'Ada tiga kasus: alarm, bel rumah, dan brankas. Tiap kasus satu alat dan satu gerbang.', 'explain'),
-      L('m', 'Sebelum mulai, tebak dulu: menurutmu gerbang logika paling sering muncul di mana?', 'talk'),
-      L('y', 'Sebenarnya hampir di mana-mana: alarm, lampu, pintu otomatis, mesin cuci. Semuanya memutuskan sesuatu dari beberapa sinyal.', 'explain'),
-      L('s', 'Ayo mulai dari alarm!', 'cheer')
+      L('m', 'Latihannya udah beres! Sebelum masuk Evaluasi, ada satu bagian seru dulu nih.', 'calm'),
+      L('s', 'Kasus nyata! Ternyata gerbang logika beneran ngumpet di barang-barang sekitar kita lho!', 'cheer'),
+      L('n', 'Biar nggak cuma ngitung di kertas doang! Nanti kamu langsung lihat gambar alatnya terus tes akibatnya.', 'smug'),
+      L('y', 'Ada tiga kasus: alarm, bel rumah, dan brankas. Masing-masing menggunakan satu alat dan satu gerbang.', 'explain'),
+      L('m', 'Sebelum mulai, tebak-tebakan dikit yuk: menurutmu gerbang logika paling sering dipakai di mana?', 'talk'),
+      L('y', 'Sebenarnya hampir di mana-mana: alarm, lampu, pintu otomatis, sampai mesin cuci. Semuanya bekerja dari sinyal input.', 'explain'),
+      L('s', 'Yuk langsung coba mulai dari alarm! Aku penasaran!', 'cheer')
     ]
   },
   n_4: {
     bg: 'Music_Room', title: 'Kasus selesai', go: 'KE EVALUASI AKHIR ▶',
     ask: { at: 5, q: 'Bagaimana perasaanmu menjelang evaluasi?', opts: [
-      { t: 'Gugup sedikit', lines: [L('m', 'Wajar. Tarik napas dulu, kerjakan satu per satu.', 'calm'), L('s', 'Aku juga gugup. Dari tadi tanganku dingin.', 'worry')] },
-      { t: 'Siap!', lines: [L('n', 'Percaya diri itu bagus. Asal tetap teliti.', 'smug'), L('m', 'Wah, semangatmu nular ke aku.', 'happy')] },
-      { t: 'Lapar, mau cupcake', lines: [L('n', 'D-dasar! Ujian dulu, cupcake belakangan!', 'angry'), L('s', 'Hehe, ujung-ujungnya selalu ke cupcake.', 'playful')] }
+      { t: 'Gugup sedikit', lines: [L('m', 'Wajar banget kok. Tarik napas dulu, kerjain pelan-pelan satu per satu ya.', 'calm'), L('s', 'Aku juga deg-degan nih, tanganku sampai ikutan dingin!', 'worry')] },
+      { t: 'Siap!', lines: [L('n', 'Hmph, pede juga! Bagus deh, asal jangan cuma pede terus nggak teliti!', 'smug'), L('m', 'Wah, semangatnya langsung nular ke satu ruangan nih.', 'happy')] },
+      { t: 'Lapar, mau cupcake', lines: [L('n', 'Haa?! Evaluasi dulu baru jajan! Enak aja langsung minta cupcake!', 'angry'), L('s', 'Ehehe~ ujung-ujungnya tetap kepikiran cupcake Natsuki ya!', 'playful')] }
     ] },
     lines: [
-      L('m', 'Tiga kasus selesai. Sekarang bagian yang paling kutunggu: Evaluasi akhir.', 'calm'),
-      L('s', 'Aku udah siapin permen keberuntungan!', 'playful'),
-      L('n', 'Permen apanya... Kamu udah jauh lebih lancar dari waktu pertama datang. B-bukan berarti aku khawatir, ya!', 'shy'),
-      L('m', 'Dua kalimat pertama itu perhatian, Natsuki. Kalimat terakhir pembelaan diri.', 'wink'),
-      L('n', 'Monika!', 'angry'),
-      L('s', 'Ngomong-ngomong, kamu sendiri gugup nggak menjelang evaluasi?', 'talk'),
-      L('y', `Sepuluh soal, tanpa petunjuk, dengan batas ${EVAL_TIME} detik per soal.`, 'calm'),
-      L('m', 'Nyawamu ada tiga. Kalau ketiganya hilang karena jawaban salah, Evaluasinya berhenti.', 'calm'),
-      L('s', 'Habis ujian kita makan cupcake bareng, ya? Natsuki pasti udah nyiapin!', 'happy'),
-      L('n', 'C-cupcake? Memang udah kubuat. Tapi itu hadiah buat yang ngerjain dengan baik, ya!', 'shy'),
-      L('y', 'Eh... kalau boleh tahu, rasanya apa?', 'shy'),
-      L('n', 'Rahasia sampai ujian selesai.', 'smug'),
-      L('m', 'Setelah ini ceritanya tutup. Tinggal teh Yuri dan cupcake Natsuki.', 'wink')
+      L('m', 'Ketiga kasus udah beres semua! Sekarang kita masuk bagian terakhir: Evaluasi.', 'calm'),
+      L('s', 'Aku udah nyiapin permen keberuntungan nih buat nyemangatin!', 'playful'),
+      L('n', 'Yaelah, permen keberuntungan segala... tapi ya udah deh, kamu emang udah jauh lebih lancar dibanding pas baru dateng tadi.', 'shy'),
+      L('m', 'Wah, tumben banget nih Natsuki muji langsung.', 'wink'),
+      L('n', 'I-ih, Monika jangan dibahas!', 'angry'),
+      L('s', 'Eh, ngomong-ngomong kamu sendiri gimana rasanya mau masuk Evaluasi?', 'talk'),
+      L('y', `Nanti ada sepuluh soal tanpa petunjuk, waktunya ${EVAL_TIME} detik untuk tiap soal ya.`, 'calm'),
+      L('m', 'Kamu punya tiga nyawa. Kalau salah sampai tiga kali dan nyawanya habis, Evaluasinya langsung berhenti.', 'calm'),
+      L('s', 'Habis ujian kita makan cupcake bareng ya! Natsuki pasti udah bikin banyak kan!', 'happy'),
+      L('n', 'I-iya udah kubikin kok! B-bukan spesial buat kalian ya, cuma buat yang ngerjain Evaluasinya serius!', 'shy'),
+      L('y', 'Ehm... kalau boleh tahu, kali ini rasa apa ya?', 'shy'),
+      L('n', 'Rahasia! Nanti baru dikasih lihat kalau udah beres ujian.', 'smug'),
+      L('m', 'Habis ini cerita kita selesai, tinggal santai minum teh Yuri sama makan cupcake Natsuki.', 'wink')
     ]
   },
   n_end: {
@@ -322,15 +322,15 @@ const ST = {
     lines: () => {
       const p = Story.prog(), r = p.ev ?? 0, N = EVAL_N, hi = r >= 8, mid = r >= 5, g = GRADES.find(x => r >= x.min);
       return [
-        L('m', `Evaluasi akhirmu: ${r} dari ${N} benar, nilai ${r * 10}. Kategorinya "${g.t}".`, hi ? 'happy' : 'calm'),
-        ...(hi ? [L('s', 'Tadi aku lompat dari kursi pas lihat nilainya! Beneran, kursinya sampai geser.', 'cheer'), L('n', 'Hmph... lumayan. Eh, bagus. Bagus banget, maksudku. Jangan geer!', 'hmph'), L('m', 'Natsuki, itu pujian jujur pertamamu hari ini. Kucatat.', 'wink'), L('n', 'B-bukan pujian! Itu... penilaian objektif!', 'shy'), L('y', 'Coba jelaskan XOR ke temanmu. Kalau dia paham, berarti pemahamanmu memang sudah kuat.', 'happy')]
-          : mid ? [L('s', 'Wah, hampir! Tinggal beberapa soal yang masih nyangkut.', 'happy'), L('n', 'Lumayan. Yang salah tinggal dilatih lagi, kan? Latihanku selalu terbuka.', 'smug'), L('s', 'Tapi jangan yang licik-licik lagi, ya...', 'worry'), L('n', 'Justru yang licik itu yang paling berguna.', 'hmph'), L('y', 'Soal yang salah bisa dibuka lewat PEMBAHASAN. Dari situ kelihatan halaman Materi mana yang perlu dibaca ulang.', 'calm')]
-            : [L('s', 'Aku pernah dapat lebih rendah dari itu, lho. Kertasnya masih kusimpan.', 'happy'), L('y', 'Materi dan Simulasi bisa dibuka lagi kapan saja. Mulai dari halaman yang soalnya tadi salah.', 'talk'), L('n', 'Jangan nyerah! Aku masih punya setumpuk soal... dan nggak bakal kasihan, ya. Hmph!', 'angry'), L('m', 'Maksud Natsuki: dia bakal nemenin kamu sampai bisa. Dengan cara yang galak.', 'wink'), L('n', 'Aku nggak bilang begitu! ...Tapi ya, begitu.', 'shy')]),
-        hi ? L('n', 'Cupcake-nya buat kalian semua. Yang paling gede buat kamu. Anggap aja bonus!', 'happy')
-          : mid ? L('n', 'Cupcake-nya tetap ada, kok. Tapi buat dapat dua, kamu harus latihan sekali lagi!', 'smug')
-            : L('n', 'Cupcake-nya kusimpan dulu. Kita ulang belajarnya, baru makan bareng. Janji!', 'down'),
-        L('s', 'Kalau besok lupa AND sama OR, tanya aku. Kujawab... setelah kucek buku dulu.', 'cheer'),
-        L('m', 'Ceritanya sampai di sini. Kalau mau mengulang dari awal, tombolnya ada di kartu hasil.', 'wink')
+        L('m', `Hasil evaluasi akhirmu: ${r} dari ${N} benar, nilainya ${r * 10}. Masuk kategori "${g.t}".`, hi ? 'happy' : 'calm'),
+        ...(hi ? [L('s', 'Wih keren banget! Aku sampai hampir loncat dari kursi pas lihat nilainya!', 'cheer'), L('n', 'Hmph... oke deh, emang bagus hasilnya. Jangan gede kepala dulu ya!', 'hmph'), L('m', 'Wah, akhirnya keluar juga pujian jujur dari Natsuki hari ini.', 'wink'), L('n', 'B-bukan muji ya! Aku cuma ngomong fakta!', 'shy'), L('y', 'Supaya makin melekat, coba nanti jelaskan XOR kepada teman sekelasmu. Kalau mereka mengerti, berarti kamu benar-benar menguasainya.', 'happy')]
+          : mid ? [L('s', 'Wah, dikit lagi tuh! Cuma beberapa soal aja yang masih agak nyangkut.', 'happy'), L('n', 'Lumayan lah. Yang salah tinggal dilatih lagi aja, Latihanku selalu kebuka kalau kamu butuh.', 'smug'), L('s', 'Tapi jangan banyak-banyak soal jebakannya ya...', 'worry'), L('n', 'Justru soal yang licik itu yang bikin orang makin teliti, yaelah!', 'hmph'), L('y', 'Nanti periksa bagian PEMBAHASAN ya, dari sana langsung terlihat halaman Materi mana yang enak diulang.', 'calm')]
+            : [L('s', 'Santai aja! Aku dulu malah pernah dapet lebih rendah dari itu kok, ehehe~', 'happy'), L('y', 'Tidak apa-apa, Materi dan Simulasi bisa dibuka kembali kapan pun. Mulai saja dari topik yang tadi sempat meleset.', 'talk'), L('n', 'Eh, jangan langsung lesu gitu! Aku masih punya banyak soal latihan buat nemenin kamu sampai beneran bisa!', 'angry'), L('m', 'Tuh, Natsuki siap bantu kamu latihan kapan aja.', 'wink'), L('n', 'I-iya, ya kira-kira gitulah!', 'shy')]),
+        hi ? L('n', 'Nih, cupcake-nya buat semua. Yang paling gede buat kamu... anggap aja bonus!', 'happy')
+          : mid ? L('n', 'Cupcake-nya tetap kebagian kok! Tapi kalau mau nambah satu lagi, ayo latihan sekali lagi nanti!', 'smug')
+            : L('n', 'Cupcake-nya aku simpenin dulu ya. Kita ulang bareng sampai lancar, habis itu baru makan rame-rame!', 'down'),
+        L('s', 'Kalau besok tiba-tiba lupa bedanya AND sama OR, tanya aku aja! Nanti kujawab... habis ngintip buku catatan dulu, ehehe~', 'cheer'),
+        L('m', 'Ceritanya sampai sini dulu ya. Kalau suatu saat kangen dan mau main dari awal, tombolnya ada di kartu hasil.', 'wink')
       ];
     },
     card: panel => {
@@ -354,54 +354,54 @@ const ST = {
 
   /* komentar karakter lain di dalam tiap bagian (muncul kontekstual, bukan setiap baris) */
   materi: {
-    enter: [L('y', 'Aku ikut. Istilah yang belum jelas, tanyakan saja.', 'talk'), L('n', 'Kalau Sayori salah ngomong, biar aku yang koreksi.', 'smug'), L('s', 'Heii, aku nggak sesering itu salah!', 'pout'), L('m', 'Sudah, sudah. Kita mulai dari halaman pertama.', 'calm')],
+    enter: [L('y', 'Aku ikut menemani di sini ya. Kalau ada istilah yang terasa asing, tanyakan saja.', 'talk'), L('n', 'Kalau Sayori sampai ngaco jelasinnya, tenang, biar aku yang lurusin!', 'smug'), L('s', 'Heii, aku nggak sesering itu salah tahu!', 'pout'), L('m', 'Udah yuk, kita mulai dari halaman pertama dulu.', 'calm')],
     pg: {
-      0: [L('m', 'Di pabrik, keputusan seperti ini dipegang PLC. Isinya rangkaian logika yang sama dengan yang kita pelajari.', 'calm'), L('s', 'PLC itu apa? Permen?', 'worry'), L('n', 'Programmable Logic Controller. Alat di panel mesin, bukan permen.', 'angry'), L('y', 'Ia membaca sinyal dari sensor dan tombol, lalu menyalakan atau mematikan motor dan lampu sesuai program.', 'explain')],
-      1: [L('s', 'Rangkaian yang di tengah itu namanya gerbang, kan? Kerjanya apa?', 'talk'), L('n', 'Memutuskan. Lihat input, tentukan output. Itu saja.', 'smug'), L('y', 'Input bisa berupa sensor, tombol, atau saklar. Output bisa berupa lampu, motor, atau buzzer.', 'explain')],
-      2: [L('y', 'Di rangkaian sungguhan, 0 itu tegangan rendah dan 1 itu tegangan tinggi. Nilai pastinya tidak dipersoalkan, yang dilihat hanya sisi mana.', 'explain'), L('s', 'Berarti tegangan tingginya nggak harus pas satu angka?', 'talk'), L('y', 'Tidak harus. Selama masih di atas batas tinggi, nilainya tetap dibaca 1.', 'calm'), L('n', 'Yang penting jangan ketukar. 0 mati, 1 hidup. Ketukar, kujewer.', 'angry')],
-      3: [L('y', 'Di panel mesin, motor baru jalan kalau tombol START ditekan dan pintu pengaman tertutup. Salah satunya tidak terpenuhi, motor diam.', 'explain'), L('s', 'Jadi kalau pintunya masih kebuka, motornya ngambek?', 'playful'), L('n', 'Motornya aman. Kamu juga.', 'hmph')],
-      4: [L('s', 'Kalau sensornya ada tiga, satu aja yang aktif udah cukup, ya?', 'talk'), L('n', 'Iya. Syaratnya longgar. Yang susah justru bikin hasilnya jadi 0.', 'smug'), L('y', 'Semua inputnya harus 0 baru hasilnya 0, berapa pun jumlahnya.', 'explain')],
-      5: [L('m', 'Di diagram, NOT digambar segitiga dengan lingkaran kecil di ujungnya. Lingkaran itu tanda pembalik.', 'calm'), L('s', 'Kalau lingkarannya ditaruh di ujung gerbang lain, berarti hasilnya dibalik juga?', 'talk'), L('y', 'Tepat. Karena itu NAND dan NOR digambar seperti AND dan OR dengan lingkaran di ujungnya.', 'explain'), L('n', 'Nama lain NOT itu inverter. Hafalkan dua-duanya.', 'hmph')],
-      6: [L('y', 'NAND disebut gerbang universal. Semua gerbang lain bisa dibangun hanya dari NAND.', 'explain'), L('s', 'Satu gerbang bisa jadi semuanya? Serius?', 'shock'), L('n', 'Buktikan dulu. Bikin NOT pakai NAND, bisa?', 'smug'), L('y', 'Bisa. Hubungkan kedua input NAND ke sinyal yang sama, hasilnya kebalikan sinyal itu.', 'calm'), L('n', '...Oke. Itu masuk akal.', 'hmph')],
-      7: [L('n', 'Coba sebutkan, NOR dan OR bedanya di mana?', 'smug'), L('s', 'OR nyala kalau ada satu yang 1. NOR kebalikannya, jadi... mati kalau ada satu yang 1?', 'worry'), L('y', 'Benar. NOR mati kalau ada satu saja yang 1, dan nyala hanya kalau semuanya 0.', 'explain'), L('n', 'Nah. Dia bisa, kalau mau mikir.', 'hmph')],
-      8: [L('y', 'XOR juga dipakai di rangkaian penjumlah. Hasil 1 + 1 di kolom paling kanan itu 0, sama seperti output XOR.', 'explain'), L('s', 'Berarti 1 + 1 itu 0? Kukira 2.', 'worry'), L('y', 'Dalam biner, 2 ditulis 10. Angka paling kanannya 0, itu yang keluar dari XOR.', 'calm'), L('n', 'Angka 1 di depannya urusan pelajaran lain. Jangan tanya sekarang.', 'hmph')],
-      9: [L('s', 'XNOR itu... OR yang dibalik?', 'worry'), L('y', 'Itu NOR. XNOR adalah XOR yang dibalik.', 'calm'), L('n', 'Namanya mirip semua, wajar ketukar. Tulis aja: XOR itu beda, XNOR itu sama.', 'happy')],
-      10: [L('m', 'Di Simulasi, tabelnya ada di sebelah gerbang dan baris yang aktif disorot waktu kamu ganti input.', 'happy'), L('s', 'Kalau inputnya dua, empat baris. Kalau tiga, enam baris, ya?', 'talk'), L('y', 'Delapan. Tiap tambah satu input, jumlah barisnya jadi dua kali lipat.', 'explain'), L('n', 'Enam dari mana? Dua kali tiga? Itu asal kali-kali.', 'angry'), L('s', 'Aku nggak asal! Aku cuma... memperkirakan.', 'pout')]
+      0: [L('m', 'Di bengkel atau pabrik, kontrol kayak gini biasanya pakai PLC. Logikanya sama persis kayak yang kita pelajari sekarang.', 'calm'), L('s', 'PLC tuh apa? Nama cemilan baru?', 'worry'), L('n', 'Programmable Logic Controller, yaelah! Alat kontrol di panel mesin, bukan jajanan kantin!', 'angry'), L('y', 'Alat itu membaca sinyal dari sensor dan tombol, lalu menentukan kapan motor atau lampu harus aktif.', 'explain')],
+      1: [L('s', 'Nah yang di tengah itu gerbangnya ya? Kerjanya ngapain tuh?', 'talk'), L('n', 'Ngambil keputusan! Dia baca input, terus nentuin outputnya nyala atau mati.', 'smug'), L('y', 'Input misalnya sensor, tombol, atau saklar. Sementara outputnya seperti lampu, motor, atau buzzer.', 'explain')],
+      2: [L('y', 'Di rangkaian nyata, 0 mewakili tegangan rendah dan 1 mewakili tegangan tinggi. Yang dibaca hanyalah batas rendah atau tingginya.', 'explain'), L('s', 'Ooh, jadi tegangan tinggi nggak harus pas satu angka tertentu ya?', 'talk'), L('y', 'Benar, selama masih berada di atas batas tinggi, tetap terbaca sebagai 1.', 'calm'), L('n', 'Pokoknya jangan sampai kebalik ya: 0 itu mati, 1 itu nyala!', 'angry')],
+      3: [L('y', 'Pada panel mesin, motor baru boleh bekerja saat tombol START ditekan dan pintu pengaman tertutup. Kurang satu saja, motornya diam.', 'explain'), L('s', 'Oh jadi kalau pintunya masih kebuka, mesinnya ngambek nggak mau jalan ya?', 'playful'), L('n', 'Ya jelas lah! Biar tangan operatornya aman!', 'hmph')],
+      4: [L('s', 'Kalau sensornya ada tiga, cukup satu aja yang nyala udah keluar 1 ya?', 'talk'), L('n', 'Yap, OR emang gampang banget nyala. Malah lebih susah bikin hasilnya jadi 0!', 'smug'), L('y', 'Karena seluruh inputnya harus 0 bersamaan agar outputnya bernilai 0.', 'explain')],
+      5: [L('m', 'Di gambar skema, NOT bentuknya segitiga dengan lingkaran kecil di ujung. Lingkaran kecil itu tanda pembalik.', 'calm'), L('s', 'Berarti kalau ada lingkaran kecil di ujung gerbang lain, hasilnya ikut kebalik juga ya?', 'talk'), L('y', 'Tepat sekali! Itu sebabnya NAND dan NOR digambar sebagai AND dan OR dengan lingkaran kecil di ujungnya.', 'explain'), L('n', 'Jangan lupa juga, NOT sering dipanggil inverter!', 'hmph')],
+      6: [L('y', 'NAND disebut gerbang universal karena seluruh gerbang lain bisa dibangun hanya dari NAND saja.', 'explain'), L('s', 'Serius satu gerbang bisa berubah jadi semuanya?!', 'shock'), L('n', 'Hmph, buktiin coba! Bikin NOT dari NAND emang bisa?', 'smug'), L('y', 'Bisa kok. Hubungkan kedua kaki input NAND ke sinyal yang sama, maka keluarannya menjadi kebalikan sinyal itu.', 'calm'), L('n', 'Oh... iya juga sih. Masuk akal!', 'hmph')],
+      7: [L('n', 'Coba jawab deh, bedanya NOR sama OR di mana?', 'smug'), L('s', 'OR nyala kalau ada satu yang 1. Berarti NOR kebalikannya, mati kalau ada satu yang 1 ya?', 'worry'), L('y', 'Benar! NOR langsung padam jika ada satu input 1, dan hanya menyala saat semuanya 0.', 'explain'), L('n', 'Nah, bisa kan kalau dipikirin pelan-pelan!', 'hmph')],
+      8: [L('y', 'XOR juga dipakai di rangkaian penjumlah. Dalam biner, 1 + 1 menghasilkan angka belakang 0, persis seperti XOR.', 'explain'), L('s', 'Lho, kok 1 + 1 jadi 0? Bukannya 2?!', 'worry'), L('y', 'Di bilangan biner, angka 2 ditulis sebagai 10. Digit paling kanannya 0, itulah hasil XOR-nya.', 'calm'), L('n', 'Angka 1 di depannya nanti di materi lain, fokus satu-satu dulu!', 'hmph')],
+      9: [L('s', 'XNOR itu... OR yang dibalik ya?', 'worry'), L('y', 'Kalau itu NOR, Sayori. XNOR adalah XOR yang dibalik.', 'calm'), L('n', 'Namanya emang mirip-mirip sih. Inget aja gampangnya: XOR itu beda, XNOR itu sama!', 'happy')],
+      10: [L('m', 'Nanti di Simulasi, tabel ini tampil di sebelah gerbang dan barisnya otomatis nyala ngikutin inputmu.', 'happy'), L('s', 'Kalau 2 input jadi 4 baris, berarti 3 input jadi 6 baris ya?', 'talk'), L('y', 'Jadi 8 baris, Sayori. Setiap menambah 1 input, jumlah barisnya dikalikan dua.', 'explain'), L('n', 'Yaelah, 6 dapet dari mana tuh?! 2 pangkat 3 itu 8, bukan 2 dikali 3!', 'angry'), L('s', 'Ehehe~ maaf-maaf, tadi cuma nebak cepat aja!', 'pout')]
     },
-    end: [L('m', 'Itu halaman terakhir. Semua materi sudah kamu baca.', 'happy'), L('n', 'Jangan senang dulu. Hafal belum tentu paham.', 'smug'), L('s', 'Aku sih udah paham semuanya. Kecuali XNOR, nanti kutanya Yuri lagi.', 'happy')]
+    end: [L('m', 'Itu halaman terakhir, semua materi udah beres dibaca!', 'happy'), L('n', 'Jangan senang dulu! Baca doang belum jaminan udah paham beneran lho!', 'smug'), L('s', 'Aku sih udah lumayan nyambung semuanya! Kecuali XNOR dikit, nanti aku tanya Yuri lagi deh.', 'happy')]
   },
   sim: {
-    enter: [L('s', 'Wah, ada lampunya! Boleh aku yang pencet duluan?', 'cheer'), L('y', 'Silakan. Klik kotak A atau B yang bersinar, lalu perhatikan LED-nya.', 'talk'), L('n', 'Lihat tabelnya dulu, baru pencet. Jangan asal, kayak ngetik PIN sambil ngelamun.', 'smug'), L('m', 'Gerbang lain masih gelap. Ubah input AND dulu, nanti OR terbuka, begitu seterusnya. Ceritanya lanjut kalau semua gerbang sudah terbuka.', 'calm')],
+    enter: [L('s', 'Wah ada lampunya! Boleh aku yang pencet duluan nggak?', 'cheer'), L('y', 'Silakan. Klik kotak A atau B yang menyala terang itu, lalu perhatikan LED-nya.', 'talk'), L('n', 'Sambil dilihatin tabelnya ya, jangan cuma pencet-pencet doang kayak main saklar rumah!', 'smug'), L('m', 'Tab gerbang lain masih gelap dulu. Coba ubah input AND, nanti OR kebuka, begitu seterusnya sampai ketujuhnya kebuka semua.', 'calm')],
     gate: {
-      AND: [L('n', 'AND: kalau ada satu saja yang 0, selesai. Mati.', 'smug'), L('s', 'Aku coba A nyala, B mati... lampunya mati! Natsuki benar!', 'shock')],
-      OR: [L('s', 'OR itu kayak "mau es krim atau kue?" Dapat salah satu pun senang!', 'playful'), L('n', 'Dan kalau dapat dua-duanya, kamu lebih senang lagi. Outputnya tetap 1, ya.', 'smug')],
-      NOT: [L('s', 'Eh, kotak B-nya hilang!', 'shock'), L('m', 'NOT cuma punya satu input, jadi B tidak dipakai. Outputnya selalu kebalikan A.', 'calm')],
-      NAND: [L('n', 'Hei, NAND itu AND yang dibalik. Jawab cepat: kapan outputnya 0?', 'smug'), L('s', 'Hmm, kalau semuanya 0?', 'worry'), L('y', 'Hanya ketika A dan B sama-sama 1. Coba klik keduanya dan lihat sendiri.', 'happy')],
-      NOR: [L('s', 'NOR... jadi nyala cuma kalau semuanya mati? Aneh, tapi keren!', 'happy'), L('y', 'Betul. Semua inputnya harus 0, baru outputnya 1.', 'calm')],
-      XOR: [L('m', 'XOR itu "salah satu, tapi nggak dua-duanya." Perhatikan bedanya sama OR.', 'wink'), L('n', 'Cek baris A = 1, B = 1. OR nyala di situ, XOR mati.', 'smug')],
-      XNOR: [L('n', 'Kebalikan XOR. Sama-sama = nyala. Gampang, kan?', 'talk'), L('s', 'Gampang! ...asal kamu nggak nanya aku lima menit lagi.', 'playful')]
+      AND: [L('n', 'Ingat AND: satu aja yang 0, udah pasti mati!', 'smug'), L('s', 'Aku coba A nyala tapi B mati... eh beneran mati lampunya!', 'shock')],
+      OR: [L('s', 'OR tuh kayak ditawarin es krim atau kue! Dapet salah satu aja udah seneng banget!', 'playful'), L('n', 'Kalau dapet dua-duanya makin seneng kan? Outputnya tetap 1 juga!', 'smug')],
+      NOT: [L('s', 'Eh, kotak B-nya hilang ke mana nih?!', 'shock'), L('m', 'Soalnya NOT cuma punya satu input, jadi B nggak dipakai. Outputnya selalu kebalikan A.', 'calm')],
+      NAND: [L('n', 'Tes cepat: NAND kan kebalikan AND, kapan outputnya jadi 0?', 'smug'), L('s', 'Hmm... pas semuanya 0 ya?', 'worry'), L('y', 'Sedikit terbalik... justru saat A dan B sama-sama 1. Coba klik keduanya agar langsung terlihat.', 'happy')],
+      NOR: [L('s', 'Oh, jadi NOR cuma nyala pas semua inputnya mati? Unik banget!', 'happy'), L('y', 'Iya, seluruh inputnya harus 0 dulu baru outputnya bisa 1.', 'calm')],
+      XOR: [L('m', 'XOR itu salah satu aja yang 1, nggak boleh dua-duanya. Coba bandingin sama OR deh.', 'wink'), L('n', 'Lihat pas A = 1, B = 1. Di OR masih nyala, di XOR langsung mati!', 'smug')],
+      XNOR: [L('n', 'Ini kebalikan XOR. Kalau dua input sama, lampunya nyala. Gampang kan?', 'talk'), L('s', 'Gampang banget! ...Asal jangan ditanya mendadak lima menit lagi ya, ehehe~', 'playful')]
     },
     unlock: {
-      OR: [L('y', 'OR sudah terbuka. Klik tab OR yang bersinar, lalu ubah inputnya.', 'talk')],
-      NOT: [L('s', 'NOT terbuka! Tabnya bersinar, ayo klik. Habis itu pencet kotaknya.', 'cheer')],
-      NAND: [L('n', 'NAND terbuka. Tabnya bersinar, klik sana. Jangan cuma dipelototin.', 'smug')],
-      NOR: [L('m', 'NOR terbuka. Sama seperti tadi: klik tabnya, lalu ubah inputnya.', 'happy')],
-      XOR: [L('s', 'XOR terbuka! Klik tabnya yang bersinar. Setelah ini tinggal satu gerbang lagi.', 'cheer')]
+      OR: [L('y', 'Nah, tab OR sudah terbuka. Klik tab OR yang bersinar itu, lalu coba ubah inputnya.', 'talk')],
+      NOT: [L('s', 'NOT udah kebuka tuh! Klik tabnya yang nyala, terus cobain saklarnya!', 'cheer')],
+      NAND: [L('n', 'NAND udah kebuka! Cepetan klik tabnya, cobain langsung!', 'smug')],
+      NOR: [L('m', 'NOR kebuka juga. Sama kayak tadi ya, klik tabnya lalu ubah inputnya.', 'happy')],
+      XOR: [L('s', 'XOR kebuka! Klik tabnya yuk, habis ini tinggal satu gerbang terakhir!', 'cheer')]
     },
-    ok: [L('m', 'Semua gerbang sudah terbuka! Siap lanjut ke Latihan?', 'happy'), L('s', 'Yuk yuk! Natsuki udah nungguin tuh.', 'cheer'), L('n', 'Siapa yang nungguin? Aku cuma... lagi nyiapin soal. Kebetulan di sini.', 'shy')]
+    ok: [L('m', 'Ketujuh gerbang udah kebuka semua! Siap lanjut ke Latihan?', 'happy'), L('s', 'Yuk yuk! Natsuki udah nungguin di sana tuh!', 'cheer'), L('n', 'Haa, aku nggak nungguin ya! Cuma lagi nyiapin soal doang!', 'shy')]
   },
   lat: {
-    enter: [L('m', 'Latihan ini delapan soal acak. Kalau hasilnya kurang, tinggal diulang, dan soalnya diacak lagi.', 'talk'), L('y', 'Kalau ragu, bayangkan tabel kebenarannya.', 'talk'), L('s', 'Aku nonton dari belakang aja ya. Aku nggak akan bantu, soalnya aku juga belum tentu bisa.', 'cheer'), L('n', 'Diam aja, Sayori! ...Tapi nyemangatin boleh, sedikit.', 'shy')],
-    ok: [L('s', 'Benar! Aku hampir loncat dari kursi.', 'cheer'), L('y', 'Tepat. Soalnya cukup menjebak, dan kamu tidak terjebak.', 'happy'), L('m', 'Satu lagi tercatat.', 'happy'), L('n', 'Yang itu memang soal mudah. Tunggu yang berikutnya.', 'smug'), L('s', 'Natsuki, kamu senyum tadi, aku lihat!', 'playful')],
-    bad: [L('s', 'Aku juga bakal milih yang itu tadi. Pilihannya mirip-mirip.', 'worry'), L('y', 'Coba lihat petunjuknya. Sering kali kuncinya cuma satu pola sederhana.', 'talk'), L('m', 'Yang tadi sudah dibahas. Fokus ke soal berikutnya.', 'calm'), L('n', 'Baca soalnya lagi, kali ini sampai kata terakhir.', 'hmph')],
-    half: { good: [L('m', 'Setengah jalan dan hasilmu bagus. Pertahankan ritmenya.', 'happy'), L('n', 'Jangan sombong dulu. Soal berikutnya sengaja kubuat lebih menjebak.', 'smug')], bad: [L('y', 'Tidak apa-apa. Coba baca soalnya sampai kata terakhir sebelum menjawab.', 'calm'), L('s', 'Masih ada setengah lagi. Masih sempat dibalikkan.', 'cheer')] },
-    end: s => [s >= 6 ? L('s', 'Skornya bagus! Habis ini gantian kamu yang ngajarin aku.', 'cheer') : L('s', 'Satu set penuh udah kamu selesaikan. Aku aja belum pernah sampai habis.', 'happy'), s >= 6 ? L('n', 'Lumayan. Tapi aku punya soal yang lebih sulit kalau kamu mau.', 'smug') : L('n', 'Nilainya belum bagus. Ulang aja, soalnya diacak lagi.', 'shy'), L('m', 'Satu set udah selesai. Kalau siap, kita lanjut ke Evaluasi.', 'talk')]
+    enter: [L('m', 'Di Latihan ini ada delapan soal acak. Kalau mau ngulang kapan aja boleh, nanti soalnya diacak lagi.', 'talk'), L('y', 'Jika sempat ragu, bayangkan saja tabel kebenarannya perlahan.', 'talk'), L('s', 'Aku nyemangatin dari belakang aja ya, takut kalau ikut jawab malah makin rame hehe!', 'cheer'), L('n', 'Bagus deh, Sayori jadi tim sorak aja!', 'shy')],
+    ok: [L('s', 'Wih bener! Keren banget!', 'cheer'), L('y', 'Tepat sekali jawabannya, padahal soalnya cukup menantang.', 'happy'), L('m', 'Mantap, lanjut terus ya.', 'happy'), L('n', 'Hmph, yang tadi masih pemanasan kok! Tunggu soal berikutnya!', 'smug'), L('s', 'Eits Natsuki, barusan kamu senyum dikit kan? Kelihatan lho!', 'playful')],
+    bad: [L('s', 'Aduh, tadinya aku juga hampir pilih itu sih, mirip banget!', 'worry'), L('y', 'Coba buka petunjuknya... biasanya ada satu kata kunci yang langsung membantu.', 'talk'), L('m', 'Nggak apa-apa, yuk fokus ke soal berikutnya aja.', 'calm'), L('n', 'Baca soalnya sampai abis napa, jangan asal klik!', 'hmph')],
+    half: { good: [L('m', 'Udah setengah jalan dan skormu oke banget. Pertahanin fokusnya ya.', 'happy'), L('n', 'Jangan keburu santai dulu, soal di belakang lebih licik lho!', 'smug')], bad: [L('y', 'Tidak apa-apa, tetap tenang. Coba baca tiap soal perlahan sebelum memilih jawaban.', 'calm'), L('s', 'Masih ada separuh lagi kok, masih keburu banget buat ngejar!', 'cheer')] },
+    end: s => [s >= 6 ? L('s', 'Wih skormu tinggi banget! Habis ini gantian kamu yang ngajarin aku ya!', 'cheer') : L('s', 'Keren udah ngerjain sampai habis! Aku aja belum tentu kuat sampai selesai.', 'happy'), s >= 6 ? L('n', 'Tch, lumayan juga! Kalau masih kurang menantang, nanti coba mode lain sana!', 'smug') : L('n', 'Masih bisa naik lagi kok nilainya. Kalau mau ngulang, soalnya udah kuacak lagi.', 'shy'), L('m', 'Latihan satu set udah beres. Kalau udah siap, kita lanjut ke tahap berikutnya ya.', 'talk')]
   },
   eval: {
-    enter: [L('n', 'Evaluasi, ya? Kali ini nggak ada hint dariku. Jangan ngandelin aku!', 'smug'), L('y', 'Baca tiap soal sampai selesai. Banyak kesalahan terjadi di kata terakhir.', 'talk'), L('s', 'Tarik napas dulu. Aku selalu lupa itu waktu ujian.', 'playful'), L('m', 'Natsuki bilang tanpa hint, tapi dia yang paling gelisah.', 'wink'), L('n', 'A-aku nggak gelisah!', 'shy')],
-    half: [L('s', 'Udah setengah. Aku udah ngantuk, tapi kamu jangan.', 'cheer'), L('y', 'Ritmemu masih konsisten. Pertahankan.', 'explain'), L('n', 'Setengahnya lagi bukan alasan buat santai. Teliti!', 'hmph')],
-    swap: [L('n', 'Yakin mau diganti? Hmph... terserah, itu hakmu.', 'grump'), L('m', 'Ganti jawaban itu boleh. Asal ada alasannya, bukan cuma karena ragu.', 'calm')],
-    end: s => [s >= 7 ? L('n', 'Bagus juga. Jangan senang dulu!', 'smug') : L('n', 'Masih bisa lebih baik. Lihat PEMBAHASAN.', 'talk'), L('s', s >= 7 ? 'Natsuki, kamu senyum lagi!' : 'Tos dulu. Nanti aku yang traktir es krim.', s >= 7 ? 'playful' : 'cheer'), L('y', 'Soal yang salah tadi bisa dibuka lewat PEMBAHASAN.', 'calm')]
+    enter: [L('n', 'Udah masuk Evaluasi nih, di sini nggak ada petunjuk lagi ya! Buktiin kemampuanmu!', 'smug'), L('y', 'Baca setiap soal sampai kalimat terakhir ya, terkadang kuncinya ada di sana.', 'talk'), L('s', 'Jangan lupa tarik napas dulu, aku sering banget lupa bernapas pas ujian!', 'playful'), L('m', 'Natsuki bilangnya santai, padahal dari tadi dia yang paling deg-degan lho.', 'wink'), L('n', 'H-haa?! Nggak ya! Siapa juga yang deg-degan!', 'shy')],
+    half: [L('s', 'Udah separuh jalan! Semangat, jangan sampai ngantuk!', 'cheer'), L('y', 'Langkahmu sudah cukup tenang, pertahankan ritme ini ya.', 'explain'), L('n', 'Baru setengah nih, awas kalau langsung lengah! Tetap teliti!', 'hmph')],
+    swap: [L('n', 'Yakin mau diganti? Ya udah sih, mending diganti daripada ngeyel salah!', 'grump'), L('m', 'Boleh kok ganti jawaban, yang penting yakin sama alasannya ya.', 'calm')],
+    end: s => [s >= 7 ? L('n', 'Hmph, oke banget hasilnya! Jangan gede kepala dulu ya!', 'smug') : L('n', 'Masih bisa naik lagi kok! Sana cek PEMBAHASAN dulu!', 'talk'), L('s', s >= 7 ? 'Tuh kan Natsuki senyum lagi!' : 'Tos dulu! Nanti aku traktir es krim biar semangat lagi!', s >= 7 ? 'playful' : 'cheer'), L('y', 'Soal yang tadi meleset bisa kamu buka kembali di PEMBAHASAN ya.', 'calm')]
   }
 };
 
@@ -414,28 +414,28 @@ const KASUS = {
     rule: 'Gerbang ini menerima <b>1</b> kalau pintu tertutup, <b>0</b> kalau terbuka.',
     sw: [['Pintu', 'Terbuka', 'Tertutup', 'door']], out: ['Alarm', 'Diam', 'Bunyi', 'bell'],
     end: 'Alarm bunyi kalau pintu <b>TIDAK</b> tertutup. <b>NOT</b> membalik sinyal.',
-    lines: [L('n', 'Ini alarm toko kueku. Gerbang NOT sudah terpasang. Coba tebak, alarmnya bunyi atau diam?', 'happy')],
-    next: [L('n', 'Benar! Sekarang pintunya kututup. Alarmnya gimana?', 'happy')],
-    bad: [[L('n', 'Bukan. Pintunya terbuka, masukannya 0. NOT membalik 0 jadi 1.', 'hmph')], [L('n', 'Bukan. Pintunya tertutup, masukannya 1. NOT membalik 1 jadi 0.', 'hmph')]],
-    win: [L('n', 'Pintar. Pintu ditutup, alarm diam. Pintu dibuka, alarm bunyi. NOT itu selalu membalik.', 'smug')]
+    lines: [L('n', 'Ini alarm buat toko kueku, udah kupasang gerbang NOT. Coba tebak, alarmnya bunyi apa diam? Awas salah!', 'happy')],
+    next: [L('n', 'Hmph, bener! Sekarang pintunya aku tutup nih. Alarmnya jadi gimana?', 'happy')],
+    bad: [[L('n', 'Salah! Pintunya lagi terbuka, berarti masukannya 0. NOT kan ngebalik 0 jadi 1, yaelah!', 'hmph')], [L('n', 'Belum tepat tuh! Pintunya tertutup, masukannya 1. NOT ngebalik 1 jadi 0!', 'hmph')]],
+    win: [L('n', 'Oke, mantap! Pintu ditutup alarmnya diam, pintu dibuka langsung bunyi. Memang gitu kerja NOT, selalu ngebalik sinyal!', 'smug')]
   },
   k_tangga: {
     no: 2, k: 'sayori', title: 'Kasus 2 dari 3: Bel rumah', go: 'KASUS BERIKUTNYA ▶', name: 'BEL RUMAH', g: 'OR', opts: ['AND', 'OR', 'NAND'], demo: [1, 0],
     rule: 'Bel harus bunyi kalau tombol depan <b>ATAU</b> tombol belakang ditekan.',
     sw: [['Tombol depan', 'Lepas', 'Ditekan', 'btn'], ['Tombol belakang', 'Lepas', 'Ditekan', 'btn']], out: ['Bel', 'Diam', 'Bunyi', 'bell'],
     end: 'Benar, ini <b>OR</b>. Sekarang coba tekan tombolnya.',
-    lines: [L('s', 'Rumahku punya tombol bel di depan dan di belakang. Bantu pasang gerbangnya, ya!', 'cheer')],
-    bad: { AND: [L('s', 'Tombol depan udah ditekan, tapi belnya diam! Tamunya nunggu terus.', 'worry')], NAND: [L('s', 'Eh? Nggak ada yang nekan, tapi belnya bunyi sendiri!', 'shock')] },
-    win: [L('s', 'Yeay! Satu tombol aja udah cukup buat bunyiin bel. Itu OR!', 'happy')]
+    lines: [L('s', 'Di rumahku ada dua tombol bel, di depan sama belakang. Bantu pilihin gerbang yang pas dong, ehehe~', 'cheer')],
+    bad: { AND: [L('s', 'Yah, tombol depan udah ditekan tapi belnya malah diam! Tamunya lumutan nungguin di luar nih!', 'worry')], NAND: [L('s', 'Lho?! Nggak ada yang pencet tapi belnya bunyi sendiri! Bikin kaget aja!', 'shock')] },
+    win: [L('s', 'Yeay bener! Cukup salah satu tombol ditekan, belnya langsung bunyi. Pas banget pakai OR!', 'happy')]
   },
   k_brankas: {
     no: 3, k: 'monika', title: 'Kasus 3 dari 3: Brankas klub', go: 'KE PENUTUP KASUS ▶', name: 'BRANKAS KLUB', g: 'AND', opts: ['NAND', 'OR', 'AND'], demo: [1, 1],
     rule: 'Brankas hanya boleh terbuka kalau kunci ketua <b>DAN</b> kunci wakil diputar.',
     sw: [['Kunci ketua', 'Diam', 'Diputar', 'key'], ['Kunci wakil', 'Diam', 'Diputar', 'key']], out: ['Brankas', 'Terkunci', 'Terbuka', 'lock'],
     end: 'Benar, ini <b>AND</b>. Sekarang coba putar kuncinya.',
-    lines: [L('m', 'Ini brankas uang kas kita, kuncinya ada dua. Pilih gerbang yang membuatnya aman.', 'calm')],
-    bad: { OR: [L('m', 'Lihat, baru satu kunci diputar tapi brankasnya sudah terbuka. Itu tidak aman.', 'down')], NAND: [L('m', 'Belum ada kunci yang diputar, tapi brankasnya terbuka. Siapa pun bisa ambil uang kas.', 'shock')] },
-    win: [L('m', 'Satu kunci saja tidak cukup, harus dua-duanya. Itu AND.', 'wink')]
+    lines: [L('m', 'Ini brankas uang kas klub kita, kuncinya ada dua. Coba pilih gerbang yang bikin brankasnya benar-benar aman ya.', 'calm')],
+    bad: { OR: [L('m', 'Lihat deh, baru satu kunci diputar brankasnya udah kebuka. Jadi nggak aman kan?', 'down')], NAND: [L('m', 'Wah, belum ada kunci diputar tapi brankasnya malah kebuka. Bisa berabe tuh buat uang kas klub.', 'shock')] },
+    win: [L('m', 'Tepat! Satu kunci aja belum cukup, dua-duanya harus diputar bareng. Nah, itu baru AND.', 'wink')]
   }
 };
 /* gambar benda sederhana. v: 0, 1, atau null (belum diketahui) */
