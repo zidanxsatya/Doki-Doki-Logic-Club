@@ -953,7 +953,7 @@ SC.latihan = () => {
 
 /* JUMPSCARE Evaluasi (tidak di Mode Cerita): saat nyawa habis, kadang layar jadi hitam dengan gambar Monika. Lamanya mengikuti berkas suara. */
 const SCARE_CHANCE = .3;   // peluang muncul tiap kali nyawa habis (0 sampai 1)
-const scareImg = Object.assign(new Image(), { src: 'assets/img/jumpscare.webp', alt: '' });
+const scareImg = Object.assign(new Image(), { alt: '' });   // gambarnya baru diunduh saat soal Evaluasi dimulai, tidak sejak game dibuka
 const scare = () => new Promise(done => {
   const el = document.createElement('div'), st = $('#stage'), eat = e => e.stopPropagation();   // tombol (mis. Esc) ditahan selama jumpscare
   el.id = 'scare'; el.appendChild(scareImg); document.body.appendChild(el);
@@ -965,7 +965,7 @@ const scare = () => new Promise(done => {
 SC.evaluasi = () => {
   const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late, lives, lost;
   const bestTxt = () => best() == null ? 'Belum ada' : `${best() * 10} (${best()}/${N} benar)`;
-  const begin = () => { activeQuiz = true; qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; lives = 3; lost = late = false; Ach.hold = true; q() };
+  const begin = () => { if (!Story.on && Settings.data.scare !== false && !scareImg.src) scareImg.src = 'assets/img/jumpscare.webp'; activeQuiz = true; qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; lives = 3; lost = late = false; Ach.hold = true; q() };
   const heartLoss = () => { const l = $('.lives', S.panel); l.children[lives]?.classList.add('brk'); l.classList.remove('hit'); void l.offsetWidth; l.classList.add('hit') };   // nyawa yang baru hilang bergetar di kepala soal berikutnya
   const q = () => {
     lastK = -1;
@@ -978,7 +978,7 @@ SC.evaluasi = () => {
     if (ls) S.d.say([[pick(tl ? DM.life.timeUp : lives === 1 ? DM.life.last : DM.life.lost).replace('{n}', lives), 'talk'], ...(lives === 1 ? cameo('monika', 'last') : tl && Math.random() < .6 ? cameo('monika', 'time') : [])]);
     else if (tl) S.d.say([[DM.life.late, 'talk'], ...(Math.random() < .6 ? cameo('monika', 'time') : [])]);
     let swaps = 0; // berapa kali pemain mengganti jawaban pada soal ini
-    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { Stats.record(qs[i], ok); if (ok) { right++; if (Story.on) Snd.cue('ok') } else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
+    renderQ(S.panel, qs[i], i, N, { reveal: false, lives, timer: EVAL_TIME, onTime: () => { late = true }, onAns: ok => { Stats.record(qs[i], ok); if (ok) { right++; Snd.cue('ok') } else { lives--; lost = true; Snd.cue('bad') } log.push({ Q: qs[i], k: lastK, ok }) }, next: () => ++i < N && lives > 0 ? q() : end(),
       onPick: (k, prev) => { lastK = k; if (prev >= 0 && k !== prev) swaps++; if (swaps >= 3 && prev >= 0 && k !== prev) S.d.line(pick(DM.waver), 'wink'); else if (Story.on && swaps === 2 && prev >= 0 && k !== prev) S.d.say(ST.eval.swap); else if (k !== prev && Math.random() < (prev < 0 ? .4 : .85)) S.d.line(pick(prev < 0 ? DM.noted : DM.change), prev < 0 ? 'talk' : pick(['wink', 'talk'])) } });
     if (ls) heartLoss();
   };

@@ -133,7 +133,7 @@ const Snd = {
   },
   cue(n, k = 0) {   // ok/bad = jawaban, time = waktu habis, up = naik level (combo), star = bintang ke-k, badge = lencana, over = nyawa habis
     const t = performance.now(); if (t - (this.last['c' + n] || -1e9) < 60) return; this.last['c' + n] = t;
-    if ((n === 'ok' || n === 'bad') && Story.on) return this.sfx(n === 'ok' ? 'benar.mp3' : 'salah.mp3');   // Mode Cerita: jawaban memakai rekaman, bukan nada sintetis
+    if (n === 'ok' || n === 'bad') return this.sfx(n === 'ok' ? 'benar.mp3' : 'salah.mp3');   // jawaban benar atau salah memakai rekaman, bukan nada sintetis
     const q = { ok: [[[659, 0, .14], [880, .07, .22]], 'sine', .11], bad: [[[233, 0, .2], [175, .09, .3]], 'triangle', .1], time: [[[440, 0, .15], [349, .13, .15], [262, .26, .3]], 'sine', .09],
       up: [[[523, 0, .12], [659, .08, .12], [784, .16, .12], [1047, .24, .32]], 'triangle', .09], star: [[[784 * 1.12246 ** k, 0, .3], [1568 * 1.12246 ** k, .05, .16]], 'sine', .08], badge: [[[988, 0, .1], [1319, .07, .24]], 'sine', .08], over: [[[262, 0, .3], [196, .15, .45]], 'triangle', .08] }[n];
     q && this.tone(...q);
