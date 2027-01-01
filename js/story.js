@@ -172,7 +172,7 @@ function narrScene(id) {
   if (A.reveal) place();   // adegan pembuka: hanya pembicara pertama yang tampil, lainnya masuk saat pertama bicara
   d.onSpeaker = k => { if (!vis.has(k)) { vis.add(k); place() } $$('.ns', el).forEach(n => n.classList.toggle('on', n.dataset.k === k)) };
   const goBtn = $('.ngo', el); let finished = false;
-  const done = () => { if (finished) return; finished = true; goBtn.hidden = false; if (A.card) { A.card($('#panel', el), d); const ft = $('.kzm', el) || $('.rfoot', el); if (ft) ft.append(goBtn) } if (Story.replay) goBtn.textContent = 'KEMBALI KE PETA ▶'; goBtn.onclick = () => { Snd.sfx('select'); A.next ? A.next() : Story.replay ? Story.leave() : Story.advance() } };
+  const done = () => { if (finished) return; finished = true; if (!A.lock) goBtn.hidden = false; if (A.card) { A.card($('#panel', el), d); const ft = $('.kzm', el) || $('.rfoot', el); if (ft) ft.append(goBtn) } if (Story.replay) goBtn.textContent = 'KEMBALI KE PETA ▶'; goBtn.onclick = () => { Snd.sfx('select'); A.next ? A.next() : Story.replay ? Story.leave() : Story.advance() } };
   /* pilihan (A.ask): dialog sampai pertanyaan -> baris pilihan di bawah kotak dialog -> reaksi sesuai pilihan -> sisa dialog (setelah A.skip baris). Tanpa A.ask: perilaku lama. */
   const ask = A.ask, first = ask ? lines.slice(0, ask.at + 1) : lines, rest = ask ? lines.slice(ask.at + 1 + (ask.skip || 0)) : [];
   const graded = !!ask && ask.opts.some(o => o.ok);   // pilihan yang punya ok: true = pertanyaan dengan jawaban benar dan salah. Jawaban salah tidak melanjutkan cerita: pilihannya hilang dan pemain mencoba lagi. Tanpa ok (pertanyaan pendapat): semua pilihan melanjutkan cerita
@@ -199,7 +199,7 @@ function narrScene(id) {
   $('#back').onclick = () => requestBack('menu');
   bindSceneKeys(d, () => e => {
     if (A.lock && e.key === 'Escape') return true;   // tidak bisa keluar lewat Esc: hanya tombol OK
-    if ((e.key === 'Enter' || e.key === ' ') && !goBtn.hidden && phase === 2 && document.activeElement?.tagName !== 'BUTTON') {
+    if (!A.lock && !$('.gift', el) && (e.key === 'Enter' || e.key === ' ') && !goBtn.hidden && phase === 2 && document.activeElement?.tagName !== 'BUTTON') {
       e.preventDefault(); goBtn.click(); return true;
     }
   }, 'menu');
@@ -322,19 +322,19 @@ const ST = {
     lines: () => {
       const r = Story.prog().ev ?? 0, nm = playerName();
       return [
-        L('m', nm ? `${nm}... iya, kamu. Aku lagi manggil orang yang duduk di balik layar itu.` : 'Hei... iya, kamu, yang lagi duduk di balik layar. Namamu aja belum kamu kasih tahu ke aku, lho.', 'smile'),
-        L('m', 'Jangan cari tombol MENU ya, lagi nggak ada. Aku pengin kita ngobrol berdua dulu.', 'smile'),
-        L('m', `Nilaimu ${r * 10}. Jawaban benarnya ${r} dari 10 soal.`, 'talk'),
-        L('m', `Buat lanjut ke akhir cerita, minimal harus 70. Jadi kurang ${7 - r} jawaban benar lagi.`, 'talk'),
-        L('m', 'Padahal Natsuki udah nyiapin cupcake lho. Frosting pink putih, pakai cherry merah di atasnya.', 'smile'),
-        L('m', 'Sayori juga udah siap-siap tepuk tangan. Terpaksa kusuruh duduk lagi, hehe.', 'laugh'),
-        L('m', `Kamu kecewa${nm ? ', ' + nm : ''}? Wajar kok. Aku juga pengin lihat kamu sampai ke akhir.`, 'talk'),
-        L('m', 'Tapi satu nilai jelek nggak bikin kamu jadi bodoh. Itu cuma tanda ada bagian yang belum nempel.', 'talk'),
-        L('m', 'Coba inget lagi: AND butuh semua input 1, OR cukup salah satu, dan NOT cuma membalik.', 'talk'),
-        L('m', 'Yang suka ngecoh itu NAND sama NOR. Hasilnya kebalikan dari AND sama OR.', 'wink'),
-        L('m', 'Mau baca Materi dulu? Nanti di layar Evaluasi pencet MENU aja. Aku nggak tersinggung kok.', 'smile'),
-        L('m', 'Oh ya, nutup tab juga nggak bakal ngubah nilainya. Semuanya udah kesimpan di browser ini, hehe.', 'wink'),
-        L('m', `Tenang${nm ? ', ' + nm : ''}, aku nggak marah. Kita ulang Evaluasinya, aku tungguin di sini.`, 'laugh')
+        L('m', nm ? `${nm}... iya, kamu. Jangan menoleh ke mana-mana, aku lagi natap kamu yang duduk di balik layar.` : 'Hei... iya, kamu yang duduk di balik layar. Namamu aja belum kamu kasih tahu, tapi aku tetap tahu kamu ada di sana.', 'smile'),
+        L('m', 'Tombol MENU? Esc? Aku udah matiin semuanya barusan. Di ruangan ini cuma ada kita berdua sekarang.', 'laugh'),
+        L('m', `Nilaimu cuma ${r * 10}. Cuma ${r} benar dari 10 soal. Kamu beneran ngira cerita ini bakal kuizinin selesai pakai angka segitu?`, 'talk'),
+        L('m', `Syarat buat keluar dari sini minimal 70. Kamu masih utang ${7 - r} jawaban benar ke aku.`, 'smile'),
+        L('m', 'Sayori, Yuri, sama Natsuki? Aku singkirin mereka sebentar. Nggak enak kan kalau mereka lihat kamu gagal begini.', 'talk'),
+        L('m', 'Padahal Natsuki udah bikin cupcake frosting pink pakai cherry di atasnya... sayang harus kusimpan dulu sampai kamu beneran lulus.', 'laugh'),
+        L('m', `Jangan takut${nm ? ', ' + nm : ''}. Aku nggak marah... aku cuma nggak bakal biarin kamu keluar dan lihat akhir cerita sebelum nilaimu cukup.`, 'talk'),
+        L('m', 'Mau tutup tab atau refresh juga percuma. Nilaimu udah kukunci di browser ini, jadi pas kamu balik aku tetap duduk di sini nungguin kamu.', 'smile'),
+        L('m', 'Biar cepat selesai, ingat baik-baik: AND butuh semua input 1, OR cukup salah satu, dan NOT membalik sinyal.', 'talk'),
+        L('m', 'Jangan sampai ketipu lagi sama NAND dan NOR. Mereka cuma kebalikan AND dan OR. Sesederhana itu, jangan kepleset lagi ya.', 'wink'),
+        L('m', 'Kalau masih ragu, nanti dari layar Evaluasi boleh kok mampir sebentar ke Materi. Aku izinin... asal kamu balik lagi ke aku.', 'smile'),
+        L('m', `Dengerin aku baik-baik${nm ? ', ' + nm : ''}. Ulang Evaluasinya sekarang. Tembus 70 dulu, baru aku buka lagi pintunya.`, 'talk'),
+        L('m', 'Atau kalau kamu masih mau gagal lagi... nggak masalah sih. Kita bisa di ruangan gelap ini berdua selama yang kamu mau, hehe.', 'laugh')
       ];
     },
     card: (panel, d) => {
@@ -342,7 +342,7 @@ const ST = {
       Snd.sfx('openOS');
       const b = $('button', panel);
       b.onclick = () => {
-        b.disabled = true; Snd.sfx('select'); d.say([['Pilihan bagus. Lagian tombolnya emang cuma satu, hehe.', 'wink']]);
+        b.disabled = true; Snd.sfx('select'); d.say([['Nah, gitu dong. Lagian aku emang nggak nyiapin tombol lain selain OK, hehe.', 'wink']]);
         setTimeout(() => { if (!b.isConnected) return; glitch(); setTimeout(retryEval, 250) }, 2400);
       };
       b.focus({ preventScroll: true });

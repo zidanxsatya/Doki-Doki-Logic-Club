@@ -49,7 +49,7 @@ function openKeysModal() {
     ${grp('Dialog & Cerita', [['<kbd>Spasi</kbd> / <kbd>Enter</kbd>', 'Lanjut dialog'], ['<kbd>L</kbd>', 'Riwayat dialog'], ['<kbd>O</kbd>', 'Mode Auto']])}
     ${grp('Materi & Flash Card', [['<kbd>←</kbd> / <kbd>→</kbd>', 'Pindah halaman'], ['<kbd>Esc</kbd>', 'Tutup Flash Card / kembali']])}
     ${grp('Simulasi & Simulasi+', [['<kbd>←</kbd> / <kbd>→</kbd>', 'Ganti gerbang / mode'], ['<kbd>A</kbd> / <kbd>B</kbd>', 'Ubah saklar (Dasar)'], ['<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>', 'Urungkan / ulangi'], ['<kbd>Del</kbd>', 'Hapus terpilih']])}
-    ${grp('Latihan & Evaluasi', [['<kbd>1</kbd>–<kbd>4</kbd>', 'Pilih jawaban'], ['<kbd>Enter</kbd>', 'Cek / Lanjut'], ['<kbd>Esc</kbd>', 'Keluar sesi (konfirmasi)']])}
+    ${grp('Latihan & Evaluasi', [['<kbd>1</kbd>–<kbd>6</kbd>', 'Pilih jawaban'], ['<kbd>Enter</kbd>', 'Cek / Lanjut'], ['<kbd>Esc</kbd>', 'Keluar sesi (konfirmasi)']])}
   </div><div class="modal-f"><button type="button" class="btn sm" id="kok">TUTUP</button></div></div>`;
   stage.appendChild(wrap);
   const close = () => { Snd.sfx('cancelMenu'); closeModal() };
@@ -940,7 +940,7 @@ SC.latihan = () => {
   };
   S.onKey(e => {
     if (!activeQuiz || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[1-4]$/.test(e.key)) {
+    if (/^[1-6]$/.test(e.key)) {
       const opt = $$('.opt', S.panel)[+e.key - 1];
       if (opt && !opt.disabled) { e.preventDefault(); opt.click(); return true }
     }
@@ -1021,7 +1021,7 @@ SC.evaluasi = () => {
   };
   S.onKey(e => {
     if (!activeQuiz || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[1-4]$/.test(e.key)) {
+    if (/^[1-5]$/.test(e.key)) {
       const opt = $$('.opt', S.panel)[+e.key - 1];
       if (opt && !opt.disabled) { e.preventDefault(); opt.click(); return true }
     }
@@ -1066,6 +1066,17 @@ SC.harian = () => {
     startCard(S, 'TANTANGAN HARIAN', `${chipRow([['gate', 'Satu kali jawab'], ['clock', 'Ganti tiap tengah malam']])}<div class="dqs"><b class="dqn">${st}</b><span>hari beruntun${d0.best > st ? ` · terbaik ${d0.best}` : ''}</span></div>${dayDots(Daily.week(d0.h, day))}`, ask);
     S.d.say([[st ? `Udah ${st} hari beruntun nih! Hari ini tinggal satu soal lagi.` : 'Satu soal per hari, dan yang hari ini belum kamu jawab.', st ? 'happy' : 'talk'], ['Aku tahu jawabannya sih... tapi aku udah janji tutup mulut, hehe.', 'wink']]);
   }
+  S.onKey(e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-5]$/.test(e.key)) {
+      const opt = $$('.opt', S.panel)[+e.key - 1];
+      if (opt && !opt.disabled) { e.preventDefault(); opt.click(); return true }
+    }
+    if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') {
+      const act = $('#ck, #qn', S.panel);
+      if (act && !act.disabled) { e.preventDefault(); act.click(); return true }
+    }
+  });
 };
 
 /* suara hover: scrollMenu HANYA saat pointer berpindah ke sebuah opsi */

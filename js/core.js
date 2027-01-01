@@ -180,10 +180,13 @@ class Dialogue {
   constructor(el, ch, cast = null) { // cast (Mode Cerita): { sayori, yuri, natsuki, monika } -> beberapa pembicara; baris dialog boleh [teks, ekspresi, siapa]
     this.el = el; this.ch = ch; this.cast = cast; this.base = ch.key; this.q = []; this.typing = false;
     this.log = []; this.auto = false; this._autoTo = null;
+
     el.style.setProperty('--tc', ch.cfg.dk); document.documentElement.dataset.ch = ch.key;   // v115: warna kursor ikut karakter
-    el.innerHTML = `<canvas class="box"></canvas><div class="dctrl" role="toolbar" aria-label="Kontrol dialog"><button type="button" class="dbtn" data-act="log" title="Riwayat dialog (L)">RIWAYAT</button><button type="button" class="dbtn" data-act="auto" title="Jalan otomatis (O)" aria-pressed="false">AUTO</button><button type="button" class="dbtn" data-act="skip" title="Lewati dialog">SKIP</button></div><div class="tx"><span class="r"></span><span class="h"></span></div><div class="nx">▼</div>`;
-    this.tx = $('.tx', el); this.r = $('.r', el); this.hd = $('.h', el); this.nx = $('.nx', el);
-    loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint(); new ResizeObserver(() => this.paint()).observe($('.box', this.el)) });
+    el.innerHTML = `<canvas class="box"></canvas><div class="dctrl" role="toolbar" aria-label="Kontrol dialog"><button type="button" class="dbtn" data-act="log" title="Riwayat dialog (L)">RIWAYAT</button><button type="button" class="dbtn" data-act="auto" title="Jalan otomatis (O)" aria-pressed="false">AUTO</button><button type="button" class="dbtn" data-act="skip" title="Lewati dialog">SKIP</button></div><div class="tx"><span class="txi"><span class="r"></span><span class="h"></span></span></div><div class="nx">▼</div>`;
+    this.tx = $('.tx', el); this.txi = $('.txi', el); this.r = $('.r', el); this.hd = $('.h', el); this.nx = $('.nx', el);
+    loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint(); this.ro = new ResizeObserver(() => { if (this.dead) return; this.paint(); if (this.shown) this.fit() }); this.ro.observe($('.box', this.el)) });
+
+
     this.onLayout = () => this.fit(); addEventListener('layoutchange', this.onLayout);
     el.onclick = () => this.advance(); Dialogue.cur = this;   // v78: dialog yang sedang aktif, dipakai ketuk-di-mana-saja Mode Cerita (story.js)
     $('.dctrl', el).onclick = e => {
@@ -242,7 +245,14 @@ class Dialogue {
     if (this.at) { this.f = this.at.list.find(x => x.n === BOX[k]); this.paint() }
     this.onSpeaker && this.onSpeaker(k);
   }
-  fit() { let s = parseFloat(getComputedStyle(this.tx).getPropertyValue('--fs')) || 24; this.tx.style.fontSize = s + 'px'; while (this.tx.scrollHeight > this.tx.clientHeight + 1 && s > 12) this.tx.style.fontSize = (--s) + 'px' }
+  fit() {
+    if (!this.tx.clientHeight) return;
+    const cs = getComputedStyle(this.tx);
+    let s = parseFloat(getComputedStyle(this.el).getPropertyValue('--fs')) || 24;
+    const maxH = this.tx.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    this.tx.style.fontSize = s + 'px';
+    while (this.txi.offsetHeight > maxH + 1 && s > 12) this.tx.style.fontSize = (--s) + 'px';
+  }
   fin() {
     clearInterval(this.iv); this.r.textContent = this.full; this.hd.textContent = ''; this.typing = false;
     this.nx.style.visibility = this.q.length ? 'visible' : 'hidden';
@@ -270,8 +280,8 @@ class Dialogue {
       this.ch.setExpression(e || 'neutral'); this.shown = true;
       this.full = t0.replace(/(\w)-(\w)/g, '$1-\u2060$2');
       this.recordLog(t0);
-      this.fit();
       this.fin();
+      this.fit();
     } else if (this.typing) {
       this.fin();
     }
@@ -302,7 +312,7 @@ class Dialogue {
     wrap.onclick = e => { if (e.target === wrap) close() };
   }
   advance() { clearTimeout(this._autoTo); if (this.typing) this.fin(); else if (this.q.length) { Snd.sfx('select'); this.next() } else if (this.onDone) { const f = this.onDone; this.onDone = null; f() } }
-  destroy() { this.dead = true; clearInterval(this.iv); clearTimeout(this._autoTo); const lg = $('#dlglog'); if (lg) { lg.remove(); $('#panel')?._pause?.(false) } removeEventListener('layoutchange', this.onLayout); if (Dialogue.cur === this) Dialogue.cur = null }
+  destroy() { this.dead = true; clearInterval(this.iv); clearTimeout(this._autoTo); this.ro?.disconnect(); const lg = $('#dlglog'); if (lg) { lg.remove(); $('#panel')?._pause?.(false) } removeEventListener('layoutchange', this.onLayout); if (Dialogue.cur === this) Dialogue.cur = null }
 }
 
 /* Gerbang logika */
